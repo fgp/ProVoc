@@ -19,13 +19,13 @@
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="242" y="399" width="480" height="360"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1440" height="875"/>
-            <view key="contentView" autoresizesSubviews="NO" id="6">
+            <view key="contentView" id="6">
                 <rect key="frame" x="0.0" y="0.0" width="480" height="360"/>
                 <autoresizingMask key="autoresizingMask"/>
             </view>
             <point key="canvasLocation" x="139" y="104"/>
         </window>
-        <customView autoresizesSubviews="NO" id="7" userLabel="TimerView" customClass="ProVocTimerView">
+        <customView id="7" userLabel="TimerView" customClass="ProVocTimerView">
             <rect key="frame" x="0.0" y="0.0" width="110" height="35"/>
             <autoresizingMask key="autoresizingMask"/>
             <point key="canvasLocation" x="139" y="382"/>

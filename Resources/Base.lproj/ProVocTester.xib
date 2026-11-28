@@ -33,7 +33,7 @@
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="320" y="481" width="474" height="444"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1440" height="875"/>
-            <view key="contentView" autoresizesSubviews="NO" id="8">
+            <view key="contentView" id="8">
                 <rect key="frame" x="0.0" y="0.0" width="474" height="444"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
@@ -79,11 +79,11 @@ Gw
                             <action selector="terminateResultPanel:" target="-2" id="40"/>
                         </connections>
                     </button>
-                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="387" customClass="ProVocResultView">
+                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="387" customClass="ProVocResultView">
                         <rect key="frame" x="20" y="137" width="434" height="250"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     </customView>
-                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="604">
+                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="604">
                         <rect key="frame" x="0.0" y="40" width="474" height="89"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                         <subviews>
@@ -152,7 +152,7 @@ Gw
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="475" y="371" width="641" height="550"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1440" height="875"/>
-            <view key="contentView" autoresizesSubviews="NO" id="15" customClass="ProVocColoredWindowView">
+            <view key="contentView" id="15" customClass="ProVocColoredWindowView">
                 <rect key="frame" x="0.0" y="0.0" width="641" height="550"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
@@ -211,7 +211,7 @@ Gw
                         <font key="font" metaFont="system"/>
                         <tabViewItems>
                             <tabViewItem label="Tab" identifier="" id="74">
-                                <view key="view" autoresizesSubviews="NO" id="76">
+                                <view key="view" id="76">
                                     <rect key="frame" x="0.0" y="0.0" width="641" height="67"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
@@ -240,7 +240,7 @@ Gw
                                 </view>
                             </tabViewItem>
                             <tabViewItem label="View" identifier="" id="75">
-                                <view key="view" autoresizesSubviews="NO" id="77">
+                                <view key="view" id="77">
                                     <rect key="frame" x="0.0" y="0.0" width="641" height="67"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
@@ -329,15 +329,15 @@ Gw
                         <rect key="frame" x="20" y="72" width="601" height="375"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <customView autoresizesSubviews="NO" fixedFrame="YES" id="183">
+                            <customView fixedFrame="YES" id="183">
                                 <rect key="frame" x="0.0" y="0.0" width="601" height="206"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <subviews>
-                                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="454" customClass="ProVocTesterMediaView">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="454" customClass="ProVocTesterMediaView">
                                         <rect key="frame" x="365" y="0.0" width="236" height="133"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" heightSizable="YES"/>
                                         <subviews>
-                                            <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="462" customClass="ProVocMovieViewContainer">
+                                            <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="462" customClass="ProVocMovieViewContainer">
                                                 <rect key="frame" x="114" y="0.0" width="122" height="133"/>
                                                 <autoresizingMask key="autoresizingMask" heightSizable="YES"/>
                                                 <connections>
@@ -368,7 +368,7 @@ Gw
                                             <outlet property="mRightView" destination="462" id="467"/>
                                         </connections>
                                     </customView>
-                                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="438">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="438">
                                         <rect key="frame" x="0.0" y="0.0" width="357" height="133"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         <subviews>
@@ -458,7 +458,7 @@ Gw
                                     <binding destination="-2" name="enabled" keyPath="canGiveAnswer" id="174"/>
                                 </connections>
                             </textField>
-                            <customView autoresizesSubviews="NO" fixedFrame="YES" id="375">
+                            <customView fixedFrame="YES" id="375">
                                 <rect key="frame" x="0.0" y="257" width="601" height="118"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
@@ -569,7 +569,7 @@ Gw
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="135" y="381" width="640" height="550"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1440" height="875"/>
-            <view key="contentView" autoresizesSubviews="NO" id="121" customClass="ProVocColoredWindowView">
+            <view key="contentView" id="121" customClass="ProVocColoredWindowView">
                 <rect key="frame" x="0.0" y="0.0" width="640" height="550"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
@@ -621,13 +621,13 @@ Gw
                             </binding>
                         </connections>
                     </button>
-                    <tabView autoresizesSubviews="NO" fixedFrame="YES" drawsBackground="NO" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="126">
+                    <tabView fixedFrame="YES" drawsBackground="NO" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="126">
                         <rect key="frame" x="0.0" y="483" width="640" height="67"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                         <font key="font" metaFont="system"/>
                         <tabViewItems>
                             <tabViewItem label="Tab" identifier="" id="132">
-                                <view key="view" autoresizesSubviews="NO" id="133">
+                                <view key="view" id="133">
                                     <rect key="frame" x="0.0" y="0.0" width="640" height="67"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
@@ -656,7 +656,7 @@ Gw
                                 </view>
                             </tabViewItem>
                             <tabViewItem label="View" identifier="" id="127">
-                                <view key="view" autoresizesSubviews="NO" id="128">
+                                <view key="view" id="128">
                                     <rect key="frame" x="0.0" y="0.0" width="640" height="67"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
@@ -746,15 +746,15 @@ Gw
                         <rect key="frame" x="17" y="72" width="606" height="375"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <customView autoresizesSubviews="NO" fixedFrame="YES" id="335">
+                            <customView fixedFrame="YES" id="335">
                                 <rect key="frame" x="0.0" y="0.0" width="606" height="135"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES"/>
                                 <subviews>
-                                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="457" customClass="ProVocTesterMediaView">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="457" customClass="ProVocTesterMediaView">
                                         <rect key="frame" x="366" y="0.0" width="240" height="133"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" heightSizable="YES"/>
                                         <subviews>
-                                            <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="468" customClass="ProVocMovieViewContainer">
+                                            <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="468" customClass="ProVocMovieViewContainer">
                                                 <rect key="frame" x="139" y="0.0" width="101" height="133"/>
                                                 <autoresizingMask key="autoresizingMask" heightSizable="YES"/>
                                                 <connections>
@@ -785,7 +785,7 @@ Gw
                                             <outlet property="mRightView" destination="468" id="469"/>
                                         </connections>
                                     </customView>
-                                    <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="439">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="439">
                                         <rect key="frame" x="0.0" y="0.0" width="362" height="133"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         <subviews>
@@ -856,14 +856,14 @@ Gw
                                     </customView>
                                 </subviews>
                             </customView>
-                            <box autoresizesSubviews="NO" fixedFrame="YES" title="Title" titlePosition="noTitle" id="158">
+                            <box fixedFrame="YES" title="Title" titlePosition="noTitle" id="158">
                                 <rect key="frame" x="-3" y="142" width="612" height="237"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <view key="contentView" id="BSg-tC-3om">
                                     <rect key="frame" x="3" y="3" width="606" height="231"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <customView autoresizesSubviews="NO" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="141" customClass="ProVocMCQView">
+                                        <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="141" customClass="ProVocMCQView">
                                             <rect key="frame" x="10" y="10" width="588" height="213"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <connections>
@@ -932,7 +932,7 @@ Gw
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="5" y="825" width="480" height="180"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1440" height="875"/>
-            <view key="contentView" autoresizesSubviews="NO" id="266">
+            <view key="contentView" id="266">
                 <rect key="frame" x="0.0" y="0.0" width="480" height="180"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
