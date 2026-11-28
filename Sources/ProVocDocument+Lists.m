@@ -872,12 +872,12 @@ static NSArray *sSelectedWords = nil;
 	if (total == 0)
 		title = NSLocalizedString(@"No word", @"");
 	else if (total == 1)
-		title = [NSString stringWithFormat:NSLocalizedString(@"%ld word", @""), (long)total];
+		title = [NSString stringWithFormat:NSLocalizedString(@"%i word", @""), (int)total];
 	else
-		title = [NSString stringWithFormat:NSLocalizedString(@"%ld words", @""), (long)total];
+		title = [NSString stringWithFormat:NSLocalizedString(@"%i words", @""), (int)total];
 	NSInteger visible = [mVisibleWords count];
 	if (visible != total)
-		title = [NSString stringWithFormat:NSLocalizedString(@"%ld of %@", @""), (long)visible, title];
+		title = [NSString stringWithFormat:NSLocalizedString(@"%i of %@", @""), (int)visible, title];
 	return title;
 }
 
@@ -1242,23 +1242,23 @@ static NSTimeInterval waitTime = 0;
 	NSString *pages;
 	NSInteger n = [mSelectedPages count];
     if (n <= 1)
-        pages = [NSString stringWithFormat:NSLocalizedString(@"%ld page selected", @""), (long)n];
+        pages = [NSString stringWithFormat:NSLocalizedString(@"%i page selected", @""), (int)n];
     else
-        pages = [NSString stringWithFormat:NSLocalizedString(@"%ld pages selected", @""), (long)n];
+        pages = [NSString stringWithFormat:NSLocalizedString(@"%i pages selected", @""), (int)n];
 	
 	NSInteger words = [mWords count];
 	NSInteger wordsToTest = [[self wordsToBeTested] count];
 	NSString *wordsCaption;
 	if (words <= 1) {
 		if (wordsToTest == words)
-	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%ld word to test", @""), (long)words];
+	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%i word to test", @""), (int)words];
 		else
-	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%ld of %ld word to test", @""), (long)wordsToTest, (long)words];
+	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%i of %i word to test", @""), (int)wordsToTest, (int)words];
 	} else {
 		if (wordsToTest == words)
-	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%ld words to test", @""), (long)words];
+	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%i words to test", @""), (int)words];
 		else
-	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%ld of %ld words to test", @""), (long)wordsToTest, (long)words];
+	        wordsCaption = [NSString stringWithFormat:NSLocalizedString(@"%i of %i words to test", @""), (int)wordsToTest, (int)words];
 	}
 		
 	return [NSString stringWithFormat:NSLocalizedString(@"pages: %@ and words: %@", @""), pages, wordsCaption];
