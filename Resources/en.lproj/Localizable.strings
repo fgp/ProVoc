@@ -45,9 +45,8 @@ Answers in %@.";
 "No Word To Submit Title" = "Empty Document";
 "No Word To Submit Message" = "This document contains no word. Enter some words or sentences with their respective translation in the “Editing” section.";
 "No Word To Test Empty Document Alert Title" = "Empty Document";
-"No Word To Test Empty Document Alert Message" = "This document contains no word. Enter some words or sentences with their respective translation in the “Editing” section. Alternatively, you can download existing vocabulary.";
+"No Word To Test Empty Document Alert Message" = "This document contains no word. Enter some words or sentences with their respective translation in the “Editing” section.";
 "No Word To Test Empty Document OK Button" = "OK";
-"No Word To Test Empty Document Download Button" = "Download…";
 "No Word To Test Empty Document Help Button" = "Help";
 "No Word To Test Alert Title" = "No word to train";
 "No Word To Test Alert Message" = "There is no word to train. Select another lesson, or modify the option “Train only”.";
@@ -242,10 +241,8 @@ Than Twice";
 "Movie Drag Destination Placeholder" = "Drop Movie Here";
 "Movie Play Fullscreen Item Title" = "Play in Full Size";
 
-"Homepage URL" = "http://www.arizona-software.ch/";
-"Bug Report URL" = "http://www.arizona-software.ch/provoc/feedback";
-"Download Vocabulary URL (v=%@)" = "http://www.arizona-software.ch/provoc/vocabulary/?from=app&lang=en&version=%@";
-"Discover Features URL (v=%@)" = "http://www.arizona-software.ch/provoc/features/?from=app&lang=en&version=%@";
+"Homepage URL" = "https://github.com/fgp/ProVoc";
+"Bug Report URL" = "https://github.com/fgp/ProVoc/issues";
 
 "Source Language Caption" = "Source:";
 "Target Language Caption" = "Target:";
@@ -310,7 +307,3 @@ Than Twice";
 "In one week" = "In one week";
 "In %i weeks" = "In %i weeks";
 
-"Leopard Only Feature Title" = "This version of ProVoc does not offer sound recording on the current version of the system";
-"Leopard Only Feature Message" = "This version of ProVoc is optimized for Mac OS X 10.5 Leopard, and does not offer sound recording for earlier versions of the system.";
-"Leopard Only Feature Download Button" = "Download ProVoc for the current system";
-"Leopard Only Feature Download URL" = "http://www.arizona-software.ch/provoc/download/?target=tiger";

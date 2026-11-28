@@ -14,10 +14,8 @@
 }
 -(IBAction)showPreferences:(id)sender;
 -(IBAction)checkForUpdates:(id)inSender;
--(IBAction)discoverProvoc:(id)inSender;
 -(IBAction)visitHomepage:(id)inSender;
 -(IBAction)reportBug:(id)inSender;
--(IBAction)downloadDocuments:(id)inSender;
 
 -(IBAction)toggleInspector:(id)inSender;
 

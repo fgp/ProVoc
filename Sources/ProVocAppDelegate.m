@@ -240,12 +240,6 @@
 	return document;
 }
 
--(IBAction)discoverProvoc:(id)inSender
-{
-	NSString *address = [NSString stringWithFormat:NSLocalizedString(@"Discover Features URL (v=%@)", @""), [[NSBundle mainBundle] infoDictionary][@"CFBundleShortVersionString"]];
-	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:address]];
-}
-
 -(IBAction)visitHomepage:(id)inSender
 {
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:NSLocalizedString(@"Homepage URL", @"")]];
@@ -254,12 +248,6 @@
 -(IBAction)reportBug:(id)inSender
 {
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:NSLocalizedString(@"Bug Report URL", @"")]];
-}
-
--(IBAction)downloadDocuments:(id)inSender
-{
-	NSString *address = [NSString stringWithFormat:NSLocalizedString(@"Download Vocabulary URL (v=%@)", @""), [[NSBundle mainBundle] infoDictionary][@"CFBundleShortVersionString"]];
-	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:address]];
 }
 
 -(IBAction)toggleInspector:(id)inSender

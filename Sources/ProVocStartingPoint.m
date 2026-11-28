@@ -62,9 +62,4 @@
 	[self idle];
 }
 
--(IBAction)downloadDocument:(id)inSender
-{
-	[[NSApp delegate] downloadDocuments:nil];
-}
-
 @end

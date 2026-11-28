@@ -1472,17 +1472,9 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 											NSLocalizedString(@"No Word To Test Empty Document Alert Message", @""),
 											NSLocalizedString(@"No Word To Test Empty Document OK Button", @""),
 											NSLocalizedString(@"No Word To Test Empty Document Help Button", @""),
-											NSLocalizedString(@"No Word To Test Empty Document Download Button", @""));
-			switch (returnCode) {
-				case NSAlertDefaultReturn:
-					break;
-				case NSAlertAlternateReturn:
-					[NSApp showHelp:nil];
-					break;
-				case NSAlertOtherReturn:
-					[[NSApp delegate] downloadDocuments:nil];
-					break;
-			}
+											nil);
+			if (returnCode == NSAlertAlternateReturn)
+				[NSApp showHelp:nil];
 			[self setMainTab:1];
 		} else
 			NSRunAlertPanel(NSLocalizedString(@"No Word To Test Alert Title", @""), NSLocalizedString(@"No Word To Test Alert Message", @""), nil, nil, nil);

@@ -19,6 +19,5 @@
 
 -(IBAction)newDocument:(id)inSender;
 -(IBAction)openDocument:(id)inSender;
--(IBAction)downloadDocument:(id)inSender;
 
 @end
