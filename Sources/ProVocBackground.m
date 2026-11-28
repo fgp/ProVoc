@@ -177,7 +177,9 @@
         [bundleSearchPaths addObject:[currPath stringByAppendingPathComponent:@"Application Support/ProVoc/PlugIns"]];
         [bundleSearchPaths addObject:[currPath stringByAppendingPathComponent:@"Application Support/ProVoc/Backgrounds"]];
 	}
-    [bundleSearchPaths addObject:[[NSBundle mainBundle] builtInPlugInsPath]];
+    // The built-in backgrounds are data-only bundles, so they are shipped as resources rather than
+    // in Contents/PlugIns, where code signing would treat them as nested code
+    [bundleSearchPaths addObject:[[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"PlugIns"]];
     
     searchPathEnum = [bundleSearchPaths objectEnumerator];
     while (currPath = [searchPathEnum nextObject]) {

@@ -166,7 +166,7 @@
 		A760F1C60A288B9B00C6128B /* ProVocViewOptions.xib in Resources */ = {isa = PBXBuildFile; fileRef = A760F1C40A288B9B00C6128B /* ProVocViewOptions.xib */; };
 		A76349B50A16054E00054021 /* ProVoc.icns in Resources */ = {isa = PBXBuildFile; fileRef = A76349B30A16054E00054021 /* ProVoc.icns */; };
 		A76349B60A16054E00054021 /* ProVocFile.icns in Resources */ = {isa = PBXBuildFile; fileRef = A76349B40A16054E00054021 /* ProVocFile.icns */; };
-		A76349DC0A1605ED00054021 /* PlugIns in CopyFiles */ = {isa = PBXBuildFile; fileRef = A72859E60A1601170082642D /* PlugIns */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		A76349DC0A1605ED00054021 /* PlugIns in CopyFiles */ = {isa = PBXBuildFile; fileRef = A72859E60A1601170082642D /* PlugIns */; };
 		A78A62AC0A895A220091CE4C /* ProVocDocument+WidgetLog.m in Sources */ = {isa = PBXBuildFile; fileRef = A78A62AA0A895A220091CE4C /* ProVocDocument+WidgetLog.m */; };
 		E2187E6117A1BCC500D75E78 /* SoundRecorderController.m in Sources */ = {isa = PBXBuildFile; fileRef = E2187E6017A1BB1B00D75E78 /* SoundRecorderController.m */; };
 		F93831B5284E2F0200458F54 /* ProVocMovieView.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857190A15FFA20082642D /* ProVocMovieView.m */; };
@@ -204,7 +204,7 @@
 		A76349C30A1605C900054021 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
-			dstPath = Contents;
+			dstPath = Contents/Resources;
 			dstSubfolderSpec = 1;
 			files = (
 				A76349DC0A1605ED00054021 /* PlugIns in CopyFiles */,
@@ -1328,7 +1328,6 @@
 				COPY_PHASE_STRIP = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				PRODUCT_NAME = Aggregate;
-				ZERO_LINK = NO;
 			};
 			name = Release;
 		};
@@ -1338,9 +1337,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = "\"$(PROJECT_DIR)/Frameworks\"";
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREFIX_HEADER = Sources/ProVoc_Prefix.pch;
 				INFOPLIST_FILE = Resources/Info.plist;
@@ -1354,7 +1351,6 @@
 				PRODUCT_NAME = ProVoc;
 				SDKROOT = macosx;
 				WRAPPER_EXTENSION = app;
-				ZERO_LINK = YES;
 			};
 			name = Debug;
 		};
@@ -1362,10 +1358,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
+				ENABLE_HARDENED_RUNTIME = YES;
 				COMBINE_HIDPI_IMAGES = YES;
-				FRAMEWORK_SEARCH_PATHS = "\"$(PROJECT_DIR)/Frameworks\"";
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
-				GCC_MODEL_TUNING = G5;
 				GCC_PREFIX_HEADER = Sources/ProVoc_Prefix.pch;
 				INFOPLIST_FILE = Resources/Info.plist;
 				INSTALL_PATH = "$(HOME)/Applications";
@@ -1403,7 +1398,6 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CODE_SIGN_FLAGS = "--deep";
 			};
 			name = Debug;
 		};
@@ -1428,7 +1422,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				OTHER_CODE_SIGN_FLAGS = "--deep";
 			};
 			name = Release;
 		};
