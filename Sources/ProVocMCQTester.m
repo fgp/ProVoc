@@ -144,10 +144,10 @@
 	if (!mImageMCQ)
 		return nil;
 	NSString *imageMedia = [inWord imageMedia];
-	NSString *movieMedia = [inWord movieMedia];
-	if (!imageMedia && !movieMedia)
+	// Movies cannot be displayed since QTKit was removed; words with only a movie fall back to text
+	if (!imageMedia)
 		return nil;
-	return [[[ProVocMediaReference alloc] initWithImageMedia:imageMedia movieMedia:movieMedia] autorelease];
+	return [[[ProVocMediaReference alloc] initWithImageMedia:imageMedia movieMedia:nil] autorelease];
 }
 
 -(id)sourceAnswerFromWord:(ProVocWord *)inWord

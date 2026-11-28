@@ -89,6 +89,9 @@
 @interface ProVocInspector (Audio)
 
 -(BOOL)canRecordAudio;
+-(BOOL)canCaptureAudio;
+-(BOOL)canCaptureImage;
+-(BOOL)canCaptureMovie;
 -(BOOL)canRemoveAudio:(NSString *)inKey;
 -(void)playSoundFile:(NSString *)inSoundFile forAudio:(NSString *)inKey ofWord:(ProVocWord *)inWord;
 -(BOOL)playNextSound;

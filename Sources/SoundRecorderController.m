@@ -22,12 +22,12 @@
 
 - (NSString *)captureMovie;
 {
-    return @"";
+    return nil;
 }
 
 - (NSImage *)captureImage;
 {
-    return @"";
+    return nil;
 }
 
 @end

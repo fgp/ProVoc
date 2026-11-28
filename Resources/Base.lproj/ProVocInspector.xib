@@ -47,7 +47,7 @@
                             </buttonCell>
                             <connections>
                                 <action selector="recordTargetAudio:" target="-2" id="101"/>
-                                <binding destination="-2" name="enabled" keyPath="canRecordAudio" id="99"/>
+                                <binding destination="-2" name="enabled" keyPath="canCaptureAudio" id="99"/>
                             </connections>
                         </button>
                         <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="84">
@@ -98,7 +98,7 @@
                             </buttonCell>
                             <connections>
                                 <action selector="recordSourceAudio:" target="-2" id="100"/>
-                                <binding destination="-2" name="enabled" keyPath="canRecordAudio" id="98"/>
+                                <binding destination="-2" name="enabled" keyPath="canCaptureAudio" id="98"/>
                             </connections>
                         </button>
                         <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="76">
@@ -293,7 +293,7 @@
                     </buttonCell>
                     <connections>
                         <action selector="recordImage:" target="-2" id="260"/>
-                        <binding destination="-2" name="enabled" keyPath="canModifyImage" id="262"/>
+                        <binding destination="-2" name="enabled" keyPath="canCaptureImage" id="262"/>
                     </connections>
                 </button>
                 <popUpButton fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="132" customClass="ProVocActionPopUpButton">
@@ -343,7 +343,7 @@
                     </buttonCell>
                     <connections>
                         <action selector="recordMovie:" target="-2" id="265"/>
-                        <binding destination="-2" name="enabled" keyPath="canModifyMovie" id="266"/>
+                        <binding destination="-2" name="enabled" keyPath="canCaptureMovie" id="266"/>
                     </connections>
                 </button>
                 <tabView fixedFrame="YES" drawsBackground="NO" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="171">

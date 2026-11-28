@@ -328,6 +328,23 @@
 	return [self selectedWord] != nil;
 }
 
+// Recording from a microphone or camera relied on QuickTime and has not been reimplemented
+// (SoundRecorderController is only a stub), so all capture actions are disabled.
+-(BOOL)canCaptureAudio
+{
+	return NO;
+}
+
+-(BOOL)canCaptureImage
+{
+	return NO;
+}
+
+-(BOOL)canCaptureMovie
+{
+	return NO;
+}
+
 -(BOOL)canRemoveMovie
 {
 	NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
@@ -346,8 +363,12 @@
 -(BOOL)validateMenuItem:(NSMenuItem *)inItem
 {
 	SEL action = [inItem action];
-	if (action == @selector(importImage:) || action == @selector(importMovie:))
+	if (action == @selector(importImage:))
 		return [self hasSelection];
+	if (action == @selector(importMovie:))
+		return NO; // Movie support was removed together with QTKit
+	if (action == @selector(soundInput:))
+		return [self canCaptureAudio];
 	if (action == @selector(removeImage:) || action == @selector(exportImage:))
 		return [self canRemoveImage];
 	if (action == @selector(removeMovie:) || action == @selector(exportMovie:))
@@ -451,6 +472,8 @@
 
 -(void)recordAudio:(NSString *)inKey
 {
+	if (![self canCaptureAudio])
+		return;
 	if (([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0)
     {
 		[self recordAudioImmediately:inKey];
@@ -522,7 +545,7 @@ static BOOL sRecording = NO;
 
 -(IBAction)recordImage:(id)inSender
 {
-	if (!sRecording) {
+	if (!sRecording && [self canCaptureImage]) {
 		sRecording = YES;
 		NSImage *image = [[SoundRecorderController sharedGrabber] captureImage];
 		sRecording = NO;
@@ -574,7 +597,7 @@ static BOOL sRecording = NO;
 
 -(IBAction)recordMovie:(id)inSender
 {
-	if (!sRecording) {
+	if (!sRecording && [self canCaptureMovie]) {
 		sRecording = YES;
 		NSString *file = [[SoundRecorderController sharedGrabber] captureMovie];
 		sRecording = NO;
@@ -598,19 +621,19 @@ static BOOL sRecording = NO;
 		case 122: // F1
 			if (!record)
 				[self playSourceAudio:nil];
-			else if ([self canRecordAudio])
+			else if ([self canCaptureAudio])
 				[self recordAudioImmediately:@"Source"];
 			return YES;
 		case 120: // F2
 			if (!record)
 				[self playTargetAudio:nil];
-			else if ([self canRecordAudio])
+			else if ([self canCaptureAudio])
 				[self recordAudioImmediately:@"Target"];
 			return YES;
 		case 99: // F3
 			if (!record)
 				[[mDocument imageOfWord:[self selectedWord]] displayInFullSize];
-			else if ([self canModifyImage])
+			else if ([self canCaptureImage])
 				[self recordImage:nil];
 			return YES;
 		case 118: // F4
@@ -619,7 +642,7 @@ static BOOL sRecording = NO;
 					[[mDocument movieOfWord:[self selectedWord]] displayInFullSize];
 				else
 					[mWordMovieView play:nil];
-			} else if ([self canModifyMovie])
+			} else if ([self canCaptureMovie])
 				[self recordMovie:nil];
 			return YES;
 		default:
@@ -830,7 +853,7 @@ error:
 
 -(void)recordAudioImmediately:(NSString *)inKey
 {
-	if (![self canRecordAudio])
+	if (![self canRecordAudio] || ![self canCaptureAudio])
 		return;
 	[self stopPlayingSound];
 	NSString *soundFile = [[self sharedSoundRecorderController] singleShotRecord];
