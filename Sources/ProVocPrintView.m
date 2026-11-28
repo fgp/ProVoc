@@ -198,7 +198,7 @@
 	return YES;
 }
 
--(NSRect)rectForPage:(int)inPage
+-(NSRect)rectForPage:(NSInteger)inPage
 {
 	NSRect rect = NSZeroRect;
 	mCurrentPage = mPages[inPage - 1];

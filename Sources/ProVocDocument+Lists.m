@@ -60,7 +60,7 @@ static NSArray *sDraggedItems = nil;
 	return [item respondsToSelector:@selector(children)];
 }
 
--(id)outlineView:(NSOutlineView *)inOutlineView child:(int)inIndex ofItem:(id)inItem
+-(id)outlineView:(NSOutlineView *)inOutlineView child:(NSInteger)inIndex ofItem:(id)inItem
 {
 	id item = [self itemForOutlineView:inOutlineView item:inItem];
 	if ([item respondsToSelector:@selector(children)])
@@ -162,7 +162,7 @@ static NSArray *sDraggedItems = nil;
 	return YES;
 }
 
--(NSDragOperation)outlineView:(NSOutlineView *)inOutlineView validateDrop:(id <NSDraggingInfo>)inInfo proposedItem:(id)inItem proposedChildIndex:(int)inIndex
+-(NSDragOperation)outlineView:(NSOutlineView *)inOutlineView validateDrop:(id <NSDraggingInfo>)inInfo proposedItem:(id)inItem proposedChildIndex:(NSInteger)inIndex
 {
     NSDragOperation operation = [inInfo draggingSourceOperationMask];
 	operation = operation == NSDragOperationCopy ? NSDragOperationCopy : NSDragOperationMove;
@@ -236,7 +236,7 @@ static NSArray *sDraggedItems = nil;
 			NSEnumerator *enumerator = [draggedItems reverseObjectEnumerator];
 			ProVocSource *draggedItem;
 			while (draggedItem = [enumerator nextObject])
-				if ([draggedItem parent] == item && [[[draggedItem parent] children] indexOfObjectIdenticalTo:draggedItem] <= index)
+				if ([draggedItem parent] == item && [[(ProVocChapter *)[draggedItem parent] children] indexOfObjectIdenticalTo:draggedItem] <= index)
 					index--;
 			removeFromParents = YES;
 			ok = YES;
@@ -353,7 +353,7 @@ static NSArray *sDraggedItems = nil;
 		return [mVisibleWords count] + ([self displayExtraRowInTableView:inTableView] ? 1 : 0);
 }
 
--(id)tableView:(NSTableView *)inTableView objectValueForTableColumn:(NSTableColumn *)inTableColumn row:(int)inRowIndex
+-(id)tableView:(NSTableView *)inTableView objectValueForTableColumn:(NSTableColumn *)inTableColumn row:(NSInteger)inRowIndex
 {
 	if (inTableView == mPresetTableView)
 		return [self presets][inRowIndex];
@@ -366,7 +366,7 @@ static NSArray *sDraggedItems = nil;
 		return [word objectForIdentifier:[inTableColumn identifier]];
 }
 
--(void)tableView:(NSTableView *)inTableView setObjectValue:(id)inObject forTableColumn:(NSTableColumn *)inTableColumn row:(int)inRowIndex
+-(void)tableView:(NSTableView *)inTableView setObjectValue:(id)inObject forTableColumn:(NSTableColumn *)inTableColumn row:(NSInteger)inRowIndex
 {
 	if (inTableView == mPresetTableView)
 		return;
@@ -395,7 +395,7 @@ static NSArray *sDraggedItems = nil;
 	}
 }
 
--(BOOL)tableView:(NSTableView *)inTableView shouldEditTableColumn:(NSTableColumn *)inTableColumn row:(int)inRowIndex
+-(BOOL)tableView:(NSTableView *)inTableView shouldEditTableColumn:(NSTableColumn *)inTableColumn row:(NSInteger)inRowIndex
 {
 	if (inTableView == mPresetTableView) {
 		[self setEditingPreset:!mEditingPreset];
@@ -470,7 +470,7 @@ static NSArray *sDraggedItems = nil;
 		return NO;
 }
 
--(NSDragOperation)tableView:(NSTableView *)inTableView validateDrop:(id <NSDraggingInfo>)inInfo proposedRow:(int)inRow proposedDropOperation:(NSTableViewDropOperation)inOperation
+-(NSDragOperation)tableView:(NSTableView *)inTableView validateDrop:(id <NSDraggingInfo>)inInfo proposedRow:(NSInteger)inRow proposedDropOperation:(NSTableViewDropOperation)inOperation
 {
 	if (inTableView == mPresetTableView) {
 		if (inOperation == NSTableViewDropOn)
@@ -545,7 +545,7 @@ static NSArray *sDraggedItems = nil;
 	[mWordTableView scrollRowToVisible:row];
 }
 
--(BOOL)tableView:(NSTableView *)inTableView acceptDrop:(id <NSDraggingInfo>)inInfo row:(int)inRow dropOperation:(NSTableViewDropOperation)inOperation
+-(BOOL)tableView:(NSTableView *)inTableView acceptDrop:(id <NSDraggingInfo>)inInfo row:(NSInteger)inRow dropOperation:(NSTableViewDropOperation)inOperation
 {
 	if (inTableView == mPresetTableView) {
 		NSData *data = [[inInfo draggingPasteboard] dataForType:PRESET_PBOARD_TYPE];
@@ -639,7 +639,7 @@ static NSArray *sDraggedItems = nil;
 		[self insertWords:words row:row];
 }
 
--(void)tableView:(NSTableView *)inTableView willDisplayCell:(id)inCell forTableColumn:(NSTableColumn *)inTableColumn row:(int)inRowIndex
+-(void)tableView:(NSTableView *)inTableView willDisplayCell:(id)inCell forTableColumn:(NSTableColumn *)inTableColumn row:(NSInteger)inRowIndex
 {
 	ProVocWord *word;
 	int label;
@@ -1408,7 +1408,7 @@ static NSTimeInterval waitTime = 0;
 		while ((encoding = *encodings++))
 			if (encoding <= 30)
 				*myEncodings++ = encoding;
-		*myEncodings = nil;
+		*myEncodings = 0;
 	}
 	return encodings;
 }

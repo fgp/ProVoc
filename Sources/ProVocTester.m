@@ -387,8 +387,8 @@ static NSMutableArray *sCurrentTesters = nil;
 
 NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 {
-	int nA = [left number];
-	int nB = [right number];
+	int nA = [(ProVocWord *)left number];
+	int nB = [(ProVocWord *)right number];
 	if (nA == nB)
 		return 0;
 	else if (nA < nB)
@@ -2247,7 +2247,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(void)setLabel:(id)inSender
 {
-	[(id)[self delegate] setLabel:inSender];
+	[(ProVocTester *)[self delegate] setLabel:inSender];
 }
 
 -(void)flagsChanged:(NSEvent *)inEvent

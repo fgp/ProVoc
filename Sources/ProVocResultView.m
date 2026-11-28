@@ -84,7 +84,7 @@
 		if (total)
 			radius = 0;
 		else
-			radius *= abs([self positionToDegrees:inFrom] - [self positionToDegrees:inTo]) >= 180 ? 0.5 : 0.67;
+			radius *= fabs([self positionToDegrees:inFrom] - [self positionToDegrees:inTo]) >= 180 ? 0.5 : 0.67;
 		NSRect rect;
 		rect.origin.x = origin.x + cos(angle) * radius;
 		rect.origin.y = origin.y + sin(angle) * radius;

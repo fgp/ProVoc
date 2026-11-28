@@ -975,7 +975,7 @@ static ProVocDocument *sCurrentDocument = nil;
 			index = [[chapter children] indexOfObjectIdenticalTo:selection] + 1;
 		}
 		if ([inSource isKindOfClass:[ProVocChapter class]] || ![mPageOutlineView isItemExpanded:chapter]) {
-			id parent = (ProVocChapter *)[chapter parent];
+			ProVocChapter *parent = (ProVocChapter *)[chapter parent];
 			if (!parent) {
 				chapter = [mProVocData rootChapter];
 				index = -1;
@@ -1531,7 +1531,7 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 	return ![self canResumeTest];
 }
 
--(BOOL)tableView:(NSTableView *)inTableView shouldSelectRow:(int)inRowIndex
+-(BOOL)tableView:(NSTableView *)inTableView shouldSelectRow:(NSInteger)inRowIndex
 {
 	if (inTableView == mPresetTableView)
 		return [self canModifyTestParameters];
