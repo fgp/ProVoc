@@ -57,7 +57,7 @@ static BOOL sRunningFullscreen = NO;
 {
 	if (sRunningFullscreen)
 		return;
-	[self pause:nil];
+	// TODO: pause playback once movie playback is reimplemented (QTKit was removed)
 	[[self movie] displayInFullSize];
 }
 
@@ -85,8 +85,7 @@ static BOOL sRunningFullscreen = NO;
 
 -(void)playIfVisible:(id)inSender
 {
-	if (![self isHidden])
-		[self play:inSender];
+	// TODO: start playback once movie playback is reimplemented (QTKit was removed)
 }
 
 @end

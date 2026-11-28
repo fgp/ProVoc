@@ -506,9 +506,8 @@
 		id movie = [mDelegate movieForAnswer:answer];
 		if (movie)
 			mMovies[key] = movie;
-		NSImage *image = [movie posterImage];
-		if (!image)
-			image = [mDelegate imageForAnswer:answer];
+		// Movie poster frames came from QTKit, which was removed
+		NSImage *image = [mDelegate imageForAnswer:answer];
 		if (image)
 			mImages[key] = image;
 		index++;

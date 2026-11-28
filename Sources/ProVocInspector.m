@@ -456,35 +456,9 @@
 	[self removeAudio:@"Target" language:[mDocument targetLanguage]];
 }
 
--(SoundRecorderController *)sharedSoundRecorderController
-{
-	if ([NSApp systemVersion] < 0x1050)
-    {
-		NSInteger result = NSRunAlertPanel(NSLocalizedString(@"Leopard Only Feature Title", @""), NSLocalizedString(@"Leopard Only Feature Message", @""), NSLocalizedString(@"OK", @""), NSLocalizedString(@"Leopard Only Feature Download Button", @""), nil);
-		if (result == NSAlertAlternateReturn) {
-			[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:NSLocalizedString(@"Leopard Only Feature Download URL", @"")]];
-		}
-		return nil;
-	}
-    
-    return [SoundRecorderController sharedController];
-}
-
 -(void)recordAudio:(NSString *)inKey
 {
-	if (![self canCaptureAudio])
-		return;
-	if (([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0)
-    {
-		[self recordAudioImmediately:inKey];
-    }
-	else if ([[self sharedSoundRecorderController] runModal])
-    {
-		ProVocWord *word = [self selectedWord];
-		[mDocument willChangeWord:word];
-		[mDocument setAudioFile:[[self sharedSoundRecorderController] recordedFile] forKey:inKey ofWord:word];
-		[mDocument didChangeWord:word];
-	}
+	// Audio recording relied on QuickTime and has not been reimplemented (see -canCaptureAudio)
 }
 
 -(IBAction)recordSourceAudio:(id)inSender
@@ -499,7 +473,7 @@
 
 -(IBAction)soundInput:(id)inSender
 {
-	[[self sharedSoundRecorderController] settings:inSender];
+	// Sound input settings belonged to the removed audio recorder (see -canCaptureAudio)
 }
 
 -(IBAction)importImage:(id)inSender
@@ -637,12 +611,9 @@ static BOOL sRecording = NO;
 				[self recordImage:nil];
 			return YES;
 		case 118: // F4
-			if (!record) {
-				if (![self isViewVisibleWithIdentifier:@"Movie"] || ([inEvent modifierFlags] & (NSShiftKeyMask | NSAlternateKeyMask)) != 0)
-					[[mDocument movieOfWord:[self selectedWord]] displayInFullSize];
-				else
-					[mWordMovieView play:nil];
-			} else if ([self canCaptureMovie])
+			if (!record)
+				[[mDocument movieOfWord:[self selectedWord]] displayInFullSize];
+			else if ([self canCaptureMovie])
 				[self recordMovie:nil];
 			return YES;
 		default:
@@ -853,14 +824,7 @@ error:
 
 -(void)recordAudioImmediately:(NSString *)inKey
 {
-	if (![self canRecordAudio] || ![self canCaptureAudio])
-		return;
-	[self stopPlayingSound];
-	NSString *soundFile = [[self sharedSoundRecorderController] singleShotRecord];
-	if (!soundFile)
-		return;
-	[self setAudio:inKey file:soundFile];
-	[self performSelector:@selector(playAudio:) withObject:inKey afterDelay:0.25];
+	// Audio recording relied on QuickTime and has not been reimplemented (see -canCaptureAudio)
 }
 
 @end

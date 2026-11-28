@@ -74,6 +74,5 @@
 
 -(void)selectPaneAtIndex:(unsigned)inIndex;
 -(void)setupToolbar;
--(NSView *)updateView;
 
 @end

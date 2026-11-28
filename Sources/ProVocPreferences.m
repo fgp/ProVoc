@@ -264,17 +264,13 @@
 	NSWindow *window = [self window];
 	[[window toolbar] setSelectedItemIdentifier:mPaneLabels[inIndex]];
 
-	float factor = 1.0;
-	if ([NSApp systemVersion] >= 0x1040)
-		factor = [window userSpaceScaleFactor];
 	NSView *paneView = mPaneViews[inIndex];
 	NSView *view = [window contentView];
-	float deltaHeight = [paneView frame].size.height - [view frame].size.height;
+	CGFloat deltaHeight = [paneView frame].size.height - [view frame].size.height;
 	NSRect frameRect = [window frame];
-	deltaHeight *= factor;
 	frameRect.origin.y -= deltaHeight;
 	frameRect.size.height += deltaHeight;
-	frameRect.size.width = [paneView frame].size.width * factor;
+	frameRect.size.width = [paneView frame].size.width;
 
 	[[view subviews] makeObjectsPerformSelector:@selector(removeFromSuperview)];
 	[window setFrame:frameRect display:YES animate:YES];

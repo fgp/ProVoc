@@ -78,6 +78,10 @@
 
 -(BOOL)handleKeyDownEvent:(NSEvent *)inEvent;
 
+-(BOOL)canCaptureAudio;
+-(BOOL)canCaptureImage;
+-(BOOL)canCaptureMovie;
+
 @end
 
 @interface ProVocInspector (Media)
@@ -89,9 +93,6 @@
 @interface ProVocInspector (Audio)
 
 -(BOOL)canRecordAudio;
--(BOOL)canCaptureAudio;
--(BOOL)canCaptureImage;
--(BOOL)canCaptureMovie;
 -(BOOL)canRemoveAudio:(NSString *)inKey;
 -(void)playSoundFile:(NSString *)inSoundFile forAudio:(NSString *)inKey ofWord:(ProVocWord *)inWord;
 -(BOOL)playNextSound;
