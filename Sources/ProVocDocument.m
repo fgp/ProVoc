@@ -2686,9 +2686,13 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(NSData *)data
 {
-	NSDictionary *info = @{@"Data": mProVocData,
-											@"PageExpandedState": [mPageOutlineView expandedState],
-											@"SelectedPages": [mPageOutlineView selectedRowIndexes]};
+	// The outline view does not exist yet for documents created without a window (e.g. by a script),
+	// and a dictionary literal must not contain nil
+	NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObject:mProVocData forKey:@"Data"];
+	if ([mPageOutlineView expandedState])
+		info[@"PageExpandedState"] = [mPageOutlineView expandedState];
+	if ([mPageOutlineView selectedRowIndexes])
+		info[@"SelectedPages"] = [mPageOutlineView selectedRowIndexes];
 	return [PseudoKeyedArchiver archivedDataWithRootObject:info];
 }
 
@@ -2746,8 +2750,9 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(NSData *)presetData
 {
-	NSDictionary *info = @{@"Presets": [self presets],
-											@"SelectedPreset": [mPresetTableView selectedRowIndexes]};
+	NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObject:[self presets] forKey:@"Presets"];
+	if ([mPresetTableView selectedRowIndexes])
+		info[@"SelectedPreset"] = [mPresetTableView selectedRowIndexes];
 	return [PseudoKeyedArchiver archivedDataWithRootObject:info];
 }
 
