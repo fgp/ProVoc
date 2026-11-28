@@ -1,7 +1,48 @@
 # ProVoc – open issues
 
-State after the modernization work (deployment target macOS 12, builds with the current SDK).
-Items are roughly ordered by value. "Tested" means checked in the running app on copies of documents.
+## Where we stopped (2026-11-29)
+
+- **Released:** v0.95 (`v0.95-4.2.3reboot`, GitHub pre-release, universal arm64+x86_64, ad-hoc
+  signed with hardened runtime, **not** Developer-ID signed or notarized). About box shows
+  "4.2.3 reboot v0.95". `master` is pushed and matches the tag.
+- **Next steps, in the order we planned:**
+  1. Test more thoroughly (see "How to test" below), especially the *Release* build: all four
+     test kinds, printing, card printing, Preferences, Inspector, resizing, saving via the UI.
+  2. Easy items next: remove dead remnants, the empty `/tmp/ProVoc<hex>` folders after saves,
+     the remaining nil-literal sites, the Inspector panel starting off screen.
+  3. Update the Status section of `README.md` (Releases already points to v0.95): it still says
+     "Intel only, macOS 12.4, untested on Apple Silicon"; the build is now universal and runs on
+     the current macOS on Apple Silicon.
+  4. Developer ID signing + notarization once the paid Apple Developer membership exists
+     (then: `security find-identity -v -p codesigning`, `xcrun notarytool store-credentials`,
+     sign Release, zip with `ditto -c -k --sequesterRsrc --keepParent`, notarize, staple, `spctl`).
+  5. Bigger items: file-wrapper saving, AVFoundation movies/recording, Dark Mode.
+- Decisions still open: keep bundle id `ch.arizona-software.provoc`? (kept so far, preserves
+  preferences); what the bundle identifier/copyright/Credits should say.
+
+## How to work on this (practical notes)
+
+- **Never modify the user's real documents in `~/Documents` (`*.pvoc`).** Test only on copies
+  (e.g. `cp -Rp ~/Documents/X.pvoc /tmp/pvoc-test/`). Record `shasum` of the originals before a
+  session and check them after. The app reopens the most recent document at launch
+  (`applicationShouldOpenUntitledFile:`), which can be an original: close it without saving.
+  The shared Xcode scheme has "ignore persistent state" on (untracked `xcshareddata`).
+- Build: `xcodebuild -project ProVoc.xcodeproj -scheme ProVoc -configuration Release
+  -derivedDataPath /tmp/provoc-release build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO`.
+  Xcode may build from a stale in-memory copy of `project.pbxproj` after external edits; a
+  command-line build with a fresh `-derivedDataPath` is the reliable check.
+- GitHub CLI lives at `/opt/local/bin/gh` (MacPorts, not on the default PATH); it is logged in as
+  `fgp`. Release recipe: bump version in `Resources/Info.plist` (`CFBundleVersion`,
+  `CFBundleShortVersionString`), commit, build, zip, `git tag -a`, push, `gh release create`.
+- UI inspection from the terminal is not possible (no screen-recording/accessibility permission).
+  What worked: run under the Xcode debugger, `process load` a small helper dylib to dump windows
+  and render views to PNG, drive scripting via `osascript` against the app (the sdef commands).
+  lldb stops on every ObjC exception, even handled ones; disable the `objc_exception_throw`
+  breakpoint when calling code that throws internally.
+- Test documents: Spanish (small), Srpski, Kroatisch (has an empty Media folder), Japanese (large).
+
+Items below are roughly ordered by value. "Tested" means checked in the running app on copies of
+documents.
 
 ## Bugs / correctness
 
@@ -68,11 +109,15 @@ Items are roughly ordered by value. "Tested" means checked in the running app on
 
 ## Release / distribution
 
-- Signing identity, team, notarization workflow are not set up (Release builds are ad-hoc signed
-  with hardened runtime and pass `codesign --verify --strict --deep`).
-- Version strings: `CFBundleVersion` is `4.2.3 reboot v0.91` (must be a dotted number for the
-  App Store / notarization tooling) and is shown in the About box via `ARAboutDialog.m`.
-  `CFBundleIdentifier`, `CFBundleSignature`, copyright and Credits.rtf still name Arizona Software.
+- Signing identity, team, notarization workflow are not set up: no Developer ID certificate yet
+  (needs the paid membership). Release builds are ad-hoc signed with hardened runtime and pass
+  `codesign --verify --strict --deep`; users must use "Open Anyway" / remove the quarantine flag
+  (documented in the release notes). Hardened runtime has not been exercised with recording
+  (needs the audio-input entitlement once recording returns).
+- `README.md` Status section is out of date (see "Where we stopped").
+- Version strings: `CFBundleVersion` is `4.2.3 reboot v0.95` (not a dotted number, which the App
+  Store / some tooling want; it is shown in the About box via `ARAboutDialog.m`, so changing it
+  means showing `CFBundleShortVersionString` instead). `CFBundleIdentifier`, `CFBundleSignature`, copyright and Credits.rtf still name Arizona Software.
 - Spotlight: the old importer was removed. A new 64-bit mdimporter (or Core Spotlight) would be
   needed for `ProVocSpotlighter` search to find words inside documents.
 - The Help is bundled HTML opened in the browser (Help Book format is no longer supported); the
