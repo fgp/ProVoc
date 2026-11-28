@@ -74,11 +74,11 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>4.2.3-reboot-v0.91</string>
+	<string>4.2.3-reboot-v0.95</string>
 	<key>CFBundleSignature</key>
 	<string>PVOC</string>
 	<key>CFBundleVersion</key>
-	<string>4.2.3 reboot v0.91</string>
+	<string>4.2.3 reboot v0.95</string>
 	<key>NSAppleScriptEnabled</key>
 	<true/>
 	<key>NSHighResolutionCapable</key>
