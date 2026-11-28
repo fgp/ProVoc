@@ -383,7 +383,7 @@ static NSMutableArray *sCurrentTesters = nil;
 	return mMode;
 }
 
-int SORT_BY_NUMBER(id left, id right, void *info)
+NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 {
 	int nA = [left number];
 	int nB = [right number];
