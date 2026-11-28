@@ -121,5 +121,28 @@
 			</array>
 		</dict>
 	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>com.apple.package</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>ProVoc Document</string>
+			<key>UTTypeIconFile</key>
+			<string>ProVocFile.icns</string>
+			<key>UTTypeIdentifier</key>
+			<string>ch.arizona-software.provoc.vocabulary</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>pvoc</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

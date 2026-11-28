@@ -150,7 +150,6 @@
 		A7285E500A1603D00082642D /* Warning.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E220A1603D00082642D /* Warning.tiff */; };
 		A7285E530A1604190082642D /* iPod.scpt in Resources */ = {isa = PBXBuildFile; fileRef = A72857D90A1600000082642D /* iPod.scpt */; };
 		A737D5FB0ADDA1760008C421 /* ProVocSlideshowControlView.m in Sources */ = {isa = PBXBuildFile; fileRef = A737D5F90ADDA1760008C421 /* ProVocSlideshowControlView.m */; };
-		A75018250DED23D400A83E3A /* ProVoc.mdimporter in CopyFiles */ = {isa = PBXBuildFile; fileRef = A750180D0DED23CE00A83E3A /* ProVoc.mdimporter */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		A7572B1A0A187FCB00E4912F /* ProVocSpotlighter.m in Sources */ = {isa = PBXBuildFile; fileRef = A7572B180A187FCB00E4912F /* ProVocSpotlighter.m */; };
 		A7572B230A1880AC00E4912F /* ProVocSpotlighter.xib in Resources */ = {isa = PBXBuildFile; fileRef = A7572B210A1880AC00E4912F /* ProVocSpotlighter.xib */; };
 		A7572E6D0A18CB5100E4912F /* ProVocTimerView.m in Sources */ = {isa = PBXBuildFile; fileRef = A7572E6B0A18CB5100E4912F /* ProVocTimerView.m */; };
@@ -190,7 +189,6 @@
 			dstPath = Contents/Library/Spotlight;
 			dstSubfolderSpec = 1;
 			files = (
-				A75018250DED23D400A83E3A /* ProVoc.mdimporter in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -406,7 +404,6 @@
 		A730692E0A1E11D100B7A808 /* main.applescript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.applescript; path = main.applescript; sourceTree = "<group>"; };
 		A737D5F80ADDA1760008C421 /* ProVocSlideshowControlView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocSlideshowControlView.h; sourceTree = "<group>"; };
 		A737D5F90ADDA1760008C421 /* ProVocSlideshowControlView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocSlideshowControlView.m; sourceTree = "<group>"; };
-		A750180D0DED23CE00A83E3A /* ProVoc.mdimporter */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ProVoc.mdimporter; sourceTree = "<group>"; };
 		A7572B170A187FCB00E4912F /* ProVocSpotlighter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocSpotlighter.h; sourceTree = "<group>"; };
 		A7572B180A187FCB00E4912F /* ProVocSpotlighter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocSpotlighter.m; sourceTree = "<group>"; };
 		A7572E6A0A18CB5100E4912F /* ProVocTimerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocTimerView.h; sourceTree = "<group>"; };
@@ -559,7 +556,6 @@
 				A72859870A1600E30082642D /* Credits.rtf */,
 				A72859A30A16010A0082642D /* ProVoc Help */,
 				A72859E60A1601170082642D /* PlugIns */,
-				A750180D0DED23CE00A83E3A /* ProVoc.mdimporter */,
 				A72857D10A15FFF40082642D /* Languages.xml */,
 				A72857D20A15FFF40082642D /* Accents.xml */,
 				A72857D30A15FFF40082642D /* iPodLinxCharacters.xml */,
