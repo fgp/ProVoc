@@ -590,6 +590,9 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 
 -(void)setPopUp:(NSPopUpButton *)inPopUp width:(float)inWidth
 {
+	// Modern AppKit draws the item title next to its image; the narrow popup only has room for the label swatch
+	[inPopUp setImagePosition:inWidth < 100 ? NSImageOnly : NSImageLeft];
+
 	NSRect frame = [inPopUp frame];
 	float dx = inWidth - frame.size.width;
 	if (dx == 0)
