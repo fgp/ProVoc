@@ -14,7 +14,6 @@
                 <outlet property="mLanguageTableView" destination="213" id="224"/>
                 <outlet property="mLanguageView" destination="151" id="154"/>
                 <outlet property="mTrainingView" destination="608" id="637"/>
-                <outlet property="mUpdateView" destination="228" id="229"/>
                 <outlet property="window" destination="5" id="22"/>
             </connections>
         </customObject>
