@@ -860,9 +860,12 @@
 		if (!mGlobalPreferences[key])
 			[defaults setObject:globalDefaults[key] forKey:key];
 	
-	enumerator = [mGlobalPreferences keyEnumerator];
+	// Setting a default synchronously notifies bindings, which can write back into mGlobalPreferences,
+	// so iterate over a snapshot
+	NSDictionary *preferences = [[mGlobalPreferences copy] autorelease];
+	enumerator = [preferences keyEnumerator];
 	while (key = [enumerator nextObject])
-		[defaults setObject:mGlobalPreferences[key] forKey:key];
+		[defaults setObject:preferences[key] forKey:key];
 	[[NSUserDefaults standardUserDefaults] upgrade];
 }
 
