@@ -2494,16 +2494,15 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 static NSMutableArray *sDimWindows = nil;
 static int sDimCount = 0;
+static NSApplicationPresentationOptions sPresentationOptionsBeforeDim = NSApplicationPresentationDefault;
 
 +(void)dimScreensHidingMenuBar:(BOOL)inHideMenuBar
 {
-    /*
-     * TODO: HideMenuBar(), ShowMenuBar() no longer exists, find a replacement
-	if (inHideMenuBar)
-		HideMenuBar();
-	else
-		ShowMenuBar();
-     */
+	if (sDimCount == 0)
+		sPresentationOptionsBeforeDim = [NSApp presentationOptions];
+	// As with the former HideMenuBar()/ShowMenuBar(), the latest call decides whether the menu bar
+	// is visible. Hiding the menu bar requires hiding the Dock as well.
+	[NSApp setPresentationOptions:inHideMenuBar ? (NSApplicationPresentationHideDock | NSApplicationPresentationHideMenuBar) : sPresentationOptionsBeforeDim];
 	if (sDimCount++ == 0) {
 		[[ProVocInspector sharedInspector] setInspectorHidden:YES];
 		NSEnumerator *enumerator = [[NSScreen screens] objectEnumerator];
@@ -2528,10 +2527,7 @@ static int sDimCount = 0;
 	if (--sDimCount == 0) {
 		[sDimWindows makeObjectsPerformSelector:@selector(orderOut:) withObject:nil];
 		[sDimWindows removeAllObjects];
-		/*
-         * TODO: HideMenuBar(), ShowMenuBar() no longer exists, find a replacement
-         ShowMenuBar();
-         */
+		[NSApp setPresentationOptions:sPresentationOptionsBeforeDim];
 		[[ProVocInspector sharedInspector] setInspectorHidden:NO];
 	}
 }
