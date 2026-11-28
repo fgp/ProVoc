@@ -63,10 +63,6 @@
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
-	<key>CFBundleHelpBookFolder</key>
-	<string>ProVoc Help</string>
-	<key>CFBundleHelpBookName</key>
-	<string>ProVoc Help</string>
 	<key>CFBundleIconFile</key>
 	<string>ProVoc.icns</string>
 	<key>CFBundleIdentifier</key>

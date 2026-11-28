@@ -60,6 +60,17 @@
 	return [super sendAction:inAction to:inTarget from:inSender];
 }
 
+-(IBAction)showHelp:(id)inSender
+{
+	// The bundled help predates the current Help Viewer format and is no longer registered,
+	// so open its HTML pages in the default browser instead
+	NSURL *url = [[NSBundle mainBundle] URLForResource:@"index" withExtension:@"html" subdirectory:@"ProVoc Help"];
+	if (url)
+		[[NSWorkspace sharedWorkspace] openURL:url];
+	else
+		[super showHelp:inSender];
+}
+
 -(void)sendEvent:(NSEvent *)inEvent
 {
 	if ([inEvent type] == NSKeyDown) {
