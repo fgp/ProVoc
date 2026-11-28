@@ -89,6 +89,8 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>ProVocApplication</string>
+	<key>NSRequiresAquaSystemAppearance</key>
+	<true/>
 	<key>NSServices</key>
 	<array>
 		<dict>
