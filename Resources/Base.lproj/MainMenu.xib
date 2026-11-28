@@ -419,11 +419,6 @@
                                     <action selector="downloadDocuments:" target="209" id="242"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Submit Document" id="239">
-                                <connections>
-                                    <action selector="submitDocument:" target="-1" id="240"/>
-                                </connections>
-                            </menuItem>
                         </items>
                     </menu>
                 </menuItem>

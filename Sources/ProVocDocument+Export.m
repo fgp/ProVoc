@@ -16,7 +16,6 @@
 #import "StringExtensions.h"
 #import "ScannerExtensions.h"
 #import "ProVocInspector.h"
-#import "ProVocSubmitter.h"
 
 @interface ProVocWord (Export)
 
@@ -313,66 +312,6 @@
 	[self makeWindowControllers];
 	[self showWindows];
 	[[self class] setCurrentDocument:self];
-}
-
-@end
-
-@implementation ProVocDocument (Submit)
-
--(IBAction)submitDocument:(id)inSender
-{
-	if ([[self allWords] count] == 0) {
-		NSRunInformationalAlertPanel(NSLocalizedString(@"No Word To Submit Title", @""), NSLocalizedString(@"No Word To Submit Message", @""), nil, nil, nil);
-		return;
-	}
-	NSInteger returnCode = NSAlertOtherReturn;
-	if ([self isDocumentEdited])
-		returnCode = NSRunInformationalAlertPanel(NSLocalizedString(@"Submit Modified Title", @""), NSLocalizedString(@"Submit Modified Message", @""), NSLocalizedString(@"Submit Save Button", @""), NSLocalizedString(@"Submit Cancel Button", @""), nil);
-	else if (![self fileName])
-		returnCode = NSRunInformationalAlertPanel(NSLocalizedString(@"Submit Unsaved Title", @""), NSLocalizedString(@"Submit Unsaved Message", @""), NSLocalizedString(@"Submit Save Button", @""), NSLocalizedString(@"Submit Cancel Button", @""), nil);
-	else if (![[self fileType] isEqual:@"ProVocDocumentPackage"])
-		returnCode = NSRunInformationalAlertPanel(NSLocalizedString(@"Submit Resaved Title", @""), NSLocalizedString(@"Submit Resaved Message", @""), NSLocalizedString(@"Submit Save Button", @""), NSLocalizedString(@"Submit Cancel Button", @""), nil);
-	if (returnCode == NSAlertAlternateReturn)
-		return;
-	if (returnCode == NSAlertDefaultReturn)
-		[self saveDocument:nil];
-			
-	if ([self fileName]) {
-		NSEnumerator *enumerator = [[self allWords] objectEnumerator];
-		ProVocWord *word;
-		int words = 0, audio = 0, images = 0, movies = 0;
-		while (word = [enumerator nextObject]) {
-			words++;
-			if ([word canPlayAudio:@"Source"])
-				audio++;
-			if ([word canPlayAudio:@"Target"])
-				audio++;
-			if ([word imageMedia])
-				images++;
-			if ([word movieMedia])
-				movies++;
-		}
-		ProVocSubmitter *submitter = [[[ProVocSubmitter alloc] init] autorelease];
-		[submitter setDelegate:self];
-		[submitter submitFile:[self fileName]
-			sourceLanguage:[self sourceLanguage]
-			targetLanguage:[self targetLanguage]
-			info:@{@"Words": @(words),
-							@"Audio": @(audio),
-							@"Images": @(images),
-							@"Movies": @(movies),
-							@"Submission Info": mSubmissionInfo}
-			modalForWindow:mMainWindow];
-	}
-}
-
--(void)submitter:(ProVocSubmitter *)inSubmitter updateSubmissionInfo:(NSDictionary *)inInfo
-{
-	if (![mSubmissionInfo isEqualToDictionary:inInfo]) {
-		[mSubmissionInfo release];
-		mSubmissionInfo = [inInfo retain];
-		[self saveDocument:nil];
-	}
 }
 
 @end

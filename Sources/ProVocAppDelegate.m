@@ -262,10 +262,6 @@
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:address]];
 }
 
--(void)submitDocument:(id)inSender
-{
-}
-
 -(IBAction)toggleInspector:(id)inSender
 {
 	[[ProVocInspector sharedInspector] toggle];
@@ -276,10 +272,6 @@
 	SEL action = [inItem action];
 	if (action == @selector(toggleInspector:))
 		[inItem setState:[[ProVocInspector sharedInspector] isVisible] ? NSOnState : NSOffState];
-	if (action == @selector(submitDocument:)) {
-		[inItem setTitle:NSLocalizedString(@"Submit Document", @"")];
-		return NO;
-	}
 	return [super validateMenuItem:inItem];
 }
 

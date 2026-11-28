@@ -206,7 +206,6 @@
 -(IBAction)import:(id)inSender;
 -(IBAction)export:(id)inSender;
 
--(IBAction)submitDocument:(id)inSender;
 
 @end
 

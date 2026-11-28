@@ -79,9 +79,7 @@
 		A72857660A15FFB50082642D /* ARAboutDialog.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857480A15FFB50082642D /* ARAboutDialog.m */; };
 		A72857670A15FFB50082642D /* ProVocBackground.m in Sources */ = {isa = PBXBuildFile; fileRef = A728574A0A15FFB50082642D /* ProVocBackground.m */; };
 		A72857680A15FFB50082642D /* ProVocStartingPoint.m in Sources */ = {isa = PBXBuildFile; fileRef = A728574C0A15FFB50082642D /* ProVocStartingPoint.m */; };
-		A72857690A15FFB50082642D /* FTPUploader.m in Sources */ = {isa = PBXBuildFile; fileRef = A728574E0A15FFB50082642D /* FTPUploader.m */; };
 		A728576A0A15FFB50082642D /* ZIPCompresser.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857500A15FFB50082642D /* ZIPCompresser.m */; };
-		A728576B0A15FFB50082642D /* ProVocSubmitter.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857520A15FFB50082642D /* ProVocSubmitter.m */; };
 		A728576C0A15FFB50082642D /* ProVocCardController.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857540A15FFB50082642D /* ProVocCardController.m */; };
 		A728576D0A15FFB50082642D /* ProVocServiceProvider.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857560A15FFB50082642D /* ProVocServiceProvider.m */; };
 		A72857D50A15FFF40082642D /* Languages.xml in Resources */ = {isa = PBXBuildFile; fileRef = A72857D10A15FFF40082642D /* Languages.xml */; };
@@ -101,10 +99,8 @@
 		A728599A0A1600E30082642D /* ProVocDocument.xib in Resources */ = {isa = PBXBuildFile; fileRef = A728598D0A1600E30082642D /* ProVocDocument.xib */; };
 		A728599B0A1600E30082642D /* ProVocInspector.xib in Resources */ = {isa = PBXBuildFile; fileRef = A728598F0A1600E30082642D /* ProVocInspector.xib */; };
 		A728599C0A1600E30082642D /* ProVocStartingPoint.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72859910A1600E30082642D /* ProVocStartingPoint.xib */; };
-		A728599D0A1600E30082642D /* ProVocSubmitter.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72859930A1600E30082642D /* ProVocSubmitter.xib */; };
 		A728599E0A1600E30082642D /* ProVocTester.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72859950A1600E30082642D /* ProVocTester.xib */; };
 		A72859E40A16010A0082642D /* ProVoc Help in Resources */ = {isa = PBXBuildFile; fileRef = A72859A30A16010A0082642D /* ProVoc Help */; };
-		A7285B920A1601AB0082642D /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A7285B8D0A1601AB0082642D /* AddressBook.framework */; };
 		A7285B930A1601AB0082642D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A7285B8E0A1601AB0082642D /* Carbon.framework */; };
 		A7285B950A1601AB0082642D /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A7285B900A1601AB0082642D /* Quartz.framework */; };
 		A7285E230A1603D00082642D /* action.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285DF50A1603D00082642D /* action.tiff */; };
@@ -346,12 +342,8 @@
 		A728574A0A15FFB50082642D /* ProVocBackground.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocBackground.m; sourceTree = "<group>"; };
 		A728574B0A15FFB50082642D /* ProVocStartingPoint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocStartingPoint.h; sourceTree = "<group>"; };
 		A728574C0A15FFB50082642D /* ProVocStartingPoint.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocStartingPoint.m; sourceTree = "<group>"; };
-		A728574D0A15FFB50082642D /* FTPUploader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FTPUploader.h; sourceTree = "<group>"; };
-		A728574E0A15FFB50082642D /* FTPUploader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FTPUploader.m; sourceTree = "<group>"; };
 		A728574F0A15FFB50082642D /* ZIPCompresser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZIPCompresser.h; sourceTree = "<group>"; };
 		A72857500A15FFB50082642D /* ZIPCompresser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ZIPCompresser.m; sourceTree = "<group>"; };
-		A72857510A15FFB50082642D /* ProVocSubmitter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocSubmitter.h; sourceTree = "<group>"; };
-		A72857520A15FFB50082642D /* ProVocSubmitter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocSubmitter.m; sourceTree = "<group>"; };
 		A72857530A15FFB50082642D /* ProVocCardController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocCardController.h; sourceTree = "<group>"; };
 		A72857540A15FFB50082642D /* ProVocCardController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocCardController.m; sourceTree = "<group>"; };
 		A72857550A15FFB50082642D /* ProVocServiceProvider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocServiceProvider.h; sourceTree = "<group>"; };
@@ -362,7 +354,6 @@
 		A72857D40A15FFF40082642D /* iPodNoteCharacters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = iPodNoteCharacters.xml; sourceTree = "<group>"; };
 		A72857D90A1600000082642D /* iPod.scpt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.scpt; path = iPod.scpt; sourceTree = "<group>"; };
 		A72859E60A1601170082642D /* PlugIns */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PlugIns; sourceTree = SOURCE_ROOT; };
-		A7285B8D0A1601AB0082642D /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = /System/Library/Frameworks/AddressBook.framework; sourceTree = "<absolute>"; };
 		A7285B8E0A1601AB0082642D /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		A7285B900A1601AB0082642D /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = /System/Library/Frameworks/Quartz.framework; sourceTree = "<absolute>"; };
 		A7285DF50A1603D00082642D /* action.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = action.tiff; sourceTree = "<group>"; };
@@ -449,7 +440,6 @@
 		F9AEEECF283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocCardController.xib; sourceTree = "<group>"; };
 		F9AEEED0283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocInspector.xib; sourceTree = "<group>"; };
 		F9AEEED1283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocStartingPoint.xib; sourceTree = "<group>"; };
-		F9AEEED2283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocSubmitter.xib; sourceTree = "<group>"; };
 		F9AEEED3283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocSpotlighter.xib; sourceTree = "<group>"; };
 		F9AEEED4283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ARAbout.xib; sourceTree = "<group>"; };
 		F9AEEED5283D3E4B0064A872 /* Base */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xib; name = Base; path = Base.lproj/ProVocTimer.xib; sourceTree = "<group>"; };
@@ -476,7 +466,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D15AC340486D014006FF6A4 /* Cocoa.framework in Frameworks */,
-				A7285B920A1601AB0082642D /* AddressBook.framework in Frameworks */,
 				A7285B930A1601AB0082642D /* Carbon.framework in Frameworks */,
 				A7285B950A1601AB0082642D /* Quartz.framework in Frameworks */,
 			);
@@ -496,7 +485,6 @@
 			isa = PBXGroup;
 			children = (
 				A7B125FC0A1D559F003B68B0 /* Automator.framework */,
-				A7285B8D0A1601AB0082642D /* AddressBook.framework */,
 				2A37F4C4FDCFA73011CA2CEA /* AppKit.framework */,
 				A7285B8E0A1601AB0082642D /* Carbon.framework */,
 				2A37F4C5FDCFA73011CA2CEA /* Foundation.framework */,
@@ -564,7 +552,6 @@
 				A728598B0A1600E30082642D /* ProVocCardController.xib */,
 				A728598F0A1600E30082642D /* ProVocInspector.xib */,
 				A72859910A1600E30082642D /* ProVocStartingPoint.xib */,
-				A72859930A1600E30082642D /* ProVocSubmitter.xib */,
 				A7572B210A1880AC00E4912F /* ProVocSpotlighter.xib */,
 				A72857DC0A1600670082642D /* ARAbout.xib */,
 				A7572EBF0A18CE2700E4912F /* ProVocTimer.xib */,
@@ -641,12 +628,8 @@
 				A728574A0A15FFB50082642D /* ProVocBackground.m */,
 				A728574B0A15FFB50082642D /* ProVocStartingPoint.h */,
 				A728574C0A15FFB50082642D /* ProVocStartingPoint.m */,
-				A728574D0A15FFB50082642D /* FTPUploader.h */,
-				A728574E0A15FFB50082642D /* FTPUploader.m */,
 				A728574F0A15FFB50082642D /* ZIPCompresser.h */,
 				A72857500A15FFB50082642D /* ZIPCompresser.m */,
-				A72857510A15FFB50082642D /* ProVocSubmitter.h */,
-				A72857520A15FFB50082642D /* ProVocSubmitter.m */,
 				A72857530A15FFB50082642D /* ProVocCardController.h */,
 				A72857540A15FFB50082642D /* ProVocCardController.m */,
 				A72857550A15FFB50082642D /* ProVocServiceProvider.h */,
@@ -945,7 +928,6 @@
 				A728599A0A1600E30082642D /* ProVocDocument.xib in Resources */,
 				A728599B0A1600E30082642D /* ProVocInspector.xib in Resources */,
 				A728599C0A1600E30082642D /* ProVocStartingPoint.xib in Resources */,
-				A728599D0A1600E30082642D /* ProVocSubmitter.xib in Resources */,
 				A728599E0A1600E30082642D /* ProVocTester.xib in Resources */,
 				A72859E40A16010A0082642D /* ProVoc Help in Resources */,
 				A7285E230A1603D00082642D /* action.tiff in Resources */,
@@ -1087,9 +1069,7 @@
 				A72857660A15FFB50082642D /* ARAboutDialog.m in Sources */,
 				A72857670A15FFB50082642D /* ProVocBackground.m in Sources */,
 				A72857680A15FFB50082642D /* ProVocStartingPoint.m in Sources */,
-				A72857690A15FFB50082642D /* FTPUploader.m in Sources */,
 				A728576A0A15FFB50082642D /* ZIPCompresser.m in Sources */,
-				A728576B0A15FFB50082642D /* ProVocSubmitter.m in Sources */,
 				A728576C0A15FFB50082642D /* ProVocCardController.m in Sources */,
 				A728576D0A15FFB50082642D /* ProVocServiceProvider.m in Sources */,
 				A7572B1A0A187FCB00E4912F /* ProVocSpotlighter.m in Sources */,
@@ -1224,14 +1204,6 @@
 				F9AEEED1283D3E4B0064A872 /* Base */,
 			);
 			name = ProVocStartingPoint.xib;
-			sourceTree = "<group>";
-		};
-		A72859930A1600E30082642D /* ProVocSubmitter.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				F9AEEED2283D3E4B0064A872 /* Base */,
-			);
-			name = ProVocSubmitter.xib;
 			sourceTree = "<group>";
 		};
 		A72859950A1600E30082642D /* ProVocTester.xib */ = {

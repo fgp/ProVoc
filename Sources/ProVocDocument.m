@@ -755,8 +755,6 @@
 		return [self isEditing] && [[self selectedWords] count] > 0;
 	if (action == @selector(setSearchCategory:))
 		[inItem setState:[[NSUserDefaults standardUserDefaults] boolForKey:[self searchCategoryForTag:[inItem tag]]] ? NSOnState : NSOffState];
-	if (action == @selector(submitDocument:))
-		[inItem setTitle:[NSString stringWithFormat:NSLocalizedString(@"Submit %@", @""), [self displayName]]];
 	if (action == @selector(deletePage:))
 		return [[[mProVocData rootChapter] children] count] > 0;
 	if (action == @selector(removePreset:))
