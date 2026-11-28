@@ -10,14 +10,17 @@
 
 @implementation SoundRecorderController
 
-+ (SoundRecorderController *)sharedGrabber;
-{
-    return [[SoundRecorderController alloc] init];
-}
-
 + (SoundRecorderController *)sharedController;
 {
-	return [[SoundRecorderController alloc] init];
+	static SoundRecorderController *sharedController = nil;
+	if (!sharedController)
+		sharedController = [[SoundRecorderController alloc] init];
+	return sharedController;
+}
+
++ (SoundRecorderController *)sharedGrabber;
+{
+	return [self sharedController];
 }
 
 - (NSString *)captureMovie;
