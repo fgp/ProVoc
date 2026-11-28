@@ -463,7 +463,9 @@ static SlideView *sSecondSlideView = nil;
 		frame.size.width *= factor;
 		sSecondSlide = [[NSWindow alloc] initWithContentRect:frame styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES];
 		frame.origin = NSZeroPoint;
-		sSecondSlideView = [[SlideView alloc] initWithFrame:frame strings:@[target, delayComment ? [inWord comment] : nil] swapFonts:swapped
+		// The comment may be nil, which an array literal does not allow
+		NSArray *secondStrings = (delayComment && [inWord comment]) ? @[target, [inWord comment]] : @[target];
+		sSecondSlideView = [[SlideView alloc] initWithFrame:frame strings:secondStrings swapFonts:swapped
 									image:nil movie:nil
 									sourceSound:nil targetSound:delayTarget ? targetSound : nil
 									firstIndex:1];
