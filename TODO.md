@@ -20,9 +20,6 @@ Items are roughly ordered by value. "Tested" means checked in the running app on
   `-Wshorten-64-to-32`, deprecated-API uses (`NSRunAlertPanel`, `beginSheet…`, `runModalForTypes:`,
   `NSArchiver`/`NSUnarchiver`, `NSUnarchiveFromData` bindings in Preferences/Tester/CardController
   xibs, `lockFocus`, `compositeToPoint:`, `convertBaseToScreen:`). They still work today.
-- `+[SoundRecorderController sharedController]` and `sharedGrabber` return a new object on every call.
-- `ProVocPreferences` xib: nib loading logs "Failed to connect (mUpdateView) outlet" – remove the
-  stale outlet connection.
 - `ProVocInspector` panel is created at y = -319 (mostly off screen on a laptop display);
   check `ARInspector` placement / saved frame.
 - Window restoration: `applicationShouldOpenUntitledFile:` re-opens the most recent document at
@@ -61,8 +58,8 @@ Items are roughly ordered by value. "Tested" means checked in the running app on
 ## Appearance
 
 - **Dark Mode:** colors are hard-coded (history chart, inspector title bar, white/grey xib
-  backgrounds, black text). Quick stopgap: `NSRequiresAquaSystemAppearance = YES` in Info.plist;
-  real fix: semantic colors.
+  backgrounds, black text). Stopgap in place: `NSRequiresAquaSystemAppearance = YES` in Info.plist;
+  real fix: semantic colors, then remove the key.
 - Controls are larger than in the 10.4 layouts; some xib layouts are tight. All xibs use
   autoresizing masks (no Auto Layout); check Preferences, Inspector, card editor and document
   window at various sizes.
