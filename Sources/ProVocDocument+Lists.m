@@ -110,7 +110,8 @@ static NSArray *sDraggedItems = nil;
 	NSArray *words = dictionary[@"Words"];
 	[words makeObjectsPerformSelector:@selector(resetIndexInFile)];
 	if (![mediaPath isEqual:[self mediaPathInBundle]] && mediaPath != [self mediaPathInBundle]) {
-		NSDictionary *info = @{@"Document": self, @"MediaPath": mediaPath};
+		// mediaPath is nil when the source document was never saved
+		NSDictionary *info = mediaPath ? @{@"Document": self, @"MediaPath": mediaPath} : @{@"Document": self};
 		[words makeObjectsPerformSelector:@selector(reimportMediaFrom:) withObject:info];
 	}
 	return words;
@@ -137,7 +138,8 @@ static NSArray *sDraggedItems = nil;
 	NSString *mediaPath = dictionary[@"MediaPath"];
 	NSArray *sources = dictionary[@"Sources"];
 	if (![mediaPath isEqual:[self mediaPathInBundle]] && mediaPath != [self mediaPathInBundle]) {
-		NSDictionary *info = @{@"Document": self, @"MediaPath": mediaPath};
+		// mediaPath is nil when the source document was never saved
+		NSDictionary *info = mediaPath ? @{@"Document": self, @"MediaPath": mediaPath} : @{@"Document": self};
 		[sources makeObjectsPerformSelector:@selector(reimportMediaFrom:) withObject:info];
 	}
 	return sources;
