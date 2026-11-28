@@ -160,23 +160,25 @@ enum {
 			@"questionAudioImage":			@[@"audio"],
 			@"answerAudioImage":			@[@"audio"],
 			@"canGiveAnswer":				@[@"displayCorrectAnswer", @"hideQuestion",
-											  @"verifyTitle", @"hideComment"],
-			@"verifyTitle":					@[@"displayCorrectAnswer", @"hideQuestion",
 											  @"hideComment"],
+			@"verifyTitle":					@[@"displayCorrectAnswer", @"hideQuestion",
+											  @"canGiveAnswer", @"hideComment"],
 			@"correctAnswer":				@[@"displayCorrectAnswer"],
 			@"hideComment":					@[@"displayCorrectAnswer"],
 			@"hideLabel":					@[@"displayCorrectAnswer", @"hideComment"],
 			@"labelIndex":					@[@"flagged"],
-			@"question":					@[@"hideQuestion"]
+			@"question":					@[@"hideQuestion"],
+			@"nonNilMovie":					@[@"movie"]
 		};
 		[keyValueDependencies retain];
 	}
 
+	// Keep super's result so +keyPathsForValuesAffecting<Key> methods keep working
+	NSSet *keyPaths = [super keyPathsForValuesAffectingValueForKey:key];
 	NSArray* deps = (NSArray*) [keyValueDependencies objectForKey:key];
 	if (deps)
-		return [[NSSet alloc] initWithArray:deps];
-	else
-		return [[NSSet alloc] init];
+		keyPaths = [keyPaths setByAddingObjectsFromArray:deps];
+	return keyPaths;
 
 #if 0
 	// Converted into ProVocTesterKeyValueDependencies
