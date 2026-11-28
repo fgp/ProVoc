@@ -182,26 +182,6 @@
 {
 	ProVocServiceProvider *serviceProvider = [[ProVocServiceProvider alloc] init];
 	[NSApp setServicesProvider:serviceProvider];
-	
-	if ([NSApp systemVersion] >= 0x1040 && ![[NSFileManager defaultManager] fileExistsAtPath:[@"~/Library/Widgets/ProVoc.wdgt" stringByExpandingTildeInPath]]
-				&& ![[NSFileManager defaultManager] fileExistsAtPath:@"/Library/Widgets/ProVocs.wdgt"] && ![[NSUserDefaults standardUserDefaults] boolForKey:@"IgnoreWidgetInstall"]
-				&& [[[NSDocumentController sharedDocumentController] recentDocumentURLs] count] > 0) {
-		NSString *check = [NSString stringWithContentsOfURL:[NSURL URLWithString:NSLocalizedString(@"Install Widget Check URL", @"")]];
-		if ([check isEqual:@"OK"]) {
-			NSInteger result = NSRunAlertPanel(NSLocalizedString(@"Install Widget Title", @""), NSLocalizedString(@"Install Widget Message", @""),
-					NSLocalizedString(@"Install Widget Download Button", @""), NSLocalizedString(@"Install Widget Later Button", @""), NSLocalizedString(@"Install Widget Ignore Button", @""));
-			switch (result) {
-				case NSAlertDefaultReturn:
-					[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:NSLocalizedString(@"Widget Download URL", @"")]];
-					break;
-				case NSAlertAlternateReturn:
-					break;
-				case NSAlertOtherReturn:
-					[[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"IgnoreWidgetInstall"];
-					break;
-			}
-		}
-	}
 }
 
 - (IBAction)showPreferences:(id)sender
