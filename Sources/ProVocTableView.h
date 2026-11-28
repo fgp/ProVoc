@@ -22,6 +22,10 @@
 -(void)deleteSelectedRowsInTableView:(NSTableView *)inTableView;
 -(BOOL)tableView:(NSTableView *)inTableView canPasteFromPasteboard:(NSPasteboard *)inPasteboard;
 -(void)tableView:(NSTableView *)inTableView pasteFromPasteboard:(NSPasteboard *)inPasteboard;
+-(BOOL)tableView:(NSTableView *)inTableView writeRows:(NSArray *)inRows toPasteboard:(NSPasteboard *)inPasteboard;
+-(NSImage *)tableView:(NSTableView *)inTableView dragImageBadgeForRowIndexes:(NSIndexSet *)inIndexSet;
+-(NSMenu *)tableView:(NSTableView *)inTableView menuForEvent:(NSEvent *)inEvent;
+-(BOOL)displayExtraRowInTableView:(NSTableView *)inTableView;
 
 @end
 

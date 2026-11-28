@@ -2247,7 +2247,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(void)setLabel:(id)inSender
 {
-	[[self delegate] setLabel:inSender];
+	[(id)[self delegate] setLabel:inSender];
 }
 
 -(void)flagsChanged:(NSEvent *)inEvent

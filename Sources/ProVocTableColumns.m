@@ -7,6 +7,7 @@
 //
 
 #import "ProVocTableColumns.h"
+#import "ProVocTableView.h"
 
 #import "ExtendedCell.h"
 #import "MenuExtensions.h"
@@ -23,7 +24,9 @@
 {
 	if (!mDataCell)
 		mDataCell = [[RankCell alloc] init];
-    if (inRow >= 0 && inRow < [[self tableView] numberOfRows] - ([[[self tableView] dataSource] displayExtraRowInTableView:[self tableView]] ? 1 : 0))
+    id dataSource = [[self tableView] dataSource];
+    BOOL extraRow = [dataSource respondsToSelector:@selector(displayExtraRowInTableView:)] && [dataSource displayExtraRowInTableView:[self tableView]];
+    if (inRow >= 0 && inRow < [[self tableView] numberOfRows] - (extraRow ? 1 : 0))
         return mDataCell;
     else
         return [super dataCellForRow:inRow];

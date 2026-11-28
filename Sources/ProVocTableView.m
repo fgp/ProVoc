@@ -14,8 +14,8 @@
 
 -(void)delete:(id)inSender
 {
-    if ([self numberOfSelectedRows] > 0 && [[self dataSource] respondsToSelector:@selector(deleteSelectedRowsInTableView:)])
-        [[self dataSource] deleteSelectedRowsInTableView:self];
+    if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(deleteSelectedRowsInTableView:)])
+        [(id)[self dataSource] deleteSelectedRowsInTableView:self];
 }
 
 -(void)keyDown:(NSEvent *)inEvent
@@ -40,14 +40,14 @@
 
 -(void)copy:(id)inSender
 {
-    if ([self numberOfSelectedRows] > 0 && [[self dataSource] respondsToSelector:@selector(tableView:writeRows:toPasteboard:)])
-		[[self dataSource] tableView:self writeRows:[[self selectedRowEnumerator] allObjects] toPasteboard:[NSPasteboard generalPasteboard]];
+    if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(tableView:writeRows:toPasteboard:)])
+		[(id)[self dataSource] tableView:self writeRows:[[self selectedRowEnumerator] allObjects] toPasteboard:[NSPasteboard generalPasteboard]];
 }
 
 -(void)paste:(id)inSender
 {
-	if ([[self dataSource] respondsToSelector:@selector(tableView:pasteFromPasteboard:)])
-		[[self dataSource] tableView:self pasteFromPasteboard:[NSPasteboard generalPasteboard]];
+	if ([(id)[self dataSource] respondsToSelector:@selector(tableView:pasteFromPasteboard:)])
+		[(id)[self dataSource] tableView:self pasteFromPasteboard:[NSPasteboard generalPasteboard]];
 }
 
 -(void)cut:(id)inSender
@@ -69,7 +69,9 @@
 -(NSImage *)dragImageForRowsWithIndexes:(NSIndexSet *)inDragRows tableColumns:(NSArray *)inTableColumns event:(NSEvent*)inDragEvent offset:(NSPointPointer)inDragImageOffset
 {
 	NSImage *image = [super dragImageForRowsWithIndexes:inDragRows tableColumns:inTableColumns event:inDragEvent offset:inDragImageOffset];
-	NSImage *badge = [[self dataSource] tableView:self dragImageBadgeForRowIndexes:inDragRows];
+	NSImage *badge = nil;
+	if ([[self dataSource] respondsToSelector:@selector(tableView:dragImageBadgeForRowIndexes:)])
+		badge = [(id)[self dataSource] tableView:self dragImageBadgeForRowIndexes:inDragRows];
 	if (!badge)
 		return image;
 	NSSize margin = [badge size];
@@ -92,8 +94,8 @@
 
 -(NSMenu *)menuForEvent:(NSEvent *)inEvent
 {
-	if ([[self delegate] respondsToSelector:@selector(tableView:menuForEvent:)])
-		return [[self delegate] tableView:self menuForEvent:inEvent];
+	if ([(id)[self delegate] respondsToSelector:@selector(tableView:menuForEvent:)])
+		return [(id)[self delegate] tableView:self menuForEvent:inEvent];
 	else
 		return [super menuForEvent:inEvent];
 }
@@ -163,8 +165,8 @@
 		return [[self speechSynthesizer] isSpeaking];
 	if (selector == @selector(copy:) || selector == @selector(cut:) || selector == @selector(delete:))
 		return [self numberOfSelectedRows] > 0;
-	else if (selector == @selector(paste:) && [[self dataSource] respondsToSelector:@selector(tableView:canPasteFromPasteboard:)])
-		return [[self dataSource] tableView:self canPasteFromPasteboard:[NSPasteboard generalPasteboard]];
+	else if (selector == @selector(paste:) && [(id)[self dataSource] respondsToSelector:@selector(tableView:canPasteFromPasteboard:)])
+		return [(id)[self dataSource] tableView:self canPasteFromPasteboard:[NSPasteboard generalPasteboard]];
 	else
 		return YES;
 }
@@ -178,34 +180,34 @@
 	SEL selector = [inMenuItem action];
 	if (selector == @selector(copy:) || selector == @selector(cut:) || selector == @selector(delete:))
 		return [self numberOfSelectedRows] > 0;
-	else if (selector == @selector(paste:) && [[self dataSource] respondsToSelector:@selector(outlineView:canPasteFromPasteboard:)])
-		return [[self dataSource] outlineView:self canPasteFromPasteboard:[NSPasteboard generalPasteboard]];
+	else if (selector == @selector(paste:) && [(id)[self dataSource] respondsToSelector:@selector(outlineView:canPasteFromPasteboard:)])
+		return [(id)[self dataSource] outlineView:self canPasteFromPasteboard:[NSPasteboard generalPasteboard]];
 	else
 		return YES;
 }
 
 -(void)copy:(id)inSender
 {
-    if ([self numberOfSelectedRows] > 0 && [[self dataSource] respondsToSelector:@selector(outlineView:writeItems:toPasteboard:)]) {
+    if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(outlineView:writeItems:toPasteboard:)]) {
 		NSMutableArray *items = [NSMutableArray array];
 		NSEnumerator *enumerator = [self selectedRowEnumerator];
 		NSNumber *row;
 		while (row = [enumerator nextObject])
 			[items addObject:[self itemAtRow:[row intValue]]];
-		[[self dataSource] outlineView:self writeItems:items toPasteboard:[NSPasteboard generalPasteboard]];
+		[(id)[self dataSource] outlineView:self writeItems:items toPasteboard:[NSPasteboard generalPasteboard]];
 	}
 }
 
 -(void)paste:(id)inSender
 {
-	if ([[self dataSource] respondsToSelector:@selector(outlineView:pasteFromPasteboard:)])
-		[[self dataSource] outlineView:self pasteFromPasteboard:[NSPasteboard generalPasteboard]];
+	if ([(id)[self dataSource] respondsToSelector:@selector(outlineView:pasteFromPasteboard:)])
+		[(id)[self dataSource] outlineView:self pasteFromPasteboard:[NSPasteboard generalPasteboard]];
 }
 
 -(void)delete:(id)inSender
 {
-    if ([self numberOfSelectedRows] > 0 && [[self dataSource] respondsToSelector:@selector(deleteSelectedRowsInOutlineView:)])
-        [[self dataSource] deleteSelectedRowsInOutlineView:self];
+    if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(deleteSelectedRowsInOutlineView:)])
+        [(id)[self dataSource] deleteSelectedRowsInOutlineView:self];
 }
 
 -(void)cut:(id)inSender
