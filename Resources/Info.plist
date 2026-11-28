@@ -96,7 +96,7 @@
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
+	<string>ProVocApplication</string>
 	<key>NSServices</key>
 	<array>
 		<dict>

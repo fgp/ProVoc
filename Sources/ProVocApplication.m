@@ -88,20 +88,14 @@
 	NS_DURING
 		[super sendEvent:inEvent];
 	NS_HANDLER
+		// Log instead of silently swallowing, but keep the app running
+		[self reportException:localException];
 	NS_ENDHANDLER
 }
 
 @end
 
 @implementation NSApplication (ProVoc)
-
-+(NSApplication *)sharedApplication
-{
-	static NSApplication *sharedApplication = nil;
-	if (!sharedApplication)
-		sharedApplication = [[ProVocApplication alloc] init];
-	return sharedApplication;
-}
 
 -(long)systemVersion
 {
