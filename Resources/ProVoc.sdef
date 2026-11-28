@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<!-- Converted from the former ProVoc.scriptSuite / ProVoc.scriptTerminology; event codes are unchanged. -->
+<dictionary title="ProVoc Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+
+	<xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef" xpointer="xpointer(/dictionary/suite)"/>
+
+	<suite name="ProVoc Suite" code="PrVc" description="ProVoc specific commands.">
+
+		<!-- Referenced by the "save ... as" parameter of the standard suite -->
+		<enumeration name="saveable file format" code="savf">
+			<enumerator name="ProVoc document" code="PVdc" description="A ProVoc document.">
+				<cocoa string-value="ProVocDocumentPackage"/>
+			</enumerator>
+		</enumeration>
+
+		<command name="export" code="PVAEExFi" description="Export the contents of the frontmost document as a text file, returning the exported text.">
+			<cocoa class="ProVocExportFileCommand"/>
+			<direct-parameter type="text" optional="yes" description="Path of the destination file. Ignore to only export the text."/>
+			<parameter name="include names" code="wNam" type="boolean" optional="yes" description="Include the names of the lessons.">
+				<cocoa key="IncludeNames"/>
+			</parameter>
+			<parameter name="include comments" code="wCom" type="boolean" optional="yes" description="Include the comments of the words.">
+				<cocoa key="IncludeComments"/>
+			</parameter>
+			<parameter name="only selection" code="selO" type="boolean" optional="yes" description="Export only the selected lessons.">
+				<cocoa key="SelectionOnly"/>
+			</parameter>
+			<result type="text" description="The exported text."/>
+		</command>
+
+		<command name="import" code="PVAEImFi" description="Import file(s) in the frontmost document.">
+			<cocoa class="ProVocImportFileCommand"/>
+			<direct-parameter description="Path(s) of the file(s) to import.">
+				<type type="text"/>
+				<type type="text" list="yes"/>
+				<type type="file"/>
+				<type type="file" list="yes"/>
+			</direct-parameter>
+			<parameter name="new document" code="newD" type="boolean" optional="yes" description="Import in a new document.">
+				<cocoa key="NewDocument"/>
+			</parameter>
+		</command>
+
+		<command name="import text" code="PVAEImTx" description="Import text in the frontmost document.">
+			<cocoa class="ProVocImportTextCommand"/>
+			<direct-parameter type="text" description="Text to import."/>
+			<parameter name="new document" code="newD" type="boolean" optional="yes" description="Import in a new document.">
+				<cocoa key="NewDocument"/>
+			</parameter>
+		</command>
+
+	</suite>
+
+</dictionary>

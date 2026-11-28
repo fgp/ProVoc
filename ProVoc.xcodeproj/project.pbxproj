@@ -158,8 +158,6 @@
 		A75734030A19FA9800E4912F /* Hourglass.png in Resources */ = {isa = PBXBuildFile; fileRef = A75734010A19FA9800E4912F /* Hourglass.png */; };
 		A75734040A19FA9800E4912F /* Clock.png in Resources */ = {isa = PBXBuildFile; fileRef = A75734020A19FA9800E4912F /* Clock.png */; };
 		A75734E40A1A0D2600E4912F /* BackgroundPlugIn.icns in Resources */ = {isa = PBXBuildFile; fileRef = A75734E30A1A0D2600E4912F /* BackgroundPlugIn.icns */; };
-		A757569A0A1D2D3F00F8F569 /* ProVoc.scriptSuite in Resources */ = {isa = PBXBuildFile; fileRef = A75756990A1D2D3F00F8F569 /* ProVoc.scriptSuite */; };
-		A757569D0A1D2D4700F8F569 /* ProVoc.scriptTerminology in Resources */ = {isa = PBXBuildFile; fileRef = A757569B0A1D2D4700F8F569 /* ProVoc.scriptTerminology */; };
 		A75756B80A1D30CE00F8F569 /* ProVocAppleScriptSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = A75756B60A1D30CE00F8F569 /* ProVocAppleScriptSupport.m */; };
 		A760E69C0A24B4BA00C6128B /* DefaultPresets.xml in Resources */ = {isa = PBXBuildFile; fileRef = A760E69B0A24B4BA00C6128B /* DefaultPresets.xml */; };
 		A760EFBD0A279D1D00C6128B /* ProVocDocument+Columns.m in Sources */ = {isa = PBXBuildFile; fileRef = A760EFBB0A279D1D00C6128B /* ProVocDocument+Columns.m */; };
@@ -170,6 +168,7 @@
 		A78A62AC0A895A220091CE4C /* ProVocDocument+WidgetLog.m in Sources */ = {isa = PBXBuildFile; fileRef = A78A62AA0A895A220091CE4C /* ProVocDocument+WidgetLog.m */; };
 		E2187E6117A1BCC500D75E78 /* SoundRecorderController.m in Sources */ = {isa = PBXBuildFile; fileRef = E2187E6017A1BB1B00D75E78 /* SoundRecorderController.m */; };
 		F93831B5284E2F0200458F54 /* ProVocMovieView.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857190A15FFA20082642D /* ProVocMovieView.m */; };
+		F9FE082E30BB275C0059DABD /* ProVoc.sdef in Resources */ = {isa = PBXBuildFile; fileRef = F9FE082D30BB275C0059DABD /* ProVoc.sdef */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -413,7 +412,6 @@
 		A75734010A19FA9800E4912F /* Hourglass.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Hourglass.png; sourceTree = "<group>"; };
 		A75734020A19FA9800E4912F /* Clock.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Clock.png; sourceTree = "<group>"; };
 		A75734E30A1A0D2600E4912F /* BackgroundPlugIn.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = BackgroundPlugIn.icns; sourceTree = "<group>"; };
-		A75756990A1D2D3F00F8F569 /* ProVoc.scriptSuite */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.scriptSuite; path = ProVoc.scriptSuite; sourceTree = "<group>"; };
 		A75756B50A1D30CE00F8F569 /* ProVocAppleScriptSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProVocAppleScriptSupport.h; sourceTree = "<group>"; };
 		A75756B60A1D30CE00F8F569 /* ProVocAppleScriptSupport.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocAppleScriptSupport.m; sourceTree = "<group>"; };
 		A760EFBA0A279D1D00C6128B /* ProVocDocument+Columns.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ProVocDocument+Columns.h"; sourceTree = "<group>"; };
@@ -454,7 +452,7 @@
 		F9AEEEF5283D3E510064A872 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F9AEEEF6283D3E510064A872 /* en */ = {isa = PBXFileReference; lastKnownFileType = folder; name = en; path = "en.lproj/ProVoc Help"; sourceTree = "<group>"; };
 		F9AEEEF8283D3E510064A872 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/ServicesMenu.strings; sourceTree = "<group>"; };
-		F9CACC2528538D3B0098AF1A /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.scriptTerminology; name = Base; path = Base.lproj/ProVoc.scriptTerminology; sourceTree = "<group>"; };
+		F9FE082D30BB275C0059DABD /* ProVoc.sdef */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = ProVoc.sdef; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -561,8 +559,6 @@
 				A72857D30A15FFF40082642D /* iPodLinxCharacters.xml */,
 				A72857D40A15FFF40082642D /* iPodNoteCharacters.xml */,
 				A760E69B0A24B4BA00C6128B /* DefaultPresets.xml */,
-				A75756990A1D2D3F00F8F569 /* ProVoc.scriptSuite */,
-				A757569B0A1D2D4700F8F569 /* ProVoc.scriptTerminology */,
 				A72857D90A1600000082642D /* iPod.scpt */,
 				A76349B30A16054E00054021 /* ProVoc.icns */,
 				A76349B40A16054E00054021 /* ProVocFile.icns */,
@@ -570,6 +566,7 @@
 				8D15AC360486D014006FF6A4 /* Info.plist */,
 				089C165FFE840EACC02AAC07 /* InfoPlist.strings */,
 				A72857F80A1600670082642D /* ServicesMenu.strings */,
+				F9FE082D30BB275C0059DABD /* ProVoc.sdef */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -925,6 +922,7 @@
 				A728599B0A1600E30082642D /* ProVocInspector.xib in Resources */,
 				A728599C0A1600E30082642D /* ProVocStartingPoint.xib in Resources */,
 				A728599E0A1600E30082642D /* ProVocTester.xib in Resources */,
+				F9FE082E30BB275C0059DABD /* ProVoc.sdef in Resources */,
 				A72859E40A16010A0082642D /* ProVoc Help in Resources */,
 				A7285E230A1603D00082642D /* action.tiff in Resources */,
 				A7285E240A1603D00082642D /* add.tiff in Resources */,
@@ -978,8 +976,6 @@
 				A75734030A19FA9800E4912F /* Hourglass.png in Resources */,
 				A75734040A19FA9800E4912F /* Clock.png in Resources */,
 				A75734E40A1A0D2600E4912F /* BackgroundPlugIn.icns in Resources */,
-				A757569A0A1D2D3F00F8F569 /* ProVoc.scriptSuite in Resources */,
-				A757569D0A1D2D4700F8F569 /* ProVoc.scriptTerminology in Resources */,
 				A760E69C0A24B4BA00C6128B /* DefaultPresets.xml in Resources */,
 				A760F1C60A288B9B00C6128B /* ProVocViewOptions.xib in Resources */,
 				A7227D460AD56E8F00DF738C /* TrainingPreferences.tif in Resources */,
@@ -1234,14 +1230,6 @@
 			name = ProVocTimer.xib;
 			sourceTree = "<group>";
 		};
-		A757569B0A1D2D4700F8F569 /* ProVoc.scriptTerminology */ = {
-			isa = PBXVariantGroup;
-			children = (
-				F9CACC2528538D3B0098AF1A /* Base */,
-			);
-			name = ProVoc.scriptTerminology;
-			sourceTree = "<group>";
-		};
 		A760E69B0A24B4BA00C6128B /* DefaultPresets.xml */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -1358,8 +1346,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
-				ENABLE_HARDENED_RUNTIME = YES;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_PREFIX_HEADER = Sources/ProVoc_Prefix.pch;
 				INFOPLIST_FILE = Resources/Info.plist;

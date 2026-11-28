@@ -113,6 +113,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>OSAScriptingDefinition</key>
+	<string>ProVoc.sdef</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

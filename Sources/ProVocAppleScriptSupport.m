@@ -14,6 +14,7 @@
 @interface NSScriptCommand (Private)
 
 -(BOOL)boolForArgument:(id)inKey defaultValue:(BOOL)inDefaultValue;
+-(id)directArgument;
 
 @end
 
@@ -30,15 +31,37 @@
 	return value;
 }
 
+static id PathsFromFileURLs(id inValue)
+{
+	if ([inValue isKindOfClass:[NSURL class]])
+		return [inValue path];
+	if ([inValue isKindOfClass:[NSArray class]]) {
+		NSMutableArray *values = [NSMutableArray array];
+		for (id value in inValue)
+			[values addObject:PathsFromFileURLs(value)];
+		return values;
+	}
+	return inValue;
+}
+
+-(id)directArgument
+{
+	// With the .sdef dictionary the direct parameter is no longer part of the evaluated arguments
+	// (the old .scriptSuite passed it under the empty key); file references arrive as URLs
+	id value = [self directParameter];
+	if (!value)
+		value = [self evaluatedArguments][@""];
+	return PathsFromFileURLs(value);
+}
+
 @end
 
 @implementation ProVocImportFileCommand
 
 -(id)performDefaultImplementation
 {
-	id args = [self evaluatedArguments];
 	NSMutableArray *files = [NSMutableArray array];
-	id elements = args[@""];
+	id elements = [self directArgument];
 
 	if ([elements isKindOfClass:[NSString class]])
 		elements = @[elements];
@@ -63,8 +86,7 @@
 
 -(id)performDefaultImplementation
 {
-	id args = [self evaluatedArguments];
-	ProVocText *text = [[[ProVocText alloc] initWithContents:args[@""]] autorelease];
+	ProVocText *text = [[[ProVocText alloc] initWithContents:[self directArgument]] autorelease];
 	[NSApp importWordsFromFiles:@[text] inNewDocument:[self boolForArgument:@"NewDocument" defaultValue:NO]];
 	return nil;
 }
@@ -81,8 +103,6 @@
 		return @"";
 	}
 		
-	id args = [self evaluatedArguments];
-	
 
 	BOOL selectionOnly = [self boolForArgument:@"SelectionOnly" defaultValue:NO];
 	BOOL includeNames = [self boolForArgument:@"IncludeNames" defaultValue:NO];
@@ -105,7 +125,7 @@
 	[defaults setBool:prevIncludePageNames forKey:PVExportPageNames];
 
 	id thing = string;
-	NSString *file = args[@""];
+	NSString *file = [self directArgument];
 	if ([file isKindOfClass:[NSString class]] && [file length] > 0) {
 		if ([document useCustomEncoding]) {
 			NSData *data = [string dataUsingEncoding:[document stringEncoding]];
