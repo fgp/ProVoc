@@ -486,7 +486,7 @@
 		[self reindexWordsInFile];
 		return ok;
 	} else {
-		NSRunAlertPanel(NSLocalizedString(@"Save As New Format Alert Title", @""), NSLocalizedString(@"Save As New Format Alert Message", @""), nil, nil, nil);
+		[NSAlert runAlertWithTitle:NSLocalizedString(@"Save As New Format Alert Title", @"") message:NSLocalizedString(@"Save As New Format Alert Message", @"") defaultButton:nil alternateButton:nil otherButton:nil];
 		[self saveDocumentAs:nil];
 		return YES;
 	}
@@ -1275,7 +1275,7 @@ static NSInteger sNewWordLabel = 0;
 	mActionController = nil;
 
 	if ([inDoubles count] == 0)
-		NSRunAlertPanel(NSLocalizedString(@"No Doubles Found Title", @""), NSLocalizedString(@"No Doubles Found Message", @""), nil, nil, nil);
+		[NSAlert runAlertWithTitle:NSLocalizedString(@"No Doubles Found Title", @"") message:NSLocalizedString(@"No Doubles Found Message", @"") defaultButton:nil alternateButton:nil otherButton:nil];
 	else {
 		[mWords makeObjectsPerformSelector:@selector(setDouble:) withObject:@NO];
 		[inDoubles makeObjectsPerformSelector:@selector(setDouble:) withObject:@YES];
@@ -1475,16 +1475,16 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 	NSArray *words = [self wordsToBeTested];
     if ([words count] == 0) {
 		if ([[self allWords] count] == 0) {
-			NSInteger returnCode = NSRunAlertPanel(NSLocalizedString(@"No Word To Test Empty Document Alert Title", @""),
-											NSLocalizedString(@"No Word To Test Empty Document Alert Message", @""),
-											NSLocalizedString(@"No Word To Test Empty Document OK Button", @""),
-											NSLocalizedString(@"No Word To Test Empty Document Help Button", @""),
-											nil);
-			if (returnCode == NSAlertAlternateReturn)
+			NSInteger returnCode = [NSAlert runAlertWithTitle:NSLocalizedString(@"No Word To Test Empty Document Alert Title", @"")
+											message:NSLocalizedString(@"No Word To Test Empty Document Alert Message", @"")
+											defaultButton:NSLocalizedString(@"No Word To Test Empty Document OK Button", @"")
+											alternateButton:NSLocalizedString(@"No Word To Test Empty Document Help Button", @"")
+											otherButton:nil];
+			if (returnCode == NSAlertSecondButtonReturn)
 				[NSApp showHelp:nil];
 			[self setMainTab:1];
 		} else
-			NSRunAlertPanel(NSLocalizedString(@"No Word To Test Alert Title", @""), NSLocalizedString(@"No Word To Test Alert Message", @""), nil, nil, nil);
+			[NSAlert runAlertWithTitle:NSLocalizedString(@"No Word To Test Alert Title", @"") message:NSLocalizedString(@"No Word To Test Alert Message", @"") defaultButton:nil alternateButton:nil otherButton:nil];
         return;
     }
         
@@ -1581,8 +1581,9 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 {
     [mInputPromptTextField setStringValue:inPrompt];
     [mInputTextField setStringValue:inDefault];
-    [NSApp beginSheet:mInputPanel modalForWindow:mMainWindow modalDelegate:self
-                    didEndSelector:@selector(inputPanelEnded:returnCode:contextInfo:) contextInfo:NULL];
+	[mMainWindow beginSheet:mInputPanel completionHandler:^(NSModalResponse inResponse) {
+		[self inputPanelEnded:mInputPanel returnCode:(int)inResponse contextInfo:NULL];
+	}];
 }
 
 -(void)inputPanelEnded:(NSWindow *)sheet returnCode:(int)returnCode contextInfo:(void  *)contextInfo
@@ -1593,14 +1594,14 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(IBAction)cancelInputPanel:(id)inSender
 {
+    [mMainWindow endSheet:mInputPanel returnCode:NSCancelButton];
     [mInputPanel orderOut:self];
-    [NSApp endSheet:mInputPanel returnCode:NSModalResponseCancel];
 }
 
 -(IBAction)okInputPanel:(id)inSender
 {
+    [mMainWindow endSheet:mInputPanel returnCode:NSOKButton];
     [mInputPanel orderOut:self];
-    [NSApp endSheet:mInputPanel returnCode:NSModalResponseOK];
 }
 
 @end

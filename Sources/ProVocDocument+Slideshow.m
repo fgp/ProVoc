@@ -10,6 +10,7 @@
 #import "ProVocDocument+Slideshow.h"
 #import "ProVocTester.h"
 #import "StringExtensions.h"
+#import "WindowExtensions.h"
 #import "ArrayExtensions.h"
 #import "ProVocTester.h"
 #import "ProVocInspector.h"
@@ -528,7 +529,7 @@ static SlideView *sSecondSlideView = nil;
 -(void)slideshowWithWords:(NSArray *)inWords
 {
 	if ([inWords count] == 0) {
-		NSRunAlertPanel(NSLocalizedString(@"No Word For Slideshow Alert Title", @""), NSLocalizedString(@"No Word For Slideshow Alert Message", @""), nil, nil, nil);
+		[NSAlert runAlertWithTitle:NSLocalizedString(@"No Word For Slideshow Alert Title", @"") message:NSLocalizedString(@"No Word For Slideshow Alert Message", @"") defaultButton:nil alternateButton:nil otherButton:nil];
 		return;
 	}
 	

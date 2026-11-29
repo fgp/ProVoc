@@ -56,3 +56,22 @@
 
 @end
 
+
+@implementation NSAlert (Buttons)
+
++(NSModalResponse)runAlertWithTitle:(NSString *)inTitle message:(NSString *)inMessage defaultButton:(NSString *)inDefault alternateButton:(NSString *)inAlternate otherButton:(NSString *)inOther
+{
+	NSAlert *alert = [[NSAlert alloc] init];
+	[alert setMessageText:inTitle ? inTitle : @""];
+	[alert setInformativeText:inMessage ? inMessage : @""];
+	[alert addButtonWithTitle:inDefault ? inDefault : @"OK"];
+	if (inAlternate)
+		[alert addButtonWithTitle:inAlternate];
+	if (inOther)
+		[alert addButtonWithTitle:inOther];
+	NSModalResponse response = [alert runModal];
+	[alert release];
+	return response;
+}
+
+@end

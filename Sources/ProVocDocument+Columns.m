@@ -193,7 +193,9 @@
 -(void)runModal
 {
 	[self retain];
-	[NSApp beginSheet:[self window] modalForWindow:[mDocument window] modalDelegate:self didEndSelector:@selector(sheetDidEnd:returnCode:contextInfo:) contextInfo:nil];
+	[[mDocument window] beginSheet:[self window] completionHandler:^(NSModalResponse inResponse) {
+		[self sheetDidEnd:[self window] returnCode:(int)inResponse contextInfo:nil];
+	}];
 }
 
 -(void)sheetDidEnd:(NSWindow *)inSheet returnCode:(int)inReturnCode contextInfo:(void *)inContextInfo
@@ -206,7 +208,7 @@
 
 -(IBAction)close:(id)inSender
 {
-	[NSApp endSheet:[self window] returnCode:[inSender tag]];
+	[[[self window] sheetParent] endSheet:[self window] returnCode:[inSender tag]];
 }
 
 -(id)valueForKey:(NSString *)inKey

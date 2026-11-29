@@ -681,21 +681,23 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 		return;
 	}
 	
-	NSAlert *alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Timer Did Elapse Title", @"")
-								defaultButton:NSLocalizedString(@"Timer Did Elapse Finish Button", @"")
-								alternateButton:NSLocalizedString(@"Timer Did Elapse 1' Button", @"")
-								otherButton:NSLocalizedString(@"Timer Did Elapse Discard Button", @"")
-								informativeTextWithFormat:NSLocalizedString(@"Timer Did Elapse Message", @"")];
+	NSAlert *alert = [[NSAlert alloc] init];
+	[alert setMessageText:NSLocalizedString(@"Timer Did Elapse Title", @"")];
+	[alert setInformativeText:NSLocalizedString(@"Timer Did Elapse Message", @"")];
+	[alert addButtonWithTitle:NSLocalizedString(@"Timer Did Elapse Finish Button", @"")];
+	[alert addButtonWithTitle:NSLocalizedString(@"Timer Did Elapse 1' Button", @"")];
+	[alert addButtonWithTitle:NSLocalizedString(@"Timer Did Elapse Discard Button", @"")];
 	[[alert window] setLevel:NSStatusWindowLevel];
-	NSInteger result = [alert runModal];
+	NSModalResponse result = [alert runModal];
+	[alert release];
 	switch (result) {
-		case NSAlertDefaultReturn:
+		case NSAlertFirstButtonReturn:
 			[self finishTest];
 			break;
-		case NSAlertAlternateReturn:
+		case NSAlertSecondButtonReturn:
 			[mTimer addRemainingTime:60];
 			break;
-		case NSAlertOtherReturn:
+		case NSAlertThirdButtonReturn:
 			break;
 	}
 }
@@ -964,13 +966,28 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[mTimer pause];
 	[self stopMedia];
 	[self savePanelLayout];
-    [[self testPanel] orderOut:self];
-    [NSApp endSheet:[self testPanel] returnCode:OK];
+	[self endPanel:[self testPanel] returnCode:OK orderOut:YES];
 }
 
 -(NSString *)testPanelFrameKey
 {
 	return @"TestPanelFrame";
+}
+
+// Ends a panel shown either as a sheet or (with a dimmed background) as a plain modal window
+-(void)endPanel:(NSWindow *)inPanel returnCode:(NSInteger)inCode orderOut:(BOOL)inOrderOut
+{
+	[[inPanel retain] autorelease];
+	NSWindow *parent = [inPanel sheetParent];
+	if (parent) {
+		[parent endSheet:inPanel returnCode:inCode];
+		if (inOrderOut)
+			[inPanel orderOut:nil];
+	} else {
+		if (inOrderOut)
+			[inPanel orderOut:nil];
+		[NSApp endSheet:inPanel returnCode:inCode];
+	}
 }
 
 -(NSWindow *)modalWindow
@@ -1036,8 +1053,9 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[self restorePanelLayout];
 //	[[self testPanel] setFrameFromString:[[NSUserDefaults standardUserDefaults] objectForKey:[self testPanelFrameKey]]];
 	if ([self modalWindow])
-	    [NSApp beginSheet:[self testPanel] modalForWindow:[self modalWindow] modalDelegate:self
-                    didEndSelector:@selector(testPanelEnded:returnCode:contextInfo:) contextInfo:NULL];
+		[[self modalWindow] beginSheet:[self testPanel] completionHandler:^(NSModalResponse inResponse) {
+			[self testPanelEnded:[self testPanel] returnCode:(int)inResponse contextInfo:NULL];
+		}];
 	else {
 		NSWindow *testPanel = [self testPanel];
 		[testPanel setLevel:NSFloatingWindowLevel + 2];
@@ -1052,8 +1070,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[self stopMedia];
 	[self savePanelLayout];
 	[self hideNote];
-    [[self testPanel] orderOut:self];
-    [NSApp endSheet:[self testPanel] returnCode:inCode];
+	[self endPanel:[self testPanel] returnCode:inCode orderOut:YES];
 }
 
 -(void)finishTest
@@ -1840,8 +1857,9 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[[NSUserDefaults standardUserDefaults] setBool:NO forKey:PVMarkWrongWords];
 	[mLabelPopUp2 selectItemAtIndex:[[NSUserDefaults standardUserDefaults] integerForKey:PVLabelForWrongWords]];
 	if ([self modalWindow])
-		[NSApp beginSheet:mResultPanel modalForWindow:[self modalWindow] modalDelegate:self
-						didEndSelector:@selector(resultPanelEnded:returnCode:contextInfo:) contextInfo:NULL];
+		[[self modalWindow] beginSheet:mResultPanel completionHandler:^(NSModalResponse inResponse) {
+			[self resultPanelEnded:mResultPanel returnCode:(int)inResponse contextInfo:NULL];
+		}];
 	else {
 		int returnCode = (int)[NSApp runModalForWindow:mResultPanel];
 		[self resultPanelEnded:mResultPanel returnCode:returnCode contextInfo:nil];
@@ -1909,12 +1927,12 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(IBAction)terminateResultPanel:(id)sender
 {
-    [NSApp endSheet:mResultPanel returnCode:CANCEL];
+	[self endPanel:mResultPanel returnCode:CANCEL orderOut:NO];
 }
 
 -(IBAction)retryResultPanel:(id)sender
 {
-	[NSApp endSheet:mResultPanel returnCode:OK];
+	[self endPanel:mResultPanel returnCode:OK orderOut:NO];
 }
 
 @end

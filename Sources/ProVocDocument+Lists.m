@@ -7,6 +7,7 @@
 //
 
 #import "ProVocDocument+Lists.h"
+#import "WindowExtensions.h"
 #import "ProVocDocument+Export.h"
 #import "ProVocDocument+Presets.h"
 #import "ProVocChapter.h"
@@ -1632,7 +1633,7 @@ static NSMutableDictionary *sCachedFlaggedImages[2] = {nil, nil};
 -(void)recordSound:(id)inSender
 {
 	if (![[ProVocInspector sharedInspector] canRecordAudio]) {
-		NSRunAlertPanel(NSLocalizedString(@"No Selection Record Audio Title", @""), NSLocalizedString(@"No Selection Record Audio Message", @""), nil, nil, nil);
+		[NSAlert runAlertWithTitle:NSLocalizedString(@"No Selection Record Audio Title", @"") message:NSLocalizedString(@"No Selection Record Audio Message", @"") defaultButton:nil alternateButton:nil otherButton:nil];
 		return;
 	}
 	NSString *key = [inSender tag] == 0 ? @"Source" : @"Target";

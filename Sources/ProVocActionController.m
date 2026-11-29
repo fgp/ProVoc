@@ -14,7 +14,10 @@
 +(id)actionControllerWithTitle:(NSString *)inTitle modalWindow:(NSWindow *)inWindow delegate:(id)inDelegate cancelSelector:(SEL)inCancelSelector
 {
 	ProVocActionController *controller = [[[self alloc] initWithTitle:inTitle delegate:inDelegate cancelSelector:inCancelSelector] autorelease];
-	[NSApp beginSheet:[controller window] modalForWindow:inWindow modalDelegate:controller didEndSelector:@selector(sheetDidEnd:returnCode:contextInfo:) contextInfo:nil];
+	NSWindow *sheet = [controller window];
+	[inWindow beginSheet:sheet completionHandler:^(NSModalResponse inResponse) {
+		[controller sheetDidEnd:sheet returnCode:(int)inResponse contextInfo:nil];
+	}];
 	return controller;
 }
 
@@ -50,7 +53,7 @@
 
 -(void)finish
 {
-	[NSApp endSheet:[self window] returnCode:NSModalResponseOK];
+	[[[self window] sheetParent] endSheet:[self window] returnCode:NSModalResponseOK];
 }
 
 -(void)sheetDidEnd:(NSWindow *)inSheet returnCode:(int)inReturnCode contextInfo:(void *)inContextInfo
@@ -62,7 +65,7 @@
 
 -(IBAction)cancel:(id)inSender
 {
-	[NSApp endSheet:[self window] returnCode:NSModalResponseCancel];
+	[[[self window] sheetParent] endSheet:[self window] returnCode:NSModalResponseCancel];
 }
 
 @end
