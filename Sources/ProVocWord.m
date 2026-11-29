@@ -333,8 +333,7 @@
 		return NSLocalizedString(@"Today", @"");
 	if ([date isYersterday])
 		return NSLocalizedString(@"Yesterday", @"");
-	NSString *format = [[NSUserDefaults standardUserDefaults] objectForKey:NSShortDateFormatString];
-	return [date descriptionWithCalendarFormat:format timeZone:nil locale:nil];
+	return [date shortDateDescription];
 }
 
 -(NSString *)nextReviewDate
@@ -369,8 +368,7 @@
 	if (weeks < 4)
 		return [NSString stringWithFormat:NSLocalizedString(@"In %i weeks", @""), weeks]; 
 
-	NSString *format = [[NSUserDefaults standardUserDefaults] objectForKey:NSShortDateFormatString];
-	return [[self nextReview] descriptionWithCalendarFormat:format timeZone:nil locale:nil];
+	return [[self nextReview] shortDateDescription];
 }
 
 -(id)objectForIdentifier:(id)inIdentifier

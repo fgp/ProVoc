@@ -223,7 +223,7 @@
 						format = [NSString stringWithFormat:NSLocalizedString(@"%i Months Ago Month Label Format", @""), (int)ago];
 					break;
 			}
-			NSString *label = [date descriptionWithCalendarFormat:format timeZone:nil locale:[[NSUserDefaults standardUserDefaults] dictionaryRepresentation]];
+			NSString *label = [date descriptionWithCalendarFormat:format locale:[NSLocale currentLocale]];
 			binLabelFrame.size.height = [label heightForWidth:binLabelFrame.size.width withAttributes:attributes];
 			binLabelFrame.origin.x = rotationOrigin.x - binLabelFrame.size.width;
 			binLabelFrame.origin.y = rotationOrigin.y - binLabelFrame.size.height / 2;

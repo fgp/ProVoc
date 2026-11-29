@@ -31,6 +31,14 @@
 
 -(BOOL)isBetweenDate:(NSDate *)inFrom andDate:(NSDate *)inTo;
 
+// Replacement for the removed dateWithString: (format "YYYY-MM-DD HH:MM:SS +HHMM", as in -description)
++(NSDate *)dateWithDescription:(NSString *)inDescription;
+// Replacement for the removed descriptionWithCalendarFormat:timeZone:locale: for strftime-like formats
+// (%A %a %B %b %d %e %H %I %M %S %p %Y %y %m %j %Z %z %%), in the local time zone
+-(NSString *)descriptionWithCalendarFormat:(NSString *)inFormat locale:(NSLocale *)inLocale;
+// Short date in the current locale (replacement for the NSShortDateFormatString user default)
+-(NSString *)shortDateDescription;
+
 -(int)year;
 -(int)month;
 

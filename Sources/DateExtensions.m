@@ -11,11 +11,86 @@
 
 @implementation NSDate (Extensions)
 
++(NSDate *)dateWithDescription:(NSString *)inDescription
+{
+	static NSDateFormatter *formatter = nil;
+	if (!formatter) {
+		formatter = [[NSDateFormatter alloc] init];
+		[formatter setLocale:[[[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"] autorelease]];
+		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss Z"];
+	}
+	return [formatter dateFromString:inDescription];
+}
+
+// Converts a strftime-like format to an NSDateFormatter (Unicode) pattern
+static NSString *PatternForCalendarFormat(NSString *inFormat)
+{
+	NSMutableString *pattern = [NSMutableString string];
+	NSMutableString *literal = [NSMutableString string];
+	NSUInteger i, n = [inFormat length];
+	for (i = 0; i < n; i++) {
+		unichar c = [inFormat characterAtIndex:i];
+		NSString *code = nil;
+		if (c == '%' && i + 1 < n) {
+			unichar d = [inFormat characterAtIndex:i + 1];
+			switch (d) {
+				case 'A': code = @"EEEE"; break;
+				case 'a': code = @"EEE"; break;
+				case 'B': code = @"MMMM"; break;
+				case 'b': code = @"MMM"; break;
+				case 'd': code = @"dd"; break;
+				case 'e': code = @"d"; break;
+				case 'H': code = @"HH"; break;
+				case 'I': code = @"hh"; break;
+				case 'M': code = @"mm"; break;
+				case 'S': code = @"ss"; break;
+				case 'p': code = @"a"; break;
+				case 'Y': code = @"yyyy"; break;
+				case 'y': code = @"yy"; break;
+				case 'm': code = @"MM"; break;
+				case 'j': code = @"DDD"; break;
+				case 'Z': code = @"zzz"; break;
+				case 'z': code = @"xx"; break;
+				case '%': [literal appendString:@"%"]; i++; continue;
+			}
+			if (code)
+				i++;
+		}
+		if (code) {
+			if ([literal length] > 0) {
+				[pattern appendFormat:@"'%@'", [literal stringByReplacingOccurrencesOfString:@"'" withString:@"''"]];
+				[literal setString:@""];
+			}
+			[pattern appendString:code];
+		} else
+			[literal appendFormat:@"%C", c];
+	}
+	if ([literal length] > 0)
+		[pattern appendFormat:@"'%@'", [literal stringByReplacingOccurrencesOfString:@"'" withString:@"''"]];
+	return pattern;
+}
+
+-(NSString *)descriptionWithCalendarFormat:(NSString *)inFormat locale:(NSLocale *)inLocale
+{
+	NSDateFormatter *formatter = [[[NSDateFormatter alloc] init] autorelease];
+	[formatter setLocale:inLocale];
+	[formatter setDateFormat:PatternForCalendarFormat(inFormat)];
+	return [formatter stringFromDate:self];
+}
+
+-(NSString *)shortDateDescription
+{
+	NSDateFormatter *formatter = [[[NSDateFormatter alloc] init] autorelease];
+	[formatter setDateStyle:NSDateFormatterShortStyle];
+	[formatter setTimeStyle:NSDateFormatterNoStyle];
+	return [formatter stringFromDate:self];
+}
+
 -(NSDate *)beginningOfDay
 {
 	NSMutableString *description = [[self description] mutableCopy];
 	[description replaceCharactersInRange:NSMakeRange(11, 8) withString:@"00:00:00"];
-	NSDate *date = [NSDate dateWithString:description];
+	NSDate *date = [NSDate dateWithDescription:description];
 	[description release];
 	return date;
 }
@@ -59,7 +134,7 @@
 {
 	NSMutableString *description = [[self description] mutableCopy];
 	[description replaceCharactersInRange:NSMakeRange(8, 11) withString:@"01 03:00:00"];
-	NSDate *date = [NSDate dateWithString:description];
+	NSDate *date = [NSDate dateWithDescription:description];
 	[description release];
 	return date;
 }
@@ -92,7 +167,7 @@
 	NSMutableString *description = [[self description] mutableCopy];
 	[description replaceCharactersInRange:NSMakeRange(0, 4) withString:[NSString stringWithFormat:@"%04i", year]];
 	[description replaceCharactersInRange:NSMakeRange(5, 2) withString:[NSString stringWithFormat:@"%02i", month]];
-	NSDate *date = [NSDate dateWithString:description];
+	NSDate *date = [NSDate dateWithDescription:description];
 	[description release];
 	return date;
 }
@@ -110,7 +185,7 @@
 	NSMutableString *description = [[self description] mutableCopy];
 	[description replaceCharactersInRange:NSMakeRange(0, 4) withString:[NSString stringWithFormat:@"%04i", year]];
 	[description replaceCharactersInRange:NSMakeRange(5, 2) withString:[NSString stringWithFormat:@"%02i", month]];
-	NSDate *date = [NSDate dateWithString:description];
+	NSDate *date = [NSDate dateWithDescription:description];
 	[description release];
 	return date;
 }
