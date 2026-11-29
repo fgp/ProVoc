@@ -12,6 +12,9 @@
 @interface NSImage (Extensions)
 
 -(void)drawScaledProportionallyInRect:(NSRect)inRect fraction:(float)inFraction;
+// Replacement for the removed dissolveToPoint:/compositeToPoint: : draws the image upright at its
+// natural size with its visual bottom-left corner at inPoint, also in flipped graphics contexts
+-(void)drawWithBottomLeftAtPoint:(NSPoint)inPoint operation:(NSCompositingOperation)inOperation fraction:(CGFloat)inFraction;
 
 @end
 

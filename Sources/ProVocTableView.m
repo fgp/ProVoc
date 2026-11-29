@@ -6,6 +6,7 @@
 //  Copyright (c) 2003 Arizona Software. All rights reserved.
 //
 
+#import "ImageExtensions.h"
 #import "ProVocTableView.h"
 #import "ProVocDocument.h"
 #import "SpeechSynthesizerExtensions.h"
@@ -90,9 +91,9 @@
 	newSize.height += 2 * margin.height;
 	NSImage *newImage = [[[NSImage alloc] initWithSize:newSize] autorelease];
 	[newImage lockFocus];
-	[image dissolveToPoint:NSMakePoint(margin.width, margin.height) fraction:1.0];
+	[image drawWithBottomLeftAtPoint:NSMakePoint(margin.width, margin.height) operation:NSCompositeSourceOver fraction:1.0];
 	NSPoint pt = NSMakePoint(0.5 * newSize.width - inDragImageOffset->x, 0.5 * newSize.height - inDragImageOffset->y);
-	[badge dissolveToPoint:pt fraction:1.0];
+	[badge drawWithBottomLeftAtPoint:pt operation:NSCompositeSourceOver fraction:1.0];
 	[newImage unlockFocus];
 	return newImage;
 }

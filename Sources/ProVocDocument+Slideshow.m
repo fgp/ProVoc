@@ -435,7 +435,7 @@ static SlideView *sSecondSlideView = nil;
 		delayComment = NO;
 	NSScreen *screen = [NSScreen mainScreen];
 	NSRect frame = [screen frame];
-	float factor = [screen userSpaceScaleFactor];
+	float factor = 1.0;	// the user space scale factor is always 1 on modern macOS
 	NSRect riFrame = frame;
 	riFrame.size.height /= factor;
 	riFrame.size.width /= factor;
@@ -457,7 +457,7 @@ static SlideView *sSecondSlideView = nil;
 		if (delayComment)
 			frame = NSUnionRect(frame, [sSlideView fullRectForWordAtIndex:2]);
 		frame = [sSlideView convertRect:frame fromView:nil];
-		frame.origin = [sSlide convertBaseToScreen:frame.origin];
+		frame.origin = [sSlide convertRectToScreen:NSMakeRect(frame.origin.x, frame.origin.y, 0, 0)].origin;
 		frame.size.height *= factor;
 		frame.size.width *= factor;
 		sSecondSlide = [[NSWindow alloc] initWithContentRect:frame styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES];

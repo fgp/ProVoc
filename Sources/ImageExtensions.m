@@ -24,6 +24,16 @@
 	[self drawInRect:dst fromRect:src operation:NSCompositingOperationSourceOver fraction:inFraction];
 }
 
+-(void)drawWithBottomLeftAtPoint:(NSPoint)inPoint operation:(NSCompositingOperation)inOperation fraction:(CGFloat)inFraction
+{
+	NSRect dst;
+	dst.size = [self size];
+	dst.origin = inPoint;
+	if ([[NSGraphicsContext currentContext] isFlipped])
+		dst.origin.y -= dst.size.height;
+	[self drawInRect:dst fromRect:NSZeroRect operation:inOperation fraction:inFraction respectFlipped:YES hints:nil];
+}
+
 @end
 
 @implementation NSImage (Badge)

@@ -1,3 +1,4 @@
+#import "ImageExtensions.h"
 #import "ExtendedCell.h"
 #import "ProVocPreset.h"
 #import "StringExtensions.h"
@@ -111,13 +112,13 @@ static NSImage *sRankPatternImage = nil;
 	}
 	if ([icon length] > 0) {
 		image = [NSImage imageNamed:icon];
-		[image dissolveToPoint:origin fraction:1.0];
+		[image drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
 	}
 	
 	NSMutableString *message = [NSMutableString string];
-	[[NSImage imageNamed:@"Question"] dissolveToPoint:origin fraction:1.0];
+	[[NSImage imageNamed:@"Question"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
 	if ([parameters[@"testMCQ"] boolValue]) {
-		[[NSImage imageNamed:@"MCQ"] dissolveToPoint:origin fraction:1.0];
+		[[NSImage imageNamed:@"MCQ"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
 		int choices = [parameters[@"testMCQNumber"] intValue];
 		if ([parameters[@"imageMCQ"] boolValue]) {
 			if ([parameters[@"delayedMCQ"] boolValue])
@@ -138,7 +139,7 @@ static NSImage *sRankPatternImage = nil;
 			break;
 		case 1:
 			[message appendString:NSLocalizedString(@"Continuous mode. ", @"")];
-			[[NSImage imageNamed:@"Continuous"] dissolveToPoint:origin fraction:1.0];
+			[[NSImage imageNamed:@"Continuous"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
 			break;
 		case 2:
 			[message appendString:NSLocalizedString(@"Until learned. ", @"")];
@@ -196,7 +197,7 @@ static NSImage *sRankPatternImage = nil;
 			for (label = 0; label <= 9; label++)
 				if ([labelsToTest containsIndex:label]) {
 					NSImage *image = label == 0 ? [NSImage imageNamed:@"flagged"] : [ProVocDocument imageForLabel:label - 1];
-					[image dissolveToPoint:origin fraction:fraction];
+					[image drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:fraction];
 					origin.x += [image size].width;
 				}
 			origin.x += 4;
@@ -344,7 +345,7 @@ static NSImage *sRankPatternImage = nil;
         else
             imageFrame.origin.y += ceil((cellFrame.size.height - imageFrame.size.height) / 2);
 
-        [image compositeToPoint:imageFrame.origin operation:NSCompositingOperationSourceOver];
+        [image drawWithBottomLeftAtPoint:imageFrame.origin operation:NSCompositingOperationSourceOver fraction:1.0];
     }
 	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];
@@ -435,7 +436,7 @@ static NSImage *sRankPatternImage = nil;
         else
             imageFrame.origin.y += ceil((cellFrame.size.height - imageFrame.size.height) / 2);
 
-        [image compositeToPoint:imageFrame.origin operation:NSCompositingOperationSourceOver];
+        [image drawWithBottomLeftAtPoint:imageFrame.origin operation:NSCompositingOperationSourceOver fraction:1.0];
     }
 	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];

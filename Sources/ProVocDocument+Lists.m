@@ -1570,7 +1570,7 @@ static NSMutableDictionary *sCachedFlaggedImages[2] = {nil, nil};
 	[bezierPath setLineWidth:1.0];
 //	[bezierPath stroke];
 	if (inFlagged)
-		[[NSImage imageNamed:@"flagged"] dissolveToPoint:NSZeroPoint fraction:1.0];
+		[[NSImage imageNamed:@"flagged"] drawWithBottomLeftAtPoint:NSZeroPoint operation:NSCompositeSourceOver fraction:1.0];
 	[image unlockFocus];
 
 	return image;

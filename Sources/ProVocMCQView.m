@@ -6,6 +6,7 @@
 //  Copyright 2005 Arizona Software. All rights reserved.
 //
 
+#import "ImageExtensions.h"
 #import "ProVocMCQView.h"
 
 #import "StringExtensions.h"
@@ -143,7 +144,7 @@
 {
 	NSImage *image = [NSImage imageNamed:inPlaying ? @"SpeakerOn" : @"SpeakerOff"];
 	NSRect rect = [self rectForSpeakerIconAtIndex:inIndex];
-	[image dissolveToPoint:NSMakePoint(NSMinX(rect), NSMaxY(rect)) fraction:1.0];
+	[image drawWithBottomLeftAtPoint:NSMakePoint(NSMinX(rect), NSMaxY(rect)) operation:NSCompositeSourceOver fraction:1.0];
 }
 
 -(void)drawString:(NSString *)inString atIndex:(int)inIndex

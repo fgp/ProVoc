@@ -119,7 +119,7 @@ static NSArray *ContentTypesForFileTypes(NSArray *inFileTypes)
 
 -(float)scaleFactor
 {
-	return [[self window] userSpaceScaleFactor];
+	return 1.0;	// resolution independence no longer exists
 }
 
 -(void)windowDidBecomeKey:(id)inSender

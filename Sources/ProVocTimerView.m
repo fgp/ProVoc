@@ -6,6 +6,7 @@
 //  Copyright 2006 Arizona Software. All rights reserved.
 //
 
+#import "ImageExtensions.h"
 #import "ProVocTimerView.h"
 
 #import "TransformerExtensions.h"
@@ -38,7 +39,7 @@
 	pt.y = NSMidY(imageRect);
 	pt.x = round(pt.x - [image size].width / 2);
 	pt.y = round(pt.y - [image size].height / 2) - 1;
-	[image dissolveToPoint:pt fraction:1.0];
+	[image drawWithBottomLeftAtPoint:pt operation:NSCompositeSourceOver fraction:1.0];
 	
 	static NSDictionary *attributes = nil;
 	static TimerDurationTransformer *transformer;

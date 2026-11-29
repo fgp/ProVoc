@@ -162,7 +162,7 @@ static NSRect ARFrameConstrainedToVisibleFrame(NSRect inFrame, NSScreen *inScree
 
 -(float)scaleFactor
 {
-	return [[self window] userSpaceScaleFactor];
+	return 1.0;	// resolution independence no longer exists
 }
 
 -(void)setHeight:(float)inHeight animate:(BOOL)inAnimate

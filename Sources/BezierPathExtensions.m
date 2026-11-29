@@ -105,7 +105,7 @@ static double sRanges[8] = {0, 1, 0, 1, 0, 1, 0, 1};
 
     CGShadingRef shading = CGShadingCreateAxial(colorSpace, start, end, function, YES, YES);
     
-    CGContextDrawShading((CGContextRef)[[NSGraphicsContext currentContext] graphicsPort], shading);
+    CGContextDrawShading([[NSGraphicsContext currentContext] CGContext], shading);
     
     CGShadingRelease(shading);
     CGFunctionRelease(function);
