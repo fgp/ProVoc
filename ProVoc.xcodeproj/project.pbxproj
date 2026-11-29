@@ -830,7 +830,6 @@
 				A76349C30A1605C900054021 /* CopyFiles */,
 				A75016E80DED237A00A83E3A /* CopyFiles */,
 				A7B128FA0A1D69F8003B68B0 /* CopyFiles */,
-				A7025D680A2DECB900AB2487 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -949,22 +948,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		A7025D680A2DECB900AB2487 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\ncd \"${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}/Contents/\"\n\nrm -rf Frameworks/*.framework/Versions/*/Headers/*.h\nrm -rf Frameworks/*.framework/Versions/*/Resources/Polish.lproj\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		8D15AC300486D014006FF6A4 /* Sources */ = {
@@ -1331,6 +1314,7 @@
 		C05733CC08A9546B00998B17 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -1356,6 +1340,7 @@
 		C05733CD08A9546B00998B17 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
