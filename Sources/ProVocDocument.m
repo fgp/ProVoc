@@ -722,7 +722,7 @@
 
 	SEL action = [inItem action];
 	if (action == @selector(selectView:))
-		[inItem setState:[inItem tag] == [self mainTab] ? NSOnState : NSOffState];
+		[inItem setState:[inItem tag] == [self mainTab] ? NSControlStateValueOn : NSControlStateValueOff];
 	if (action == @selector(startTest:))
 		[inItem setTitle:[self startTestButtonTitle]];
 	if (action == @selector(swapSourceAndTarget:)) {
@@ -762,7 +762,7 @@
 	if (action == @selector(revealSelectedWordsInPages:))
 		return [self isEditing] && [[self selectedWords] count] > 0;
 	if (action == @selector(setSearchCategory:))
-		[inItem setState:[[NSUserDefaults standardUserDefaults] boolForKey:[self searchCategoryForTag:[inItem tag]]] ? NSOnState : NSOffState];
+		[inItem setState:[[NSUserDefaults standardUserDefaults] boolForKey:[self searchCategoryForTag:[inItem tag]]] ? NSControlStateValueOn : NSControlStateValueOff];
 	if (action == @selector(deletePage:))
 		return [[[mProVocData rootChapter] children] count] > 0;
 	if (action == @selector(removePreset:))

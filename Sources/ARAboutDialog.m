@@ -116,7 +116,7 @@ again:
     	event = [[self window] nextEventMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskRightMouseDown | NSEventMaskKeyDown | NSEventMaskFlagsChanged
                             untilDate:date inMode:NSDefaultRunLoopMode dequeue:YES];
         if (event) {
-			if ([event type] == NSFlagsChanged) {
+			if ([event type] == NSEventTypeFlagsChanged) {
 				dir = ([event modifierFlags] & NSEventModifierFlagCommand) != 0 ? 0 : ([event modifierFlags] & NSEventModifierFlagOption) == 0 ? 1 : -1;
 				if (([event modifierFlags] & NSEventModifierFlagShift) != 0)
 					dir *= 2;
@@ -126,7 +126,7 @@ again:
         }
         [mCreditsScroll setVerticalScroll:MAX(0, scroll)];
 		scroll += dir * speed * dt;
-        date = [date addTimeInterval:dt];
+        date = [date dateByAddingTimeInterval:dt];
     }
     
     [self hideAboutWindow:YES];

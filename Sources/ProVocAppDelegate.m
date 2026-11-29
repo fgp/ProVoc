@@ -215,8 +215,12 @@
 				if ([recentURLs count] > 0) {
 					NSString *path = [recentURLs[0] path];
 					if ([[NSFileManager defaultManager] fileExistsAtPath:path]) {
-						if ([self openDocumentWithContentsOfFile:path display:YES])
-							return NO;
+						// Opening is asynchronous: fall back to the starting point if it fails
+						[self openDocumentWithContentsOfURL:[NSURL fileURLWithPath:path] display:YES completionHandler:^(NSDocument *document, BOOL documentWasAlreadyOpen, NSError *error) {
+							if (!document)
+								[[ProVocStartingPoint defaultStartingPoint] idle];
+						}];
+						return NO;
 					}
 				}
 				[[ProVocStartingPoint defaultStartingPoint] idle];
@@ -258,7 +262,7 @@
 {
 	SEL action = [inItem action];
 	if (action == @selector(toggleInspector:))
-		[inItem setState:[[ProVocInspector sharedInspector] isVisible] ? NSOnState : NSOffState];
+		[inItem setState:[[ProVocInspector sharedInspector] isVisible] ? NSControlStateValueOn : NSControlStateValueOff];
 	return [super validateMenuItem:inItem];
 }
 

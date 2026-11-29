@@ -86,7 +86,7 @@
 {
 	if ([inItem action] == @selector(toggleColumn:)) {
 		NSTableColumn *column = [self columnWithName:[inItem title]];
-		[inItem setState:[self isColumnVisible:column] ? NSOnState : NSOffState];
+		[inItem setState:[self isColumnVisible:column] ? NSControlStateValueOn : NSControlStateValueOff];
 		if (outFlag)
 			*outFlag = YES;
 		return YES;

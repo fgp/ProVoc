@@ -199,7 +199,7 @@ static NSRect ARFrameConstrainedToVisibleFrame(NSRect inFrame, NSScreen *inScree
 		NSRect topFrame = NSMakeRect(0, NSMaxY([view frame]), size.width, buttonHeight + inset);
 		
 		NSButton *button = [[[NSButton alloc] initWithFrame:NSMakeRect(inset, 0, size.width - 3 * inset, buttonHeight)] autorelease];
-		[button setButtonType:NSMomentaryChangeButton];
+		[button setButtonType:NSButtonTypeMomentaryChange];
 		[button setBezelStyle:NSBezelStyleShadowlessSquare];
 		[button setImagePosition:NSImageLeft];
 		[button setAlignment:NSTextAlignmentLeft];

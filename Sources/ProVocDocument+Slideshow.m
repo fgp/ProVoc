@@ -250,7 +250,7 @@ static BOOL sPlayPause;
 	if (self = [super initWithFrame:inFrame]) {
 		NSColor *backGroundColor = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]];
 		CGFloat r, g, b;
-		[[backGroundColor colorUsingColorSpaceName:NSCalibratedRGBColorSpace] getRed:&r green:&g blue:&b alpha:nil];
+		[[backGroundColor colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]] getRed:&r green:&g blue:&b alpha:nil];
 		NSColor *textColor = (r + g + b) / 3 >= 0.5 ? [NSColor blackColor] : [NSColor whiteColor];
 
 		mSwapFonts = inSwapFonts;

@@ -416,7 +416,7 @@
 	ProVocDocument *document = inNewDocument ? nil : [ProVocDocument currentDocument];
 	BOOL newDocument = NO;
 	if (!document) {
-		document = [[NSDocumentController sharedDocumentController] makeUntitledDocumentOfType:@"ProVocDocumentPackage"];
+		document = [[NSDocumentController sharedDocumentController] makeUntitledDocumentOfType:@"ProVocDocumentPackage" error:NULL];
 		newDocument = YES;
 	}
 	if (document)

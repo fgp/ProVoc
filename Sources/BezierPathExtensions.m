@@ -78,7 +78,7 @@ static double sRanges[8] = {0, 1, 0, 1, 0, 1, 0, 1};
     BOOL first = YES;
     
     for (i = 0; i < n; i++)
-        if ([self elementAtIndex:i associatedPoints:points] != NSClosePathBezierPathElement) {
+        if ([self elementAtIndex:i associatedPoints:points] != NSBezierPathElementClosePath) {
             d = points[0].x * dx + points[0].y * dy;
             if (first) {
                 dmin = dmax = d;
