@@ -9,7 +9,7 @@
 #import <Cocoa/Cocoa.h>
 
 
-@interface ProVocMCQView : NSControl <NSSoundDelegate> {
+@interface ProVocMCQView : NSControl <NSSoundDelegate, NSMenuItemValidation> {
 	IBOutlet id mDelegate;
 	
 	int mColumns;

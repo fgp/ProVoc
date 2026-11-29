@@ -9,7 +9,7 @@
 #import <Cocoa/Cocoa.h>
 
 
-@interface ProVocFontNameField : NSTextField {
+@interface ProVocFontNameField : NSTextField <NSFontChanging> {
 	NSMutableDictionary *mObservedObjects;
 	NSMutableDictionary *mObservedKeyPaths;
 }

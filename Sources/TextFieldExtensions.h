@@ -9,7 +9,7 @@
 #import <Cocoa/Cocoa.h>
 
 
-@interface NSTextField (ProVoc)
+@interface NSTextField (ProVoc) <NSMenuItemValidation>
 
 -(void)setWritingDirection:(NSWritingDirection)inDirection;
 

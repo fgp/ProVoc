@@ -13,7 +13,7 @@
 
 @end
 
-@interface ProVocTableView : ProVocDeletableTableView
+@interface ProVocTableView : ProVocDeletableTableView <NSMenuItemValidation>
 
 @end
 
@@ -30,7 +30,7 @@
 @end
 
 
-@interface ProVocOutlineView : NSOutlineView
+@interface ProVocOutlineView : NSOutlineView <NSMenuItemValidation>
 
 @end
 

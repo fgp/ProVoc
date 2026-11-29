@@ -13,7 +13,7 @@
 
 // Changed base class from QTMovieView to NSView
 // TODO: Find a replacement for QTMovieView
-@interface ProVocMovieView : NSView
+@interface ProVocMovieView : NSView <NSMenuItemValidation>
 
 -(IBAction)fullScreen:(id)inSender;
 

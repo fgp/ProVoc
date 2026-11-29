@@ -17,7 +17,7 @@
 
 @class ProVocImageView, ProVocMovieView;
 
-@interface ProVocInspector : ARInspector<NSWindowDelegate, NSSoundDelegate> {
+@interface ProVocInspector : ARInspector<NSWindowDelegate, NSSoundDelegate, NSMenuItemValidation> {
 	IBOutlet NSView *mTextView;
 	IBOutlet NSView *mAudioView;
 	IBOutlet NSView *mImageView;
@@ -208,7 +208,7 @@
 
 @end
 
-@interface ProVocImageDropView : ProVocDropView {
+@interface ProVocImageDropView : ProVocDropView <NSMenuItemValidation> {
 }
 
 @end
