@@ -222,7 +222,7 @@ static NSMutableArray *sCurrentTesters = nil;
 
 -(BOOL)handleKeyDownEvent:(NSEvent *)inEvent
 {
-	if (([inEvent modifierFlags] & (NSCommandKeyMask | NSControlKeyMask)) != 0)
+	if (([inEvent modifierFlags] & (NSEventModifierFlagCommand | NSEventModifierFlagControl)) != 0)
 		return NO;
 	if (![mProVocDocument isCurrentDocument])
 		return NO;
@@ -248,7 +248,7 @@ static NSMutableArray *sCurrentTesters = nil;
 		{
 			ProVocMovieView *movieView = (ProVocMovieView *)[[[self testPanel] contentView] subviewOfClass:[ProVocMovieView class]];
 			if (![movieView isHidden]) {
-				if (([inEvent modifierFlags] & (NSAlternateKeyMask | NSShiftKeyMask)) == 0)
+				if (([inEvent modifierFlags] & (NSEventModifierFlagOption | NSEventModifierFlagShift)) == 0)
 					[movieView play:nil];
 				else
 					[movieView fullScreen:nil];
@@ -1078,15 +1078,15 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(IBAction)cancelTestPanel:(id)inSender
 {
-	if (([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0)
+	if (([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) == 0)
 		[self finishTest];
-	else if (([[NSApp currentEvent] type] != NSKeyDown || ![self hideNote]) && [inSender tag] >= 0)
+	else if (([[NSApp currentEvent] type] != NSEventTypeKeyDown || ![self hideNote]) && [inSender tag] >= 0)
 		[self closePanelWithCode:CANCEL];
 }
 
 - (IBAction)pauseTestPanel:(id)sender
 {
-	if (mCurrentWord && ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) != 0)
+	if (mCurrentWord && ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) != 0)
 		[mProVocDocument revealWordsInPages:@[[mCurrentWord word]]];
 	[self closePanelWithCode:PAUSE];
 }
@@ -1610,7 +1610,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(NSString *)giveAnswerTitle
 {
-	return ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0 || ![self canGiveHint] ? NSLocalizedString(@"Give Answer Button Title", @"") : NSLocalizedString(@"Give Hint Button Title", @"");
+	return ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) == 0 || ![self canGiveHint] ? NSLocalizedString(@"Give Answer Button Title", @"") : NSLocalizedString(@"Give Hint Button Title", @"");
 }
 
 -(void)giveHint
@@ -1646,7 +1646,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(IBAction)giveAnswerTestPanel:(id)sender
 {
-	if ([self canGiveHint] && ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) != 0)
+	if ([self canGiveHint] && ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) != 0)
 		[self giveHint];
 	else {
 		[self showNoteForAnswer:[self userAnswerString]];
@@ -1779,12 +1779,12 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(NSString *)pauseTitle
 {
-	return ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0 ? NSLocalizedString(@"Pause Button Title", @"") : NSLocalizedString(@"Edit Button Title", @"");
+	return ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) == 0 ? NSLocalizedString(@"Pause Button Title", @"") : NSLocalizedString(@"Edit Button Title", @"");
 }
 
 -(NSString *)abortTitle
 {
-	return ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) != 0 ? NSLocalizedString(@"Abort Button Title", @"") : NSLocalizedString(@"Finish Button Title", @"");
+	return ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) != 0 ? NSLocalizedString(@"Abort Button Title", @"") : NSLocalizedString(@"Finish Button Title", @"");
 }
 
 @end
@@ -1983,7 +1983,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		[mNotePanel performSelector:@selector(orderFront:) withObject:nil afterDelay:0.0 inModes:@[NSDefaultRunLoopMode, NSModalPanelRunLoopMode]]; 
 	}
 	
-	[NSApp discardEventsMatchingMask:NSKeyDownMask beforeEvent:nil];
+	[NSApp discardEventsMatchingMask:NSEventMaskKeyDown beforeEvent:nil];
 }
 
 -(BOOL)hideNote
@@ -2509,7 +2509,7 @@ static NSApplicationPresentationOptions sPresentationOptionsBeforeDim = NSApplic
 		NSScreen *screen;
 		while (screen = [enumerator nextObject]) {
 			NSRect frameRect = [screen frame];
-			NSWindow *window = [[[NSWindow alloc] initWithContentRect:frameRect styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES] autorelease];
+			NSWindow *window = [[[NSWindow alloc] initWithContentRect:frameRect styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES] autorelease];
 			NSColor *color = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]];
 			[window setBackgroundColor:color];
 			[window setLevel:NSFloatingWindowLevel];

@@ -1587,20 +1587,20 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(void)inputPanelEnded:(NSWindow *)sheet returnCode:(int)returnCode contextInfo:(void  *)contextInfo
 {
-    if (returnCode == NSOKButton)
+    if (returnCode == NSModalResponseOK)
         [self performSelector:mInputPanelCallbackSelector withObject:[mInputTextField stringValue]];
 }
 
 -(IBAction)cancelInputPanel:(id)inSender
 {
     [mInputPanel orderOut:self];
-    [NSApp endSheet:mInputPanel returnCode:NSCancelButton];
+    [NSApp endSheet:mInputPanel returnCode:NSModalResponseCancel];
 }
 
 -(IBAction)okInputPanel:(id)inSender
 {
     [mInputPanel orderOut:self];
-    [NSApp endSheet:mInputPanel returnCode:NSOKButton];
+    [NSApp endSheet:mInputPanel returnCode:NSModalResponseOK];
 }
 
 @end
@@ -2507,7 +2507,7 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 {
 //	[inTextField setWritingDirection:inDirection];
 	NSTableColumn *column = [mWordTableView tableColumnWithIdentifier:inColumnIdentifier];
-	[[column dataCell] setAlignment:inDirection == NSWritingDirectionRightToLeft ? NSRightTextAlignment : NSLeftTextAlignment];
+	[[column dataCell] setAlignment:inDirection == NSWritingDirectionRightToLeft ? NSTextAlignmentRight : NSTextAlignmentLeft];
 }
 
 -(void)writingDirectionDidChange

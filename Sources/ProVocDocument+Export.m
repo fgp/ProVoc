@@ -62,7 +62,7 @@
 		
 -(void)exportPanelDidEnd:(NSSavePanel *)inPanel returnCode:(int)inReturnCode contextInfo:(void *)inContextInfo
 {
-	if (inReturnCode == NSOKButton) {
+	if (inReturnCode == NSModalResponseOK) {
 		id string = [self exportString];
 		if ([self useCustomEncoding]) {
 			NSData *data = [string dataUsingEncoding:[self stringEncoding]];
@@ -290,7 +290,7 @@
 
 -(void)importPanelDidEnd:(NSOpenPanel *)sheet returnCode:(int)returnCode contextInfo:(void  *)contextInfo
 {
-    if (returnCode == NSOKButton)
+    if (returnCode == NSModalResponseOK)
 		[self importWordsFromFiles:[sheet filenames]];
 }
 
@@ -429,7 +429,7 @@
 {
     NSOpenPanel *openPanel = [NSOpenPanel openPanel];
 	[openPanel setAllowsMultipleSelection:YES];
-	if ([openPanel runModalForDirectory:nil file:nil types:nil] == NSOKButton)
+	if ([openPanel runModalForDirectory:nil file:nil types:nil] == NSModalResponseOK)
 		[self importWordsFromFiles:[openPanel filenames] inNewDocument:NO];
 }
 

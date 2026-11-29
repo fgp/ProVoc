@@ -126,7 +126,7 @@ static BOOL sRunningFullscreen = NO;
 	contentRect.size.height = round(contentRect.size.width / imageSize.width * imageSize.height);
 	QTMovieView *movieView = [[[[ProVocMovieView class] alloc] initWithFrame:NSZeroRect] autorelease];
 	contentRect.size.height += [movieView controllerBarHeight];
-	NSWindow *background = [[NSWindow alloc] initWithContentRect:[NSScreen totalFrame] styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES];
+	NSWindow *background = [[NSWindow alloc] initWithContentRect:[NSScreen totalFrame] styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES];
 	[background setOpaque:NO];
 	[background setBackgroundColor:[NSColor colorWithCalibratedWhite:0.0 alpha:0.5]];
 	[background setLevel:NSModalPanelWindowLevel];

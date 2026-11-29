@@ -403,7 +403,7 @@ static NSArray *sDraggedItems = nil;
 	}
     if (inTableView == mWordTableView && [[inTableColumn identifier] isEqualTo:@"Mark"]) {
 		NSEvent *event = [NSApp currentEvent];
-        if ([event type] == NSLeftMouseDown && [event clickCount] > 1 && inRowIndex < [mVisibleWords count]) {
+        if ([event type] == NSEventTypeLeftMouseDown && [event clickCount] > 1 && inRowIndex < [mVisibleWords count]) {
 			ProVocWord *word = mVisibleWords[inRowIndex];
 			[self willChangeWord:word];
 			[word setMark:1 - [word mark]];
@@ -412,7 +412,7 @@ static NSArray *sDraggedItems = nil;
 		}
         return NO;
     }
-	if ([[NSApp currentEvent] type] == NSLeftMouseDown && inTableView == mWordTableView && inRowIndex < [mVisibleWords count]) {
+	if ([[NSApp currentEvent] type] == NSEventTypeLeftMouseDown && inTableView == mWordTableView && inRowIndex < [mVisibleWords count]) {
 		NSRect rect = [mWordTableView frameOfCellAtColumn:[[mWordTableView tableColumns] indexOfObject:inTableColumn] row:inRowIndex];
 		NSPoint pt = [mWordTableView convertPoint:[[NSApp currentEvent] locationInWindow] fromView:nil];
 		ProVocWord *word = mVisibleWords[inRowIndex];
@@ -680,7 +680,7 @@ static NSArray *sDraggedItems = nil;
 {
 	NSInteger row = [inTableView rowAtPoint:[inTableView convertPoint:[inEvent locationInWindow] fromView:nil]];
 	if (row >= 0 && row < [mVisibleWords count] && ![[inTableView selectedRowIndexes] containsIndex:row])
-		[inTableView selectRow:row byExtendingSelection:([inEvent modifierFlags] & NSShiftKeyMask) != 0];
+		[inTableView selectRow:row byExtendingSelection:([inEvent modifierFlags] & NSEventModifierFlagShift) != 0];
 	NSMenu *menu = [[[NSMenu alloc] initWithTitle:@""] autorelease];
 	[menu addItemWithTitle:NSLocalizedString(@"Start Speaking", @"") action:@selector(startSpeaking:) keyEquivalent:@""];
 	[menu addItemWithTitle:NSLocalizedString(@"Stop Speaking", @"") action:@selector(stopSpeaking:) keyEquivalent:@""];

@@ -32,7 +32,7 @@ static ProVocFontNameField *sCurrentField = nil;
 
 -(IBAction)userSetFont:(id)inSender
 {
-	if (([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) != 0) {
+	if (([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) != 0) {
 		[mObservedObjects[@"fontFamilyName"] setValue:[[NSFont systemFontOfSize:0] familyName] forKeyPath:mObservedKeyPaths[@"fontFamilyName"]];
 		[mObservedObjects[@"fontSize"] setValue:[NSNumber numberWithFloat:[NSFont systemFontSize]] forKeyPath:mObservedKeyPaths[@"fontSize"]];
 		return;

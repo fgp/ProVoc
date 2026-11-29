@@ -199,7 +199,7 @@
 -(void)sheetDidEnd:(NSWindow *)inSheet returnCode:(int)inReturnCode contextInfo:(void *)inContextInfo
 {
 	[[self window] orderOut:nil];
-	if (inReturnCode == NSOKButton)
+	if (inReturnCode == NSModalResponseOK)
 		[mDocument setColumnVisibility:mColumnVisibility];
 	[self autorelease];
 }

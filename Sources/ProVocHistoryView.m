@@ -110,7 +110,7 @@
 	static NSDictionary *attributes = nil;
 	if (!attributes) {
 		NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-		[paragraphStyle setAlignment:NSRightTextAlignment];
+		[paragraphStyle setAlignment:NSTextAlignmentRight];
 		attributes = [[NSDictionary alloc] initWithObjectsAndKeys:[NSFont systemFontOfSize:0], NSFontAttributeName,
 														[NSColor blackColor], NSForegroundColorAttributeName,
 														paragraphStyle, NSParagraphStyleAttributeName,
@@ -152,7 +152,7 @@
 	static NSDictionary *attributes = nil;
 	if (!attributes) {
 		NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-		[paragraphStyle setAlignment:NSRightTextAlignment];
+		[paragraphStyle setAlignment:NSTextAlignmentRight];
 		attributes = [[NSDictionary alloc] initWithObjectsAndKeys:[NSFont systemFontOfSize:[NSFont smallSystemFontSize]], NSFontAttributeName,
 														[NSColor blackColor], NSForegroundColorAttributeName,
 														paragraphStyle, NSParagraphStyleAttributeName,

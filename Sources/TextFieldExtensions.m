@@ -53,7 +53,7 @@
 -(void)setWritingDirection:(NSWritingDirection)inDirection
 {
 	[[self cell] setBaseWritingDirection:inDirection];
-	[[self cell] setAlignment:inDirection == NSWritingDirectionRightToLeft ? NSRightTextAlignment : NSLeftTextAlignment];
+	[[self cell] setAlignment:inDirection == NSWritingDirectionRightToLeft ? NSTextAlignmentRight : NSTextAlignmentLeft];
 }
 
 @end

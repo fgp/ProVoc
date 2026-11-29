@@ -46,7 +46,7 @@
 		NSFont *font = [NSFont systemFontOfSize:24];
 		font = [[NSFontManager sharedFontManager] convertFont:font toFamily:@"American Typewriter"];
 		NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-		[paragraphStyle setAlignment:NSLeftTextAlignment /*NSCenterTextAlignment*/];
+		[paragraphStyle setAlignment:NSTextAlignmentLeft /*NSTextAlignmentCenter*/];
 		attributes = [[NSDictionary alloc] initWithObjectsAndKeys:[NSColor whiteColor], NSForegroundColorAttributeName,
 																	font, NSFontAttributeName,
 																	paragraphStyle, NSParagraphStyleAttributeName,

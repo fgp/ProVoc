@@ -113,12 +113,12 @@
 	NSEvent *event;
 	for (;;) {
 again:
-    	event = [[self window] nextEventMatchingMask:NSLeftMouseDownMask | NSRightMouseDownMask | NSKeyDownMask | NSFlagsChangedMask
+    	event = [[self window] nextEventMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskRightMouseDown | NSEventMaskKeyDown | NSEventMaskFlagsChanged
                             untilDate:date inMode:NSDefaultRunLoopMode dequeue:YES];
         if (event) {
 			if ([event type] == NSFlagsChanged) {
-				dir = ([event modifierFlags] & NSCommandKeyMask) != 0 ? 0 : ([event modifierFlags] & NSAlternateKeyMask) == 0 ? 1 : -1;
-				if (([event modifierFlags] & NSShiftKeyMask) != 0)
+				dir = ([event modifierFlags] & NSEventModifierFlagCommand) != 0 ? 0 : ([event modifierFlags] & NSEventModifierFlagOption) == 0 ? 1 : -1;
+				if (([event modifierFlags] & NSEventModifierFlagShift) != 0)
 					dir *= 2;
 				goto again;
 			} else
@@ -152,7 +152,7 @@ again:
 {
     [self displaySecretAboutWindow:YES];
     NSDate *date = [NSDate date];
-    while (![[self window] nextEventMatchingMask:NSLeftMouseDownMask | NSRightMouseDownMask | NSKeyDownMask
+    while (![[self window] nextEventMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskRightMouseDown | NSEventMaskKeyDown
                             untilDate:date inMode:NSDefaultRunLoopMode dequeue:YES])
         ;
     [self hideSecretAboutWindow:YES];
@@ -174,7 +174,7 @@ again:
 
 -(id)initWithContentRect:(NSRect)inContentRect styleMask:(NSWindowStyleMask)inStyle 	backing:(NSBackingStoreType)inBufferingType defer:(BOOL)inFlag
 {
-    if (self = [super initWithContentRect:inContentRect styleMask:NSBorderlessWindowMask
+    if (self = [super initWithContentRect:inContentRect styleMask:NSWindowStyleMaskBorderless
                         backing:NSBackingStoreBuffered defer:NO]) {
         [self setLevel:NSFloatingWindowLevel];
         [self setOpaque:NO];

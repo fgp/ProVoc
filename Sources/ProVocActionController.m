@@ -50,19 +50,19 @@
 
 -(void)finish
 {
-	[NSApp endSheet:[self window] returnCode:NSOKButton];
+	[NSApp endSheet:[self window] returnCode:NSModalResponseOK];
 }
 
 -(void)sheetDidEnd:(NSWindow *)inSheet returnCode:(int)inReturnCode contextInfo:(void *)inContextInfo
 {
 	[inSheet orderOut:nil];
-	if (inReturnCode == NSCancelButton)
+	if (inReturnCode == NSModalResponseCancel)
 		[mDelegate performSelector:mCancelSelector withObject:self];
 }
 
 -(IBAction)cancel:(id)inSender
 {
-	[NSApp endSheet:[self window] returnCode:NSCancelButton];
+	[NSApp endSheet:[self window] returnCode:NSModalResponseCancel];
 }
 
 @end

@@ -56,9 +56,9 @@
 
 -(NSTextAlignment)textAlignment
 {
-	int alignment = NSLeftTextAlignment;
+	int alignment = NSTextAlignmentLeft;
 	if ([mDelegate answerWritingDirection] == NSWritingDirectionRightToLeft)
-		alignment = NSRightTextAlignment;
+		alignment = NSTextAlignmentRight;
 	return alignment;
 }
 
@@ -169,7 +169,7 @@
 		[transform scaleXBy:1 yBy:-1];
 		[transform concat];
 		dst.origin.y *= -1;
-		[image drawInRect:dst fromRect:src operation:NSCompositeCopy fraction:1.0];
+		[image drawInRect:dst fromRect:src operation:NSCompositingOperationCopy fraction:1.0];
 		[NSGraphicsContext restoreGraphicsState];
 		return;
 	}
@@ -444,13 +444,13 @@
 	
 	BOOL keepOn = YES;
 	while (keepOn) {
-		inEvent = [[self window] nextEventMatchingMask:NSLeftMouseUpMask | NSLeftMouseDraggedMask];
+		inEvent = [[self window] nextEventMatchingMask:NSEventMaskLeftMouseUp | NSEventMaskLeftMouseDragged];
 
 		switch ([inEvent type]) {
-			case NSLeftMouseDragged:
+			case NSEventTypeLeftMouseDragged:
 				[self selectAnswerWithEvent:inEvent];
 				break;
-			case NSLeftMouseUp:
+			case NSEventTypeLeftMouseUp:
 				keepOn = NO;
 				break;
 			default:

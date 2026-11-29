@@ -43,8 +43,8 @@
 		[self selectPaneAtIndex:0];
 
 		NSButtonCell *switchCell = [[[NSButtonCell alloc] initTextCell:@""] autorelease];
-		[switchCell setControlSize:NSSmallControlSize];
-		[switchCell setButtonType:NSSwitchButton];
+		[switchCell setControlSize:NSControlSizeSmall];
+		[switchCell setButtonType:NSButtonTypeSwitch];
 		[switchCell setAllowsMixedState:NO];
 		
 		[mLanguageTableView setDataSource:self];
@@ -106,7 +106,7 @@
 
 -(NSString *)fontSetButtonTitle
 {
-	return ([[NSApp currentEvent] modifierFlags] & NSAlternateKeyMask) == 0 ? NSLocalizedString(@"Font Set Button Title", @"") : NSLocalizedString(@"Font Reset Button Title", @"");
+	return ([[NSApp currentEvent] modifierFlags] & NSEventModifierFlagOption) == 0 ? NSLocalizedString(@"Font Set Button Title", @"") : NSLocalizedString(@"Font Reset Button Title", @"");
 }
 
 -(void)flagsChanged:(NSEvent *)inEvent
@@ -478,7 +478,7 @@
 	[openPanel setMessage:NSLocalizedString(@"Custom Background Open Panel Message", @"")];
 	[openPanel setPrompt:NSLocalizedString(@"Custom Background Open Panel Prompt", @"")];
 	[openPanel setAllowsMultipleSelection:NO];
-	if ([openPanel runModalForTypes:@[@"qtz"]] == NSOKButton)
+	if ([openPanel runModalForTypes:@[@"qtz"]] == NSModalResponseOK)
 		[ProVocBackgroundStyle setCustomBackgroundCompositionPath:[openPanel filename]];
 	[self didChangeValueForKey:@"backgroundStyleNames"];
 	[self didChangeValueForKey:@"indexOfSelectedBackgroundStyle"];

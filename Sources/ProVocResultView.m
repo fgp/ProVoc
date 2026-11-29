@@ -68,7 +68,7 @@
 		static NSDictionary *attributes = nil;
 		if (!attributes) {
 			NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-			[paragraphStyle setAlignment:NSCenterTextAlignment];
+			[paragraphStyle setAlignment:NSTextAlignmentCenter];
 			NSShadow *shadow = [[NSShadow alloc] init];
 			[shadow setShadowColor:[NSColor colorWithCalibratedWhite:0.0 alpha:1.0]];
 			[shadow setShadowBlurRadius:3.0];

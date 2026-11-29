@@ -279,7 +279,7 @@
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:ProVocPrintPageNumbers]) {
 		NSMutableDictionary *attributes = [[NSMutableDictionary alloc] initWithDictionary:[self stringAttributesForColumn:1]];
 		NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-		[paragraphStyle setAlignment:NSCenterTextAlignment];
+		[paragraphStyle setAlignment:NSTextAlignmentCenter];
 		attributes[NSParagraphStyleAttributeName] = paragraphStyle;
 		[paragraphStyle release];
         NSAttributedString *string = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:NSLocalizedString(@"Print Page Format %i of %i", @""), (int)[mPages indexOfObjectIdenticalTo:mCurrentPage] + 1, (int)[mPages count]] attributes:attributes];

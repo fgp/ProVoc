@@ -384,7 +384,7 @@
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
     [openPanel setAllowedFileTypes:[NSSound soundUnfilteredTypes]];
     
-	if ([openPanel runModal] == NSOKButton)
+	if ([openPanel runModal] == NSModalResponseOK)
     {
 		NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
 		ProVocWord *word;
@@ -414,7 +414,7 @@
 	[openPanel setCanChooseDirectories:YES];
 	[openPanel setCanChooseFiles:NO];
     
-	if ([openPanel runModal] == NSOKButton)
+	if ([openPanel runModal] == NSModalResponseOK)
     {
 		NSString *nameSelectorName = [inKey isEqual:@"Source"] ? @"sourceWord" : @"targetWord";
 		NSString *otherNameSelectorName = [inKey isEqual:@"Source"] ? @"targetWord" : @"sourceWord";
@@ -478,7 +478,7 @@
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
     [openPanel setAllowedFileTypes:[NSImage imageUnfilteredFileTypes]];
     
-	if ([openPanel runModal] == NSOKButton)
+	if ([openPanel runModal] == NSModalResponseOK)
     {
 		NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
 		ProVocWord *word;
@@ -495,7 +495,7 @@
 	[openPanel setCanChooseDirectories:YES];
 	[openPanel setCanChooseFiles:NO];
     
-	if ([openPanel runModal] == NSOKButton)
+	if ([openPanel runModal] == NSModalResponseOK)
     {
 		NSDictionary *info = @{@"Directory": [openPanel filename], @"Document": mDocument};
 		[mSelectedWords makeObjectsPerformSelector:@selector(exportImage:) withObject:info];
@@ -534,7 +534,7 @@ static BOOL sRecording = NO;
     /*
      * TODO: QTKit was removed
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
-	if ([openPanel runModalForTypes:[QTMovie movieUnfilteredFileTypes]] == NSOKButton) {
+	if ([openPanel runModalForTypes:[QTMovie movieUnfilteredFileTypes]] == NSModalResponseOK) {
 		NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
 		ProVocWord *word;
 		while (word = [enumerator nextObject])
@@ -550,7 +550,7 @@ static BOOL sRecording = NO;
 	[openPanel setPrompt:NSLocalizedString(@"Export Movie Panel Prompt", @"")];
 	[openPanel setCanChooseDirectories:YES];
 	[openPanel setCanChooseFiles:NO];
-	if ([openPanel runModalForTypes:nil] == NSOKButton) {
+	if ([openPanel runModalForTypes:nil] == NSModalResponseOK) {
 		NSDictionary *info = @{@"Directory": [openPanel filename], @"Document": mDocument};
 		[mSelectedWords makeObjectsPerformSelector:@selector(exportMovie:) withObject:info];
 	}
@@ -583,11 +583,11 @@ static BOOL sRecording = NO;
 
 -(BOOL)handleKeyDownEvent:(NSEvent *)inEvent
 {
-	if (([inEvent modifierFlags] & NSControlKeyMask) != 0)
+	if (([inEvent modifierFlags] & NSEventModifierFlagControl) != 0)
 		return NO;
 	if ([mDocument testIsRunning])
 		return NO;
-	BOOL record = (([inEvent modifierFlags] & NSCommandKeyMask) != 0) == ![[NSUserDefaults standardUserDefaults] boolForKey:@"NoShiftRecord"];
+	BOOL record = (([inEvent modifierFlags] & NSEventModifierFlagCommand) != 0) == ![[NSUserDefaults standardUserDefaults] boolForKey:@"NoShiftRecord"];
 	switch ([inEvent keyCode]) {
 		case 122: // F1
 			if (!record)
@@ -1378,7 +1378,7 @@ static NSString *sTemporaryDirectory = nil;
 	static NSDictionary *attributes = nil;
 	if (!attributes) {
 		NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-		[paragraphStyle setAlignment:NSCenterTextAlignment];
+		[paragraphStyle setAlignment:NSTextAlignmentCenter];
 		NSFont *font = [NSFont fontWithName:@"Lucida Grande" size:18];
 		font = [[NSFontManager sharedFontManager] convertFont:font toHaveTrait:NSBoldFontMask];
 		attributes = [[NSDictionary alloc] initWithObjectsAndKeys:font, NSFontAttributeName, 

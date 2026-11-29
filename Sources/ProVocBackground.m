@@ -32,7 +32,7 @@
 	if (self = [super initWithWindowNibName:inName]) {
 		[self loadWindow];
 		mInputsToTrigger = [[NSMutableArray alloc] initWithCapacity:0];
-		mWindow = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 200, 200) styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES];
+		mWindow = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 200, 200) styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES];
 		[mWindow setContentView:mView];
 		[mWindow setLevel:NSFloatingWindowLevel + 1];
 		[mWindow setHasShadow:NO];

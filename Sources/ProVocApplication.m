@@ -73,7 +73,7 @@
 
 -(void)sendEvent:(NSEvent *)inEvent
 {
-	if ([inEvent type] == NSKeyDown) {
+	if ([inEvent type] == NSEventTypeKeyDown) {
 		ProVocResponder *responder = [[[ProVocResponder alloc] init] autorelease];
 		[responder interpretKeyEvents:@[inEvent]];
 		if ([responder firstResponderChange] != 0) {

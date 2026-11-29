@@ -158,9 +158,9 @@
 -(id)transformedValue:(id)inValue
 {
 	if ([inValue respondsToSelector:@selector(intValue)]) {
-		int alignment = NSLeftTextAlignment;
+		int alignment = NSTextAlignmentLeft;
 		if ([inValue intValue] == NSWritingDirectionRightToLeft)
-			alignment = NSRightTextAlignment;
+			alignment = NSTextAlignmentRight;
 		return @(alignment);
 	} else
 		return inValue;

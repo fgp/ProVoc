@@ -100,7 +100,7 @@
 	NSModalResponse returnCode = [NSApp runModalForWindow:[self window]];
 	[[self window] orderOut:nil];
 	[[NSUserDefaults standardUserDefaults] setObject:NSStringFromRect([[self window] frame]) forKey:@"CardControllerWindowFrameV2"];
-	return returnCode == NSOKButton;
+	return returnCode == NSModalResponseOK;
 }
 
 -(IBAction)confirm:(id)inSender
@@ -248,7 +248,7 @@
 	NSMutableDictionary *attributes = [NSMutableDictionary dictionary];
 	attributes[NSForegroundColorAttributeName] = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:ProVocCardTextColor]];
 	NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-	[paragraphStyle setAlignment:NSCenterTextAlignment];
+	[paragraphStyle setAlignment:NSTextAlignmentCenter];
 	attributes[NSParagraphStyleAttributeName] = paragraphStyle;
 	NSFont *font = [NSFont systemFontOfSize:fontSize];
 	font = [[NSFontManager sharedFontManager] convertFont:font toFamily:fontFamilyName];

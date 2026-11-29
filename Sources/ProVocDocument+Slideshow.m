@@ -221,7 +221,7 @@ static BOOL sPlayPause;
 -(NSAttributedString *)attributedStringWithString:(NSString *)inString index:(int)inIndex color:(NSColor *)inColor size:(float)inFontSize fittingInSize:(NSSize)inSize
 {
 	NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-	[paragraphStyle setAlignment:NSCenterTextAlignment];
+	[paragraphStyle setAlignment:NSTextAlignmentCenter];
 	NSDictionary *attributes = @{NSForegroundColorAttributeName: inColor,
 													NSFontAttributeName: [self fontOfSize:inFontSize forIndex:inIndex],
 													NSParagraphStyleAttributeName: paragraphStyle,
@@ -322,7 +322,7 @@ static BOOL sPlayPause;
 		NSRect dst = [self rectForImage];
 		[[self shadow] set];
 		[NSBezierPath fillRect:dst];
-		[mImage drawInRect:dst fromRect:src operation:NSCompositeCopy fraction:1.0];
+		[mImage drawInRect:dst fromRect:src operation:NSCompositingOperationCopy fraction:1.0];
 	}
 	if (mMovie) {
 		[[self shadow] set];
@@ -438,7 +438,7 @@ static SlideView *sSecondSlideView = nil;
 	NSRect riFrame = frame;
 	riFrame.size.height /= factor;
 	riFrame.size.width /= factor;
-	sSlide = [[NSWindow alloc] initWithContentRect:riFrame styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES];
+	sSlide = [[NSWindow alloc] initWithContentRect:riFrame styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES];
 	frame.origin = NSZeroPoint;
 	sSlideView = [[SlideView alloc] initWithFrame:frame strings:strings swapFonts:swapped
 						image:[self imageOfWord:inWord] movie:[self movieOfWord:inWord]
@@ -459,7 +459,7 @@ static SlideView *sSecondSlideView = nil;
 		frame.origin = [sSlide convertBaseToScreen:frame.origin];
 		frame.size.height *= factor;
 		frame.size.width *= factor;
-		sSecondSlide = [[NSWindow alloc] initWithContentRect:frame styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES];
+		sSecondSlide = [[NSWindow alloc] initWithContentRect:frame styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES];
 		frame.origin = NSZeroPoint;
 		// The comment may be nil, which an array literal does not allow
 		NSArray *secondStrings = (delayComment && [inWord comment]) ? @[target, [inWord comment]] : @[target];
@@ -540,7 +540,7 @@ static SlideView *sSecondSlideView = nil;
 	controlRect.size = NSMakeSize(180, 100);
 	controlRect.origin.x = NSMidX([[NSScreen mainScreen] frame]) - controlRect.size.width / 2;
 	controlRect.origin.y = NSMinY([[NSScreen mainScreen] frame]) + 30;
-	NSPanel *controlPanel = [[[NSPanel alloc] initWithContentRect:controlRect styleMask:NSBorderlessWindowMask backing:NSBackingStoreBuffered defer:YES] autorelease];
+	NSPanel *controlPanel = [[[NSPanel alloc] initWithContentRect:controlRect styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES] autorelease];
 	controlRect.origin = NSZeroPoint;
 	ProVocSlideshowControlView *slideShowControlView = [[[ProVocSlideshowControlView alloc] initWithFrame:controlRect] autorelease];
 	[controlPanel setContentView:slideShowControlView];
@@ -569,14 +569,14 @@ rewait:
 waitAgain:
 			sSkipSlide = NO;
 			sPlayPause = NO;
-			event = [[self window] nextEventMatchingMask:NSLeftMouseDownMask | NSRightMouseDownMask | NSKeyDownMask
+			event = [[self window] nextEventMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskRightMouseDown | NSEventMaskKeyDown
 									untilDate:sSlideNumber >= 0 ? [NSDate dateWithTimeIntervalSinceNow:interval] : [NSDate dateWithTimeIntervalSinceNow:0.25]
 									inMode:NSDefaultRunLoopMode dequeue:YES];
 			if (sSlideNumber >= 0 && !event && [self isMediaPlaying]) {
 				interval = 0.2;
 				goto waitAgain;
 			}
-			if ([event type] == NSKeyDown)
+			if ([event type] == NSEventTypeKeyDown)
 				[sSlideView interpretKeyEvents:@[event]];
 			if (sPlayPause) {
 				[[NSUserDefaults standardUserDefaults] setBool:![[NSUserDefaults standardUserDefaults] boolForKey:PVSlideshowAutoAdvance] forKey:PVSlideshowAutoAdvance];
@@ -597,7 +597,7 @@ waitAgain:
 			[self dimSlide];
 		[pool release];
 	}
-	[[self window] nextEventMatchingMask:NSLeftMouseDownMask | NSRightMouseDownMask | NSKeyDownMask
+	[[self window] nextEventMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskRightMouseDown | NSEventMaskKeyDown
 									untilDate:[NSDate dateWithTimeIntervalSinceNow:0.5]
 									inMode:NSDefaultRunLoopMode dequeue:YES];
 	[NSScreen undimScreens];

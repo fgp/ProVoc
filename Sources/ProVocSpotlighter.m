@@ -33,7 +33,7 @@
 	[NSObject cancelPreviousPerformRequestsWithTarget:self];
 	[mQuery stopQuery];
 	[[self window] orderOut:nil];
-	if (returnCode == NSCancelButton)
+	if (returnCode == NSModalResponseCancel)
 		return nil;
 	else {
 		NSUInteger i, n = [mQuery resultCount];
@@ -79,13 +79,13 @@
 
 -(IBAction)cancel:(id)inSender
 {
-	[NSApp stopModalWithCode:NSCancelButton];
+	[NSApp stopModalWithCode:NSModalResponseCancel];
 }
 
 -(void)queryNotification:(NSNotification *)inNotification
 {
     if ([[inNotification name] isEqualToString:NSMetadataQueryDidFinishGatheringNotification])
-		[NSApp stopModalWithCode:NSOKButton];
+		[NSApp stopModalWithCode:NSModalResponseOK];
 }
 
 -(BOOL)searching

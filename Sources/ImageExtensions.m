@@ -21,7 +21,7 @@
 	dst.size.height = factor * src.size.height;
 	dst.origin.x = NSMidX(inRect) - dst.size.width / 2;
 	dst.origin.y = NSMidY(inRect) - dst.size.height / 2;
-	[self drawInRect:dst fromRect:src operation:NSCompositeSourceOver fraction:inFraction];
+	[self drawInRect:dst fromRect:src operation:NSCompositingOperationSourceOver fraction:inFraction];
 }
 
 @end
@@ -33,7 +33,7 @@
 	static NSMutableAttributedString *string = nil;
 	if (!string) {
 		NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-		[paragraphStyle setAlignment:NSCenterTextAlignment];
+		[paragraphStyle setAlignment:NSTextAlignmentCenter];
 		// Arial may not be installed
 		NSFont *font = [NSFont fontWithName:@"Arial" size:14];
 		font = font ? [[NSFontManager sharedFontManager] convertFont:font toHaveTrait:NSBoldFontMask] : nil;

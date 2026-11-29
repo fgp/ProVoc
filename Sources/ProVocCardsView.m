@@ -159,7 +159,7 @@
 		static NSMutableDictionary *attributes = nil;
 		if (!attributes) {
 			NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-			[paragraphStyle setAlignment:NSRightTextAlignment];
+			[paragraphStyle setAlignment:NSTextAlignmentRight];
 			attributes = [[NSMutableDictionary alloc] initWithObjectsAndKeys:[NSFont systemFontOfSize:[NSFont labelFontSize]], NSFontAttributeName,
 															paragraphStyle, NSParagraphStyleAttributeName,
 															nil];
@@ -178,7 +178,7 @@
 		static NSMutableDictionary *attributes = nil;
 		if (!attributes) {
 			NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-			[paragraphStyle setAlignment:NSCenterTextAlignment];
+			[paragraphStyle setAlignment:NSTextAlignmentCenter];
 			attributes = [[NSMutableDictionary alloc] initWithObjectsAndKeys:paragraphStyle, NSParagraphStyleAttributeName,
 															nil];
 			[paragraphStyle release];
@@ -222,7 +222,7 @@
 	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 	attributes[NSForegroundColorAttributeName] = [NSUnarchiver unarchiveObjectWithData:[defaults objectForKey:ProVocCardTextColor]];
 	NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
-	[paragraphStyle setAlignment:NSCenterTextAlignment];
+	[paragraphStyle setAlignment:NSTextAlignmentCenter];
 	attributes[NSParagraphStyleAttributeName] = paragraphStyle;
 	float sourceFontSize = mFontSizeFactor * [defaults floatForKey:@"sourceFontSize"];
 	NSFont *font = [NSFont systemFontOfSize:sourceFontSize];

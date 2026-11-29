@@ -46,7 +46,7 @@ static NSImage *sRankPatternImage = nil;
 	NSRect fillFrame, eraseFrame;
 
 	// Constrain the frame's height
-	float yInset = (NSSmallControlSize == [self controlSize]) ? 4.0 : 3.0;
+	float yInset = (NSControlSizeSmall == [self controlSize]) ? 4.0 : 3.0;
 	NSRect newFrame = NSInsetRect(inFrame, 3.0, yInset);
 
 	// Calculate width of filled part
@@ -344,7 +344,7 @@ static NSImage *sRankPatternImage = nil;
         else
             imageFrame.origin.y += ceil((cellFrame.size.height - imageFrame.size.height) / 2);
 
-        [image compositeToPoint:imageFrame.origin operation:NSCompositeSourceOver];
+        [image compositeToPoint:imageFrame.origin operation:NSCompositingOperationSourceOver];
     }
 	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];
@@ -435,7 +435,7 @@ static NSImage *sRankPatternImage = nil;
         else
             imageFrame.origin.y += ceil((cellFrame.size.height - imageFrame.size.height) / 2);
 
-        [image compositeToPoint:imageFrame.origin operation:NSCompositeSourceOver];
+        [image compositeToPoint:imageFrame.origin operation:NSCompositingOperationSourceOver];
     }
 	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];
