@@ -58,6 +58,14 @@
 -(NSString *)startTestButtonTitle;
 -(void)writingDirectionDidChange;
 
+-(void)reviewFactorDidChange:(NSNotification *)inNotification;
+-(void)inputFontSizeDidChange:(id)inSender;
+-(void)recordSound:(id)inSender;
+-(IBAction)flag:(id)inSender;
+-(IBAction)unflag:(id)inSender;
+-(IBAction)resetDifficulty:(id)inSender;
+-(IBAction)modifyDifficulty:(id)inSender;
+
 @end
 
 @implementation ProVocDocument

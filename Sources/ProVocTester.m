@@ -100,6 +100,7 @@ enum {
 @interface ProVocTester (MorePrivate)
 
 -(void)savePanelLayout;
+-(void)soundDidStartOrStop:(NSNotification *)inNotification;
 
 -(BOOL)shouldHideLabel;
 -(NSPanel *)testPanel;

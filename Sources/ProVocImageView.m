@@ -7,6 +7,7 @@
 //
 
 #import "ProVocImageView.h"
+#import "ProVocInspector.h"
 #import "StringExtensions.h"
 
 

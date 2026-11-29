@@ -11,6 +11,12 @@
 #import "ProVocDocument+Export.h"
 #import "ProVocDocument+Lists.h"
 
+@interface ProVocPage (AppleScriptSupport)
+
+-(void)appendExportStringTo:(NSMutableString *)ioString;
+
+@end
+
 @interface NSScriptCommand (Private)
 
 -(BOOL)boolForArgument:(id)inKey defaultValue:(BOOL)inDefaultValue;

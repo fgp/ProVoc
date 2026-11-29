@@ -30,6 +30,7 @@
 
 -(NSString *)tabSeparatedString;
 -(void)appendTabSeparatedStringTo:(NSMutableString *)ioString;
+-(void)appendExportStringTo:(NSMutableString *)ioString;
 
 @end
 

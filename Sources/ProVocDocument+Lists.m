@@ -37,6 +37,18 @@ static NSArray *sDraggedItems = nil;
 
 @end
 
+@interface ProVocWord (DataSource)
+
+-(void)clearValueForIdentifier:(id)inIdentifier;
+
+@end
+
+@interface ProVocDocument (SearchProgress)
+
+-(void)doubleWordSearchProgress:(NSNumber *)inProgress;
+
+@end
+
 @implementation ProVocDocument (DataSource)
 
 -(id)itemForOutlineView:(NSOutlineView *)inOutlineView item:(id)inItem
