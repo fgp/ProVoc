@@ -23,7 +23,7 @@
   date. Runtime-checked (copies): open/export/save with media/reopen, word list and preset icons,
   full-screen test + results panel, empty-document alert, history chart, Preferences window.
 - **Next steps, in the order we planned:**
-  1. Manual click-through (needs a human; no Accessibility permission for UI scripting):
+  1. Click-through (UI scripting works now, so a Haiku agent can drive it; on copies only):
      drag & drop (Finder image/sound onto word rows and the Inspector, words between lessons),
      File > Export / Import (now sheets), alert buttons (Help / OK, timer-elapsed alert),
      undo after a language change, Cmd-S / Save As via the UI, printing and card printing,
@@ -51,8 +51,11 @@
   `fgp`. Release recipe: bump version in `Resources/Info.plist` (`CFBundleVersion`,
   `CFBundleShortVersionString`), commit, build, zip, `git tag -a`, push, `gh release create`.
 - Screen capture works (`screencapture -x -o -l <windowID>` captures one window even when
-  covered; get window IDs from `[window windowNumber]`). UI scripting via System Events does not
-  (no Accessibility permission). What works for driving the app: run under the Xcode debugger,
+  covered; get window IDs from `[window windowNumber]`). UI scripting via System Events works too
+  (Xcode has the Accessibility permission): `osascript -e 'tell application "System Events" to
+  tell process "ProVoc" to ...'` can click buttons, pick menu items and type. It acts on the real
+  screen, so the user should not use mouse/keyboard meanwhile, and it must only target ProVoc.
+  Other ways of driving the app: run under the Xcode debugger,
   `process load` small helper dylibs from /tmp to list windows, start tests, save documents, and
   drive scripting via `osascript` (the sdef commands). Calls into modal loops must be scheduled
   with `performSelector:...afterDelay:inModes:@[NSModalPanelRunLoopMode]`. lldb stops on every
