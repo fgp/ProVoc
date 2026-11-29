@@ -1286,7 +1286,7 @@ static NSInteger sNewWordLabel = 0;
 		BOOL extend = NO;
 		int row = 0;
 		while (word = [enumerator nextObject]) {
-			[mWordTableView selectRow:row = [mVisibleWords indexOfObjectIdenticalTo:word] byExtendingSelection:extend];
+			[mWordTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:row = [mVisibleWords indexOfObjectIdenticalTo:word]] byExtendingSelection:extend];
 			extend = YES;
 		}
 		[mWordTableView scrollRowToVisible:row];

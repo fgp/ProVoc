@@ -173,7 +173,7 @@
     description[PVSpaceSensitive] = @YES;
 	[self addLanguage:description];
 	NSInteger row = [mLanguageTableView numberOfRows] - 1;
-    [mLanguageTableView selectRow:row byExtendingSelection:NO];
+    [mLanguageTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
 	[mLanguageTableView scrollRowToVisible:row];
 	[mLanguageTableView editColumn:0 row:row withEvent:nil select:YES];
 }
@@ -218,10 +218,10 @@
 {
     if(inTableView == mLanguageTableView) {
         NSMutableArray *languagesToDelete = [NSMutableArray array];
-        NSEnumerator *enumerator = [mLanguageTableView selectedRowEnumerator];
-        NSNumber *row;
-        while (row = [enumerator nextObject])
-            [languagesToDelete addObject:[self languages][[row intValue]]];
+        NSIndexSet *selectedRows = [mLanguageTableView selectedRowIndexes];
+        NSUInteger row;
+        for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+            [languagesToDelete addObject:[self languages][row]];
         [[self languages] removeObjectsInArray:languagesToDelete];
         [mLanguageTableView reloadData];
         [self saveLanguagePrefs];

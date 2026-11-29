@@ -213,7 +213,9 @@ static NSArray *sDraggedItems = nil;
 	id item;
 	NSInteger row = -1;
 	while (item = [enumerator nextObject]) {
-		[mPageOutlineView selectRow:row = [mPageOutlineView rowForItem:item] byExtendingSelection:extend];
+		row = [mPageOutlineView rowForItem:item];
+		if (row >= 0)
+			[mPageOutlineView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:extend];
 		extend = YES;
 	}
 	[mPageOutlineView scrollRowToVisible:row];
@@ -285,7 +287,7 @@ static NSArray *sDraggedItems = nil;
 				[self pagesDidChange];
 				[mPageOutlineView expandItem:page];
 				NSInteger row = [mPageOutlineView rowForItem:page];
-				[mPageOutlineView selectRow:row byExtendingSelection:NO];
+				[mPageOutlineView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
 				[mPageOutlineView scrollRowToVisible:row];
 			}
 			[page addWords:draggedItems];
@@ -539,7 +541,9 @@ static NSArray *sDraggedItems = nil;
 	NSInteger row = -1;
 	ProVocWord *word;
 	while (word = [enumerator nextObject]) {
-		[mWordTableView selectRow:row = [mVisibleWords indexOfObjectIdenticalTo:word] byExtendingSelection:extend];
+		row = [mVisibleWords indexOfObjectIdenticalTo:word];
+		if (row >= 0)
+			[mWordTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:extend];
 		extend = YES;
 	}
 	[mWordTableView scrollRowToVisible:row];
@@ -680,7 +684,7 @@ static NSArray *sDraggedItems = nil;
 {
 	NSInteger row = [inTableView rowAtPoint:[inTableView convertPoint:[inEvent locationInWindow] fromView:nil]];
 	if (row >= 0 && row < [mVisibleWords count] && ![[inTableView selectedRowIndexes] containsIndex:row])
-		[inTableView selectRow:row byExtendingSelection:([inEvent modifierFlags] & NSEventModifierFlagShift) != 0];
+		[inTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:([inEvent modifierFlags] & NSEventModifierFlagShift) != 0];
 	NSMenu *menu = [[[NSMenu alloc] initWithTitle:@""] autorelease];
 	[menu addItemWithTitle:NSLocalizedString(@"Start Speaking", @"") action:@selector(startSpeaking:) keyEquivalent:@""];
 	[menu addItemWithTitle:NSLocalizedString(@"Stop Speaking", @"") action:@selector(stopSpeaking:) keyEquivalent:@""];
@@ -718,7 +722,7 @@ static NSArray *sSelectedWords = nil;
 	while (word = [enumerator nextObject]) {
 		NSUInteger row = [mVisibleWords indexOfObjectIdenticalTo:word];
 		if (row != NSNotFound) {
-			[mWordTableView selectRow:row byExtendingSelection:extend];
+			[mWordTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:extend];
 			lastRow = row;
 			if (!extend) {
 				firstRow = row;
@@ -797,10 +801,9 @@ static NSArray *sSelectedWords = nil;
 	else
 		[words removeAllObjects];
 		
-	NSEnumerator *enumerator = [mWordTableView selectedRowEnumerator];
-	id row;
-	while (row = [enumerator nextObject]) {
-		int index = [row intValue];
+	NSIndexSet *selectedRows = [mWordTableView selectedRowIndexes];
+	NSUInteger index;
+	for (index = [selectedRows firstIndex]; index != NSNotFound; index = [selectedRows indexGreaterThanIndex:index]) {
 		if (index < [mVisibleWords count])
 			[words addObject:mVisibleWords[index]];
 	}
@@ -886,8 +889,8 @@ static NSArray *sSelectedWords = nil;
 	[self willChangeData];
 	[[self allPages] makeObjectsPerformSelector:@selector(removeWords:) withObject:inWords];
 	[self wordsDidChange];
-	if ([mWordTableView selectedRow] >= [mVisibleWords count])
-		[mWordTableView selectRow:[mVisibleWords count] - 1 byExtendingSelection:NO];
+	if ([mWordTableView selectedRow] >= [mVisibleWords count] && [mVisibleWords count] > 0)
+		[mWordTableView selectRowIndexes:[NSIndexSet indexSetWithIndex:[mVisibleWords count] - 1] byExtendingSelection:NO];
 	[self selectedWordsDidChange:nil];
 	[self didChangeData];
 }
@@ -1178,10 +1181,10 @@ static NSTimeInterval waitTime = 0;
 -(void)selectedPagesDidChange
 {
 	[mSelectedPages removeAllObjects];
-	NSEnumerator *enumerator = [mPageOutlineView selectedRowEnumerator];
-	id row;
-	while (row = [enumerator nextObject]) {
-		id page = [mPageOutlineView itemAtRow:[row intValue]];
+	NSIndexSet *selectedRows = [mPageOutlineView selectedRowIndexes];
+	NSUInteger row;
+	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
+		id page = [mPageOutlineView itemAtRow:row];
 		if ([page isKindOfClass:[ProVocChapter class]]) {
 			NSEnumerator *enumerator = [[page allPages] objectEnumerator];
 			ProVocPage *subpage;
@@ -1201,10 +1204,10 @@ static NSTimeInterval waitTime = 0;
 -(NSArray *)selectedSourceAncestors
 {
 	NSMutableArray *ancestors = [NSMutableArray array];
-	NSEnumerator *enumerator = [mPageOutlineView selectedRowEnumerator];
-	id row;
-	while (row = [enumerator nextObject]) {
-		id source = [mPageOutlineView itemAtRow:[row intValue]];
+	NSIndexSet *selectedRows = [mPageOutlineView selectedRowIndexes];
+	NSUInteger row;
+	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
+		id source = [mPageOutlineView itemAtRow:row];
 		[ancestors addObject:source];
 	}
 	return [ancestors commonAncestors];

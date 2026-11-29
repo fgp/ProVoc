@@ -38,10 +38,20 @@
 
 @implementation ProVocTableView
 
+-(NSArray *)selectedRowNumbers
+{
+	NSMutableArray *rows = [NSMutableArray array];
+	NSIndexSet *selectedRows = [self selectedRowIndexes];
+	NSUInteger row;
+	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+		[rows addObject:@(row)];
+	return rows;
+}
+
 -(void)copy:(id)inSender
 {
     if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(tableView:writeRows:toPasteboard:)])
-		[(id)[self dataSource] tableView:self writeRows:[[self selectedRowEnumerator] allObjects] toPasteboard:[NSPasteboard generalPasteboard]];
+		[(id)[self dataSource] tableView:self writeRows:[self selectedRowNumbers] toPasteboard:[NSPasteboard generalPasteboard]];
 }
 
 -(void)paste:(id)inSender
@@ -134,10 +144,9 @@
 	
 	id dataSource = [self dataSource];
 	NSMutableString *text = [NSMutableString string];
-	NSEnumerator *rowEnumerator = [self selectedRowEnumerator];
-	id row;
-	while (row = [rowEnumerator nextObject]) {
-		int rowIndex = [row intValue];
+	NSIndexSet *selectedRows = [self selectedRowIndexes];
+	NSUInteger rowIndex;
+	for (rowIndex = [selectedRows firstIndex]; rowIndex != NSNotFound; rowIndex = [selectedRows indexGreaterThanIndex:rowIndex]) {
 		NSEnumerator *enumerator = [columns objectEnumerator];
 		id column;
 		while (column = [enumerator nextObject]) {
@@ -190,10 +199,10 @@
 {
     if ([self numberOfSelectedRows] > 0 && [(id)[self dataSource] respondsToSelector:@selector(outlineView:writeItems:toPasteboard:)]) {
 		NSMutableArray *items = [NSMutableArray array];
-		NSEnumerator *enumerator = [self selectedRowEnumerator];
-		NSNumber *row;
-		while (row = [enumerator nextObject])
-			[items addObject:[self itemAtRow:[row intValue]]];
+		NSIndexSet *selectedRows = [self selectedRowIndexes];
+		NSUInteger row;
+		for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+			[items addObject:[self itemAtRow:row]];
 		[(id)[self dataSource] outlineView:self writeItems:items toPasteboard:[NSPasteboard generalPasteboard]];
 	}
 }
