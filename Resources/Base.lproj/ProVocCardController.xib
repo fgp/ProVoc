@@ -336,7 +336,7 @@ Gw
                                     <action selector="update:" target="34" id="78"/>
                                     <binding destination="42" name="value" keyPath="values.cardBackgroundColor" id="56">
                                         <dictionary key="options">
-                                            <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                            <string key="NSValueTransformerName">PVColorDataTransformer</string>
                                         </dictionary>
                                     </binding>
                                 </connections>
@@ -358,7 +358,7 @@ Gw
                                     <action selector="update:" target="34" id="76"/>
                                     <binding destination="42" name="value" keyPath="values.cardTextColor" id="53">
                                         <dictionary key="options">
-                                            <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                            <string key="NSValueTransformerName">PVColorDataTransformer</string>
                                         </dictionary>
                                     </binding>
                                 </connections>

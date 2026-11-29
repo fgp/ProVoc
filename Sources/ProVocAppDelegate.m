@@ -6,6 +6,7 @@
 //  Copyright (c) 2003 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocApplication.h"
 #import "ProVocAppDelegate.h"
 #import "ProVocPreferences.h"
@@ -38,6 +39,7 @@
 	[NSValueTransformer setValueTransformer:[[[PVInputFontSizeTransformer alloc] init] autorelease] forName:@"InputFontSizeTransformer"];
 	[NSValueTransformer setValueTransformer:[[[PVWritingDirectionToAlignmentTransformer alloc] init] autorelease] forName:@"WritingDirectionToAlignmentTransformer"];
 	[NSValueTransformer setValueTransformer:[[[EnabledTextColorTransformer alloc] init] autorelease] forName:@"EnabledTextColorTransformer"];
+	[NSValueTransformer setValueTransformer:[[[PVColorDataTransformer alloc] init] autorelease] forName:@"PVColorDataTransformer"];
 	[NSValueTransformer setValueTransformer:[[[TimerDurationTransformer alloc] init] autorelease] forName:@"TimerDurationTransformer"];
 
     NSMutableDictionary *defaultValues = [NSMutableDictionary dictionary];
@@ -81,9 +83,12 @@
 	value = [defaults objectForKey:@"PVFlipCardVertically"];
 	defaultValues[ProVocCardFlipDirection] = value ? value : @0;
 	value = [defaults objectForKey:@"printFontColor"];
-	defaultValues[ProVocCardTextColor] = value ? value : [NSArchiver archivedDataWithRootObject:[NSColor blackColor]];
+	// printFontColor may still hold NSArchiver data from older versions
+	value = PVKeyedArchiveDataFromAnyArchive(value);
+	defaultValues[ProVocCardTextColor] = value ? value : PVArchivedColorData([NSColor blackColor]);
 	value = [defaults objectForKey:@"printBackgroundColor"];
-	defaultValues[ProVocCardBackgroundColor] = value ? value : [NSArchiver archivedDataWithRootObject:[NSColor whiteColor]];
+	value = PVKeyedArchiveDataFromAnyArchive(value);
+	defaultValues[ProVocCardBackgroundColor] = value ? value : PVArchivedColorData([NSColor whiteColor]);
 	defaultValues[@"cardLeftMargin"] = @0.0f;
 	defaultValues[@"cardTopMargin"] = @0.0f;
 	defaultValues[@"cardRightMargin"] = @0.0f;
@@ -97,7 +102,7 @@
 	
     defaultValues[PVDimTestBackground] = @YES;
     defaultValues[PVFullScreenWithMenuBar] = @NO;
-    defaultValues[PVTestBackgroundColor] = [NSArchiver archivedDataWithRootObject:[NSColor colorWithCalibratedWhite:0.2 alpha:1.0]];
+    defaultValues[PVTestBackgroundColor] = PVArchivedColorData([NSColor colorWithCalibratedWhite:0.2 alpha:1.0]);
 
     defaultValues[PVSearchSources] = @YES;
     defaultValues[PVSearchTargets] = @YES;
@@ -120,7 +125,7 @@
     defaultValues[@"sourceTestFontSize"] = @24;
     defaultValues[@"targetTestFontSize"] = @24;
     defaultValues[@"commentTestFontSize"] = @18;
-    defaultValues[@"commentTextColor"] = [NSArchiver archivedDataWithRootObject:[NSColor darkGrayColor]];
+    defaultValues[@"commentTextColor"] = PVArchivedColorData([NSColor darkGrayColor]);
 
     defaultValues[@"sourceWritingDirection"] = @(NSWritingDirectionLeftToRight);
     defaultValues[@"targetWritingDirection"] = @(NSWritingDirectionLeftToRight);
@@ -131,23 +136,23 @@
     defaultValues[PVExportPageNames] = @YES;
 	
 	NSArray *labels = @[@{PVLabelTitle: NSLocalizedString(@"Label 1 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor redColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor redColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 2 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor orangeColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor orangeColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 3 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor yellowColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor yellowColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 4 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor greenColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor greenColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 5 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor colorWithCalibratedRed:0.0 green:0.5 blue:0.0 alpha:1.0]]},
+												PVLabelColorData: PVArchivedColorData([NSColor colorWithCalibratedRed:0.0 green:0.5 blue:0.0 alpha:1.0])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 6 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor colorWithCalibratedRed:0.5 green:0.75 blue:1.0 alpha:1.0]]},
+												PVLabelColorData: PVArchivedColorData([NSColor colorWithCalibratedRed:0.5 green:0.75 blue:1.0 alpha:1.0])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 7 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor blueColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor blueColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 8 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor purpleColor]]},
+												PVLabelColorData: PVArchivedColorData([NSColor purpleColor])},
 						@{PVLabelTitle: NSLocalizedString(@"Label 9 Default Title", @""),
-												PVLabelColorData: [NSArchiver archivedDataWithRootObject:[NSColor grayColor]]}];
+												PVLabelColorData: PVArchivedColorData([NSColor grayColor])}];
 	
 	defaultValues[PVMarkWrongWords] = @NO;
 	defaultValues[PVLabelForWrongWords] = @0;
@@ -167,6 +172,10 @@
 	defaultValues[ProVocShowStartingPoint] = @YES;
 
     [[NSUserDefaults standardUserDefaults] registerDefaults: defaultValues];
+
+	// The color bindings in the nibs use NSKeyedUnarchiveFromData, which cannot read the NSArchiver data
+	// that older versions stored. Convert before any of these nibs is loaded.
+	[[NSUserDefaults standardUserDefaults] migrateArchivedColors];
 }
 
 -(void)awakeFromNib

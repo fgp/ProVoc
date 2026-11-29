@@ -6,6 +6,7 @@
 //  Copyright (c) 2003 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocPreferences.h"
 #import "ProVocDocument+Lists.h"
 #import "ProVocInspector.h"
@@ -345,7 +346,7 @@
 	int index = [[inKey substringFromIndex:[inKey length] - 1] intValue] - 1;
 	id labels = [self mutableArrayForLabels];
 	while ([labels count] <= index)
-		[labels addObject:[NSMutableDictionary dictionaryWithObjectsAndKeys:@"?", PVLabelTitle, [NSArchiver archivedDataWithRootObject:[NSColor grayColor]], PVLabelColorData, nil]];
+		[labels addObject:[NSMutableDictionary dictionaryWithObjectsAndKeys:@"?", PVLabelTitle, PVArchivedColorData([NSColor grayColor]), PVLabelColorData, nil]];
 		
 	if ([inKey hasPrefix:@"labelTitle"])
 		labels[index][PVLabelTitle] = inValue;

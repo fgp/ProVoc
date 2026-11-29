@@ -198,7 +198,7 @@
                     <connections>
                         <binding destination="73" name="value" keyPath="values.testBackgroundColor" id="211">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -486,7 +486,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData9" id="297">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -515,7 +515,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData8" id="277">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -544,7 +544,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData7" id="275">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -573,7 +573,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData6" id="273">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -602,7 +602,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData5" id="271">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -631,7 +631,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData4" id="269">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -660,7 +660,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData3" id="264">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -689,7 +689,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData2" id="262">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -718,7 +718,7 @@
                     <connections>
                         <binding destination="-2" name="value" keyPath="labelColorData1" id="242">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>
@@ -952,7 +952,7 @@
                     <connections>
                         <binding destination="73" name="value" keyPath="values.commentTextColor" id="535">
                             <dictionary key="options">
-                                <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                <string key="NSValueTransformerName">PVColorDataTransformer</string>
                             </dictionary>
                         </binding>
                     </connections>

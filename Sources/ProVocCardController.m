@@ -6,6 +6,7 @@
 //  Copyright 2006 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocCardController.h"
 
 #import "ProVocDocument.h"
@@ -220,7 +221,7 @@
 	rect.origin.x = round(NSMidX(inRect) - rect.size.width / 2);
 	rect.origin.y = round(NSMidY(inRect) - rect.size.height / 2);
 	
-	NSColor *color = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:ProVocCardBackgroundColor]];
+	NSColor *color = PVColorFromArchivedData([[NSUserDefaults standardUserDefaults] objectForKey:ProVocCardBackgroundColor]);
 	[color set];
 	[NSBezierPath fillRect:rect];
 	[NSGraphicsContext restoreGraphicsState];
@@ -246,7 +247,7 @@
 	[NSGraphicsContext saveGraphicsState];
 	
 	NSMutableDictionary *attributes = [NSMutableDictionary dictionary];
-	attributes[NSForegroundColorAttributeName] = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:ProVocCardTextColor]];
+	attributes[NSForegroundColorAttributeName] = PVColorFromArchivedData([[NSUserDefaults standardUserDefaults] objectForKey:ProVocCardTextColor]);
 	NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
 	[paragraphStyle setAlignment:NSTextAlignmentCenter];
 	attributes[NSParagraphStyleAttributeName] = paragraphStyle;

@@ -405,7 +405,7 @@ Gw
                                                     <binding destination="-2" name="fontSize" keyPath="commentFontSize" previousBinding="483" id="505"/>
                                                     <binding destination="-2" name="textColor" keyPath="commentTextColor" id="510">
                                                         <dictionary key="options">
-                                                            <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                                            <string key="NSValueTransformerName">PVColorDataTransformer</string>
                                                         </dictionary>
                                                     </binding>
                                                     <binding destination="-2" name="alignment" keyPath="commentWritingDirection" id="550">
@@ -822,7 +822,7 @@ Gw
                                                     <binding destination="-2" name="fontSize" keyPath="commentFontSize" previousBinding="515" id="516"/>
                                                     <binding destination="-2" name="textColor" keyPath="commentTextColor" id="511">
                                                         <dictionary key="options">
-                                                            <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                                            <string key="NSValueTransformerName">PVColorDataTransformer</string>
                                                         </dictionary>
                                                     </binding>
                                                     <binding destination="-2" name="alignment" keyPath="commentWritingDirection" id="546">
@@ -968,7 +968,7 @@ Gw
                             <binding destination="-2" name="fontSize" keyPath="commentFontSize" previousBinding="534" id="535"/>
                             <binding destination="-2" name="textColor" keyPath="commentTextColor" id="533">
                                 <dictionary key="options">
-                                    <string key="NSValueTransformerName">NSUnarchiveFromData</string>
+                                    <string key="NSValueTransformerName">PVColorDataTransformer</string>
                                 </dictionary>
                             </binding>
                             <binding destination="-2" name="alignment" keyPath="commentWritingDirection" id="561">

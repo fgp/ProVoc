@@ -6,6 +6,7 @@
 //  Copyright (c) 2003 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocTester.h"
 #import "ProVocPreferences.h"
 #import "ProVocDocument+Lists.h"
@@ -2528,7 +2529,7 @@ static NSApplicationPresentationOptions sPresentationOptionsBeforeDim = NSApplic
 		while (screen = [enumerator nextObject]) {
 			NSRect frameRect = [screen frame];
 			NSWindow *window = [[[NSWindow alloc] initWithContentRect:frameRect styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:YES] autorelease];
-			NSColor *color = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]];
+			NSColor *color = PVColorFromArchivedData([[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]);
 			[window setBackgroundColor:color];
 			[window setLevel:NSFloatingWindowLevel];
 			[window setHidesOnDeactivate:YES];

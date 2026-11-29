@@ -6,6 +6,7 @@
 //  Copyright 2006 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocApplication.h"
 #import "ProVocDocument+Slideshow.h"
 #import "ProVocTester.h"
@@ -249,7 +250,7 @@ static BOOL sPlayPause;
 	firstIndex:(int)inIndex
 {
 	if (self = [super initWithFrame:inFrame]) {
-		NSColor *backGroundColor = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]];
+		NSColor *backGroundColor = PVColorFromArchivedData([[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]);
 		CGFloat r, g, b;
 		[[backGroundColor colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]] getRed:&r green:&g blue:&b alpha:nil];
 		NSColor *textColor = (r + g + b) / 3 >= 0.5 ? [NSColor blackColor] : [NSColor whiteColor];

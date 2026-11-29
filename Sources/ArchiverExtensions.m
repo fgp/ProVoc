@@ -35,6 +35,104 @@ id PVKeyedUnarchivedObject(NSData *inData)
 }
 
 
+static BOOL PVDataLooksLikeKeyedArchive(NSData *inData)
+{
+	// Keyed archives are binary (or, rarely, XML) property lists, NSArchiver data is a typedstream
+	const char *bytes = [inData bytes];
+	NSUInteger length = [inData length];
+	return (length >= 6 && memcmp(bytes, "bplist", 6) == 0) || (length >= 5 && memcmp(bytes, "<?xml", 5) == 0);
+}
+
+static id PVUnarchivedObjectFromAnyArchive(NSData *inData, BOOL *outWasKeyed)
+{
+	if (outWasKeyed)
+		*outWasKeyed = NO;
+	if (![inData isKindOfClass:[NSData class]] || [inData length] == 0)
+		return nil;
+	if (PVDataLooksLikeKeyedArchive(inData)) {
+		id object = nil;
+		@try {
+			object = PVKeyedUnarchivedObject(inData);
+		} @catch (NSException *exception) {
+		}
+		if (object) {
+			if (outWasKeyed)
+				*outWasKeyed = YES;
+			return object;
+		}
+	}
+	id object = nil;
+	// NSUnarchiver is deprecated, but it is the only way to read preferences written by older
+	// versions of ProVoc with NSArchiver. This is the only place where it is used.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+	@try {
+		object = [NSUnarchiver unarchiveObjectWithData:inData];
+	} @catch (NSException *exception) {
+		object = nil;
+	}
+#pragma clang diagnostic pop
+	return object;
+}
+
+NSData *PVArchivedColorData(NSColor *inColor)
+{
+	return PVKeyedArchivedData(inColor);
+}
+
+NSColor *PVColorFromArchivedData(NSData *inData)
+{
+	id object = PVUnarchivedObjectFromAnyArchive(inData, NULL);
+	return [object isKindOfClass:[NSColor class]] ? object : nil;
+}
+
+NSData *PVKeyedArchiveDataFromAnyArchive(NSData *inData)
+{
+	BOOL wasKeyed;
+	id object = PVUnarchivedObjectFromAnyArchive(inData, &wasKeyed);
+	if (!object)
+		return nil;
+	return wasKeyed ? inData : PVKeyedArchivedData(object);
+}
+
+NSArray *PVLabelsWithKeyedColorData(NSArray *inLabels)
+{
+	if (![inLabels isKindOfClass:[NSArray class]])
+		return inLabels;
+	BOOL changed = NO;
+	NSMutableArray *labels = [NSMutableArray arrayWithCapacity:[inLabels count]];
+	for (id label in inLabels) {
+		NSData *data = [label isKindOfClass:[NSDictionary class]] ? label[@"ColorData"] : nil;
+		NSData *keyedData = data ? PVKeyedArchiveDataFromAnyArchive(data) : nil;
+		if (keyedData && keyedData != data) {
+			label = [[label mutableCopy] autorelease];
+			label[@"ColorData"] = keyedData;
+			changed = YES;
+		}
+		[labels addObject:label];
+	}
+	return changed ? labels : inLabels;
+}
+
+@implementation NSUserDefaults (ArchivedColorMigration)
+
+-(void)migrateArchivedColors
+{
+	// Keys bound with NSKeyedUnarchiveFromData in the nibs (Preferences, ProVocTester, ProVocCardController)
+	for (NSString *key in @[@"testBackgroundColor", @"commentTextColor", @"cardBackgroundColor", @"cardTextColor"]) {
+		NSData *data = [self objectForKey:key];
+		NSData *keyedData = [data isKindOfClass:[NSData class]] ? PVKeyedArchiveDataFromAnyArchive(data) : nil;
+		if (keyedData && keyedData != data)
+			[self setObject:keyedData forKey:key];
+	}
+	NSArray *labels = [self objectForKey:@"Labels"];
+	NSArray *keyedLabels = PVLabelsWithKeyedColorData(labels);
+	if (keyedLabels != labels)
+		[self setObject:keyedLabels forKey:@"Labels"];
+}
+
+@end
+
 @implementation PseudoKeyedArchiver
 
 -(void)encodeBool:(BOOL)value forKey:(NSString *)key

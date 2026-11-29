@@ -6,6 +6,7 @@
 //  Copyright 2006 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocBackground.h"
 #import "ProVocApplication.h"
 #import "ProVocTester.h"
@@ -65,7 +66,7 @@
 	while (key = [enumerator nextObject])
 		if ([key hasPrefix:@"Previous"])
 			[mView setValue:nil forInputKey:key];
-	NSColor *color = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]];
+	NSColor *color = PVColorFromArchivedData([[NSUserDefaults standardUserDefaults] objectForKey:PVTestBackgroundColor]);
 	[self setValue:color forInputKey:@"Color"];
 	[self setValue:@(((float)(rand() % 30000)) / 30000) forInputKey:@"Random"];
 	[mView startRendering];

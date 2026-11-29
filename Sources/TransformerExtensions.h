@@ -39,3 +39,10 @@
 @interface TimerDurationTransformer : NSValueTransformer
 
 @end
+
+// Converts between an NSColor and its archived NSData as stored in user defaults. Unlike
+// NSKeyedUnarchiveFromData / NSSecureUnarchiveFromData (which do not handle NSColor or old NSArchiver
+// data well), this reads both keyed and legacy archives and always writes keyed archives.
+@interface PVColorDataTransformer : NSValueTransformer
+
+@end

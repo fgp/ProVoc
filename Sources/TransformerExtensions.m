@@ -6,6 +6,7 @@
 //  Copyright 2005 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "TransformerExtensions.h"
 
 @implementation PercentTransformer
@@ -223,6 +224,30 @@
 	int minutes = seconds / 100;
 	seconds = MIN(60, seconds % 100);
 	return [NSNumber numberWithFloat:minutes * 60 + seconds];
+}
+
+@end
+
+@implementation PVColorDataTransformer
+
++(Class)transformedValueClass
+{
+	return [NSColor class];
+}
+
++(BOOL)allowsReverseTransformation
+{
+	return YES;
+}
+
+-(id)transformedValue:(id)inValue
+{
+	return [inValue isKindOfClass:[NSData class]] ? PVColorFromArchivedData(inValue) : nil;
+}
+
+-(id)reverseTransformedValue:(id)inValue
+{
+	return [inValue isKindOfClass:[NSColor class]] ? PVArchivedColorData(inValue) : nil;
 }
 
 @end

@@ -1464,7 +1464,7 @@ static NSTimeInterval waitTime = 0;
 	else {
 		NSArray *labels = [[NSUserDefaults standardUserDefaults] objectForKey:PVLabels];
 		NSUInteger index = MIN([labels count] - 1, inLabel - 1);
-		return [NSUnarchiver unarchiveObjectWithData:labels[index][PVLabelColorData]];
+		return PVColorFromArchivedData(labels[index][PVLabelColorData]);
 	}
 }
 

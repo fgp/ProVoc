@@ -14,6 +14,18 @@
 NSData *PVKeyedArchivedData(id inObject);
 id PVKeyedUnarchivedObject(NSData *inData);
 
+// Archived colors in user defaults. Versions before this one stored them with NSArchiver; they are
+// now stored with NSKeyedArchiver, but both formats are still read.
+NSData *PVArchivedColorData(NSColor *inColor);			// keyed archive
+NSColor *PVColorFromArchivedData(NSData *inData);		// keyed or legacy archive; nil if unreadable
+NSData *PVKeyedArchiveDataFromAnyArchive(NSData *inData);	// converts legacy data; returns nil if unreadable
+NSArray *PVLabelsWithKeyedColorData(NSArray *inLabels);	// converts PVLabelColorData of each label; returns inLabels if nothing changed
+
+@interface NSUserDefaults (ArchivedColorMigration)
+// Converts all colors stored with NSArchiver (needed by the NSKeyedUnarchiveFromData bindings) to keyed archives.
+-(void)migrateArchivedColors;
+@end
+
 
 @interface PseudoKeyedArchiver : NSArchiver
 

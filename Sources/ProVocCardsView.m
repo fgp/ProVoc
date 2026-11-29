@@ -6,6 +6,7 @@
 //  Copyright 2005 Arizona Software. All rights reserved.
 //
 
+#import "ArchiverExtensions.h"
 #import "ProVocCardsView.h"
 #import "ProVocWord.h"
 #import "ProVocPreferences.h"
@@ -165,7 +166,7 @@
 															nil];
 			[paragraphStyle release];
 		}
-		NSColor *color = [NSUnarchiver unarchiveObjectWithData:[defaults objectForKey:ProVocCardTextColor]];
+		NSColor *color = PVColorFromArchivedData([defaults objectForKey:ProVocCardTextColor]);
 		color = [color colorWithAlphaComponent:[defaults floatForKey:ProVocCardTagFraction]];
 		attributes[NSForegroundColorAttributeName] = color;
 		[tag drawInRect:NSInsetRect(rect, 6, 4) withAttributes:attributes];
@@ -185,7 +186,7 @@
 		}
 		NSFont *font = [NSFont fontWithName:[defaults objectForKey:@"commentFontFamilyName"] size:[NSFont labelFontSize] * [defaults floatForKey:ProVocCardCommentSize]];
 		attributes[NSFontAttributeName] = font;
-		attributes[NSForegroundColorAttributeName] = [NSUnarchiver unarchiveObjectWithData:[defaults objectForKey:ProVocCardTextColor]];
+		attributes[NSForegroundColorAttributeName] = PVColorFromArchivedData([defaults objectForKey:ProVocCardTextColor]);
 		
 		NSAttributedString *string = [[NSAttributedString alloc] initWithString:comment attributes:attributes];
 		NSRect bounds = NSInsetRect(rect, 6, 4);
@@ -220,7 +221,7 @@
 	[NSBezierPath setDefaultLineWidth:0.2];
 	NSMutableDictionary *attributes = [NSMutableDictionary dictionary];
 	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-	attributes[NSForegroundColorAttributeName] = [NSUnarchiver unarchiveObjectWithData:[defaults objectForKey:ProVocCardTextColor]];
+	attributes[NSForegroundColorAttributeName] = PVColorFromArchivedData([defaults objectForKey:ProVocCardTextColor]);
 	NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
 	[paragraphStyle setAlignment:NSTextAlignmentCenter];
 	attributes[NSParagraphStyleAttributeName] = paragraphStyle;
@@ -237,7 +238,7 @@
 	attributes[NSFontAttributeName] = font;
 	NSMutableAttributedString *targetString = [[[NSMutableAttributedString alloc] initWithString:@"dummy" attributes:attributes] autorelease];
 	
-	NSColor *backGroundColor = [NSUnarchiver unarchiveObjectWithData:[defaults objectForKey:ProVocCardBackgroundColor]];
+	NSColor *backGroundColor = PVColorFromArchivedData([defaults objectForKey:ProVocCardBackgroundColor]);
 	BOOL drawFrames = [defaults boolForKey:ProVocCardDisplayFrames];
 	
 	BOOL flip = mPaperSides == 2 && mFlipVertically;

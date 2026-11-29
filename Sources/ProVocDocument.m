@@ -878,8 +878,12 @@
 	// so iterate over a snapshot
 	NSDictionary *preferences = [[mGlobalPreferences copy] autorelease];
 	enumerator = [preferences keyEnumerator];
-	while (key = [enumerator nextObject])
-		[defaults setObject:preferences[key] forKey:key];
+	while (key = [enumerator nextObject]) {
+		id value = preferences[key];
+		if ([key isEqual:PVLabels])
+			value = PVLabelsWithKeyedColorData(value);	// documents written by older versions hold NSArchiver color data
+		[defaults setObject:value forKey:key];
+	}
 	[[NSUserDefaults standardUserDefaults] upgrade];
 }
 
