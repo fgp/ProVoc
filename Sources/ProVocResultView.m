@@ -55,7 +55,9 @@
 					startAngle:[self positionToDegrees:inFrom] endAngle:[self positionToDegrees:inTo] clockwise:YES];
 			[bezierPath closePath];
 		}
-		NSArray *colors = @[inColor, [inColor blendedColorWithFraction:0.25 ofColor:[NSColor blackColor]]];
+		// blendedColorWithFraction:ofColor: returns nil if the colors cannot be converted to a common color space
+		NSColor *darkColor = [inColor blendedColorWithFraction:0.25 ofColor:[NSColor blackColor]];
+		NSArray *colors = [NSArray arrayWithObjects:inColor, darkColor ? darkColor : inColor, nil];
 		[bezierPath fillWithColors:colors angleInDegrees:-90];
 		[[NSColor blackColor] set];
 		[bezierPath setLineWidth:2.0];
