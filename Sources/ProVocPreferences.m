@@ -222,7 +222,7 @@
         NSMutableArray *languagesToDelete = [NSMutableArray array];
         NSIndexSet *selectedRows = [mLanguageTableView selectedRowIndexes];
         NSUInteger row;
-        for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+        for (row = selectedRows ? [selectedRows firstIndex] : NSNotFound; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
             [languagesToDelete addObject:[self languages][row]];
         [[self languages] removeObjectsInArray:languagesToDelete];
         [mLanguageTableView reloadData];

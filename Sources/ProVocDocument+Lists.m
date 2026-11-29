@@ -803,7 +803,7 @@ static NSArray *sSelectedWords = nil;
 		
 	NSIndexSet *selectedRows = [mWordTableView selectedRowIndexes];
 	NSUInteger index;
-	for (index = [selectedRows firstIndex]; index != NSNotFound; index = [selectedRows indexGreaterThanIndex:index]) {
+	for (index = selectedRows ? [selectedRows firstIndex] : NSNotFound; index != NSNotFound; index = [selectedRows indexGreaterThanIndex:index]) {
 		if (index < [mVisibleWords count])
 			[words addObject:mVisibleWords[index]];
 	}
@@ -1183,7 +1183,7 @@ static NSTimeInterval waitTime = 0;
 	[mSelectedPages removeAllObjects];
 	NSIndexSet *selectedRows = [mPageOutlineView selectedRowIndexes];
 	NSUInteger row;
-	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
+	for (row = selectedRows ? [selectedRows firstIndex] : NSNotFound; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
 		id page = [mPageOutlineView itemAtRow:row];
 		if ([page isKindOfClass:[ProVocChapter class]]) {
 			NSEnumerator *enumerator = [[page allPages] objectEnumerator];
@@ -1206,7 +1206,7 @@ static NSTimeInterval waitTime = 0;
 	NSMutableArray *ancestors = [NSMutableArray array];
 	NSIndexSet *selectedRows = [mPageOutlineView selectedRowIndexes];
 	NSUInteger row;
-	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
+	for (row = selectedRows ? [selectedRows firstIndex] : NSNotFound; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row]) {
 		id source = [mPageOutlineView itemAtRow:row];
 		[ancestors addObject:source];
 	}

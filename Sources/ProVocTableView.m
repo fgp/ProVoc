@@ -44,7 +44,7 @@
 	NSMutableArray *rows = [NSMutableArray array];
 	NSIndexSet *selectedRows = [self selectedRowIndexes];
 	NSUInteger row;
-	for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+	for (row = selectedRows ? [selectedRows firstIndex] : NSNotFound; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
 		[rows addObject:@(row)];
 	return rows;
 }
@@ -147,7 +147,7 @@
 	NSMutableString *text = [NSMutableString string];
 	NSIndexSet *selectedRows = [self selectedRowIndexes];
 	NSUInteger rowIndex;
-	for (rowIndex = [selectedRows firstIndex]; rowIndex != NSNotFound; rowIndex = [selectedRows indexGreaterThanIndex:rowIndex]) {
+	for (rowIndex = selectedRows ? [selectedRows firstIndex] : NSNotFound; rowIndex != NSNotFound; rowIndex = [selectedRows indexGreaterThanIndex:rowIndex]) {
 		NSEnumerator *enumerator = [columns objectEnumerator];
 		id column;
 		while (column = [enumerator nextObject]) {
@@ -202,7 +202,7 @@
 		NSMutableArray *items = [NSMutableArray array];
 		NSIndexSet *selectedRows = [self selectedRowIndexes];
 		NSUInteger row;
-		for (row = [selectedRows firstIndex]; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
+		for (row = selectedRows ? [selectedRows firstIndex] : NSNotFound; row != NSNotFound; row = [selectedRows indexGreaterThanIndex:row])
 			[items addObject:[self itemAtRow:row]];
 		[(id)[self dataSource] outlineView:self writeItems:items toPasteboard:[NSPasteboard generalPasteboard]];
 	}
