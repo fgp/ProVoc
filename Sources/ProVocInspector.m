@@ -705,40 +705,6 @@ static BOOL sRecording = NO;
 
 @end
 
-@implementation ProVocInspector (Media)
-
--(void)removeMediaOtherThan:(NSSet *)inUsedMedia
-{
-	NSAppleEventDescriptor *media = [[[NSAppleEventDescriptor alloc] initListDescriptor] autorelease];
-	NSEnumerator *enumerator = [inUsedMedia objectEnumerator];
-	NSString *name;
-	int index = 1;
-	while (name = [enumerator nextObject])
-		[media insertDescriptor:[NSAppleEventDescriptor descriptorWithString:name] atIndex:index++];
-
-	NSString *scriptPath = [[NSBundle mainBundle] pathForResource:@"iPod" ofType:@"scpt"];
-	NSURL *scriptURL = [NSURL fileURLWithPath:scriptPath];
-
-	NSDictionary *errorInfo = nil;
-	NSAppleScript *script = [[[NSAppleScript alloc] initWithContentsOfURL:scriptURL error:&errorInfo] autorelease];
-	if (!script || errorInfo)
-		goto error;
-	NSAppleEventDescriptor *arguments = [[[NSAppleEventDescriptor alloc] initListDescriptor] autorelease];
-	[arguments insertDescriptor:media atIndex:1];
-
-	errorInfo = nil;
-	NSAppleEventDescriptor *result = [script callHandler:@"delete_all_provoc_files" withArguments:arguments errorInfo:&errorInfo];
-	int scriptResult = [result int32Value];
-	if (errorInfo || scriptResult != 0)
-		goto error;
-	
-	return;
-error:
-	NSBeep();
-}
-
-@end
-
 @implementation ProVocInspector (Audio)
 
 -(BOOL)canRecordAudio

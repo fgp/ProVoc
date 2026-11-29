@@ -84,8 +84,6 @@
 		A728576D0A15FFB50082642D /* ProVocServiceProvider.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857560A15FFB50082642D /* ProVocServiceProvider.m */; };
 		A72857D50A15FFF40082642D /* Languages.xml in Resources */ = {isa = PBXBuildFile; fileRef = A72857D10A15FFF40082642D /* Languages.xml */; };
 		A72857D60A15FFF40082642D /* Accents.xml in Resources */ = {isa = PBXBuildFile; fileRef = A72857D20A15FFF40082642D /* Accents.xml */; };
-		A72857D70A15FFF40082642D /* iPodLinxCharacters.xml in Resources */ = {isa = PBXBuildFile; fileRef = A72857D30A15FFF40082642D /* iPodLinxCharacters.xml */; };
-		A72857D80A15FFF40082642D /* iPodNoteCharacters.xml in Resources */ = {isa = PBXBuildFile; fileRef = A72857D40A15FFF40082642D /* iPodNoteCharacters.xml */; };
 		A72857FA0A1600670082642D /* ARAbout.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72857DC0A1600670082642D /* ARAbout.xib */; };
 		A72857FB0A1600670082642D /* ARLocalizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A72857DE0A1600670082642D /* ARLocalizable.strings */; };
 		A72857FD0A1600670082642D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A72857E20A1600670082642D /* Localizable.strings */; };
@@ -113,12 +111,9 @@
 		A7285E2A0A1603D00082642D /* CameraPressed.png in Resources */ = {isa = PBXBuildFile; fileRef = A7285DFC0A1603D00082642D /* CameraPressed.png */; };
 		A7285E2B0A1603D00082642D /* Continuous.tif in Resources */ = {isa = PBXBuildFile; fileRef = A7285DFD0A1603D00082642D /* Continuous.tif */; };
 		A7285E2C0A1603D00082642D /* DownloadDocument.png in Resources */ = {isa = PBXBuildFile; fileRef = A7285DFE0A1603D00082642D /* DownloadDocument.png */; };
-		A7285E2D0A1603D00082642D /* ejectipod.tif in Resources */ = {isa = PBXBuildFile; fileRef = A7285DFF0A1603D00082642D /* ejectipod.tif */; };
 		A7285E2E0A1603D00082642D /* flagged.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E000A1603D00082642D /* flagged.tiff */; };
 		A7285E2F0A1603D00082642D /* FontPreferences.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E010A1603D00082642D /* FontPreferences.tiff */; };
 		A7285E300A1603D00082642D /* Inspector.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E020A1603D00082642D /* Inspector.tiff */; };
-		A7285E310A1603D00082642D /* iPodPreferences.tif in Resources */ = {isa = PBXBuildFile; fileRef = A7285E030A1603D00082642D /* iPodPreferences.tif */; };
-		A7285E320A1603D00082642D /* ipodsettings.tif in Resources */ = {isa = PBXBuildFile; fileRef = A7285E040A1603D00082642D /* ipodsettings.tif */; };
 		A7285E340A1603D00082642D /* LanguagePreferences.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E060A1603D00082642D /* LanguagePreferences.tiff */; };
 		A7285E350A1603D00082642D /* markAsFlagged.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E070A1603D00082642D /* markAsFlagged.tiff */; };
 		A7285E360A1603D00082642D /* MCQ.tif in Resources */ = {isa = PBXBuildFile; fileRef = A7285E080A1603D00082642D /* MCQ.tif */; };
@@ -148,7 +143,6 @@
 		A7285E4E0A1603D00082642D /* Video.png in Resources */ = {isa = PBXBuildFile; fileRef = A7285E200A1603D00082642D /* Video.png */; };
 		A7285E4F0A1603D00082642D /* VideoPressed.png in Resources */ = {isa = PBXBuildFile; fileRef = A7285E210A1603D00082642D /* VideoPressed.png */; };
 		A7285E500A1603D00082642D /* Warning.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285E220A1603D00082642D /* Warning.tiff */; };
-		A7285E530A1604190082642D /* iPod.scpt in Resources */ = {isa = PBXBuildFile; fileRef = A72857D90A1600000082642D /* iPod.scpt */; };
 		A737D5FB0ADDA1760008C421 /* ProVocSlideshowControlView.m in Sources */ = {isa = PBXBuildFile; fileRef = A737D5F90ADDA1760008C421 /* ProVocSlideshowControlView.m */; };
 		A7572B1A0A187FCB00E4912F /* ProVocSpotlighter.m in Sources */ = {isa = PBXBuildFile; fileRef = A7572B180A187FCB00E4912F /* ProVocSpotlighter.m */; };
 		A7572B230A1880AC00E4912F /* ProVocSpotlighter.xib in Resources */ = {isa = PBXBuildFile; fileRef = A7572B210A1880AC00E4912F /* ProVocSpotlighter.xib */; };
@@ -346,9 +340,6 @@
 		A72857560A15FFB50082642D /* ProVocServiceProvider.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProVocServiceProvider.m; sourceTree = "<group>"; };
 		A72857D10A15FFF40082642D /* Languages.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Languages.xml; sourceTree = "<group>"; };
 		A72857D20A15FFF40082642D /* Accents.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Accents.xml; sourceTree = "<group>"; };
-		A72857D30A15FFF40082642D /* iPodLinxCharacters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = iPodLinxCharacters.xml; sourceTree = "<group>"; };
-		A72857D40A15FFF40082642D /* iPodNoteCharacters.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = iPodNoteCharacters.xml; sourceTree = "<group>"; };
-		A72857D90A1600000082642D /* iPod.scpt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.scpt; path = iPod.scpt; sourceTree = "<group>"; };
 		A72859E60A1601170082642D /* PlugIns */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PlugIns; sourceTree = SOURCE_ROOT; };
 		A7285B8E0A1601AB0082642D /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		A7285B900A1601AB0082642D /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = /System/Library/Frameworks/Quartz.framework; sourceTree = "<absolute>"; };
@@ -362,12 +353,9 @@
 		A7285DFC0A1603D00082642D /* CameraPressed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = CameraPressed.png; sourceTree = "<group>"; };
 		A7285DFD0A1603D00082642D /* Continuous.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = Continuous.tif; sourceTree = "<group>"; };
 		A7285DFE0A1603D00082642D /* DownloadDocument.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DownloadDocument.png; sourceTree = "<group>"; };
-		A7285DFF0A1603D00082642D /* ejectipod.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = ejectipod.tif; sourceTree = "<group>"; };
 		A7285E000A1603D00082642D /* flagged.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = flagged.tiff; sourceTree = "<group>"; };
 		A7285E010A1603D00082642D /* FontPreferences.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = FontPreferences.tiff; sourceTree = "<group>"; };
 		A7285E020A1603D00082642D /* Inspector.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = Inspector.tiff; sourceTree = "<group>"; };
-		A7285E030A1603D00082642D /* iPodPreferences.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = iPodPreferences.tif; sourceTree = "<group>"; };
-		A7285E040A1603D00082642D /* ipodsettings.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = ipodsettings.tif; sourceTree = "<group>"; };
 		A7285E060A1603D00082642D /* LanguagePreferences.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = LanguagePreferences.tiff; sourceTree = "<group>"; };
 		A7285E070A1603D00082642D /* markAsFlagged.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = markAsFlagged.tiff; sourceTree = "<group>"; };
 		A7285E080A1603D00082642D /* MCQ.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = MCQ.tif; sourceTree = "<group>"; };
@@ -553,10 +541,7 @@
 				A72859E60A1601170082642D /* PlugIns */,
 				A72857D10A15FFF40082642D /* Languages.xml */,
 				A72857D20A15FFF40082642D /* Accents.xml */,
-				A72857D30A15FFF40082642D /* iPodLinxCharacters.xml */,
-				A72857D40A15FFF40082642D /* iPodNoteCharacters.xml */,
 				A760E69B0A24B4BA00C6128B /* DefaultPresets.xml */,
-				A72857D90A1600000082642D /* iPod.scpt */,
 				A76349B30A16054E00054021 /* ProVoc.icns */,
 				A76349B40A16054E00054021 /* ProVocFile.icns */,
 				A75734E30A1A0D2600E4912F /* BackgroundPlugIn.icns */,
@@ -746,12 +731,9 @@
 				A7285DFC0A1603D00082642D /* CameraPressed.png */,
 				A7285DFD0A1603D00082642D /* Continuous.tif */,
 				A7285DFE0A1603D00082642D /* DownloadDocument.png */,
-				A7285DFF0A1603D00082642D /* ejectipod.tif */,
 				A7285E000A1603D00082642D /* flagged.tiff */,
 				A7285E010A1603D00082642D /* FontPreferences.tiff */,
 				A7285E020A1603D00082642D /* Inspector.tiff */,
-				A7285E030A1603D00082642D /* iPodPreferences.tif */,
-				A7285E040A1603D00082642D /* ipodsettings.tif */,
 				A7227D450AD56E8F00DF738C /* TrainingPreferences.tif */,
 				A7227D4B0AD56F9700DF738C /* LabelPreferences.tif */,
 				A7285E060A1603D00082642D /* LanguagePreferences.tiff */,
@@ -897,12 +879,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A7285E530A1604190082642D /* iPod.scpt in Resources */,
 				8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */,
 				A72857D50A15FFF40082642D /* Languages.xml in Resources */,
 				A72857D60A15FFF40082642D /* Accents.xml in Resources */,
-				A72857D70A15FFF40082642D /* iPodLinxCharacters.xml in Resources */,
-				A72857D80A15FFF40082642D /* iPodNoteCharacters.xml in Resources */,
 				A72857FA0A1600670082642D /* ARAbout.xib in Resources */,
 				A72857FB0A1600670082642D /* ARLocalizable.strings in Resources */,
 				A72857FD0A1600670082642D /* Localizable.strings in Resources */,
@@ -929,12 +908,9 @@
 				A7285E2A0A1603D00082642D /* CameraPressed.png in Resources */,
 				A7285E2B0A1603D00082642D /* Continuous.tif in Resources */,
 				A7285E2C0A1603D00082642D /* DownloadDocument.png in Resources */,
-				A7285E2D0A1603D00082642D /* ejectipod.tif in Resources */,
 				A7285E2E0A1603D00082642D /* flagged.tiff in Resources */,
 				A7285E2F0A1603D00082642D /* FontPreferences.tiff in Resources */,
 				A7285E300A1603D00082642D /* Inspector.tiff in Resources */,
-				A7285E310A1603D00082642D /* iPodPreferences.tif in Resources */,
-				A7285E320A1603D00082642D /* ipodsettings.tif in Resources */,
 				A7285E340A1603D00082642D /* LanguagePreferences.tiff in Resources */,
 				A7285E350A1603D00082642D /* markAsFlagged.tiff in Resources */,
 				A7285E360A1603D00082642D /* MCQ.tif in Resources */,

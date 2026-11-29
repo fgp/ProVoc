@@ -84,12 +84,6 @@
 
 @end
 
-@interface ProVocInspector (Media)
-
--(void)removeMediaOtherThan:(NSSet *)inUsedMedia;
-
-@end
-
 @interface ProVocInspector (Audio)
 
 -(BOOL)canRecordAudio;
