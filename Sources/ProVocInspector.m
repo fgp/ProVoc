@@ -22,38 +22,48 @@
 
 @implementation ProVocInspector
 
-+(void)initialize
++(NSSet *)keyPathsForValuesAffectingValueForKey:(NSString *)key
 {
-	NSArray *keys;
-	keys = @[@"language"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"sourceLanguageCaption"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"targetLanguageCaption"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"sourceFontFamilyName"];
-	keys = @[@"word"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"hasSelection"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"sourceText"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"targetText"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"commentText"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"image"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"movie"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canModifyText"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canModifyImage"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canModifyMovie"];
-	keys = @[@"word", @"playing"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canRecordAudio"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canPlaySourceAudio"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"canPlayTargetAudio"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"playSourceAudioIcon"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"playTargetAudioIcon"];
-	keys = @[@"sourceFontFamilyName"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"sourceFontSize"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"sourceWritingDirection"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"targetFontFamilyName"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"targetFontSize"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"targetWritingDirection"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"commentFontFamilyName"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"commentFontSize"];
-	[self setKeys:keys triggerChangeNotificationsForDependentKey:@"commentWritingDirection"];
+	// Dictionary that contains for an observable (computed) key the
+	// key paths that this key depends on.
+	static NSDictionary* keyValueDependencies = nil;
+	if (!keyValueDependencies) {
+		keyValueDependencies = @{
+			@"sourceLanguageCaption":          @[@"language"],
+			@"targetLanguageCaption":          @[@"language"],
+			@"sourceFontFamilyName":           @[@"language"],
+			@"hasSelection":                   @[@"word"],
+			@"sourceText":                     @[@"word"],
+			@"targetText":                     @[@"word"],
+			@"commentText":                    @[@"word"],
+			@"image":                          @[@"word"],
+			@"movie":                          @[@"word"],
+			@"canModifyText":                  @[@"word"],
+			@"canModifyImage":                 @[@"word"],
+			@"canModifyMovie":                 @[@"word"],
+			@"canRecordAudio":                 @[@"word", @"playing"],
+			@"canPlaySourceAudio":             @[@"word", @"playing"],
+			@"canPlayTargetAudio":             @[@"word", @"playing"],
+			@"playSourceAudioIcon":            @[@"word", @"playing"],
+			@"playTargetAudioIcon":            @[@"word", @"playing"],
+			@"sourceFontSize":                 @[@"sourceFontFamilyName"],
+			@"sourceWritingDirection":         @[@"sourceFontFamilyName"],
+			@"targetFontFamilyName":           @[@"sourceFontFamilyName"],
+			@"targetFontSize":                 @[@"sourceFontFamilyName"],
+			@"targetWritingDirection":         @[@"sourceFontFamilyName"],
+			@"commentFontFamilyName":          @[@"sourceFontFamilyName"],
+			@"commentFontSize":                @[@"sourceFontFamilyName"],
+			@"commentWritingDirection":        @[@"sourceFontFamilyName"]
+		};
+		[keyValueDependencies retain];
+	}
+
+	// Keep super's result so +keyPathsForValuesAffecting<Key> methods keep working
+	NSSet *keyPaths = [super keyPathsForValuesAffectingValueForKey:key];
+	NSArray* deps = (NSArray*) [keyValueDependencies objectForKey:key];
+	if (deps)
+		keyPaths = [keyPaths setByAddingObjectsFromArray:deps];
+	return keyPaths;
 }
 
 +(ProVocInspector *)sharedInspector
