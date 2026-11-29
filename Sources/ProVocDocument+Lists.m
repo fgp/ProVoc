@@ -22,6 +22,7 @@
 #import "StringExtensions.h"
 #import "ImageExtensions.h"
 #import "ExtendedCell.h"
+#import "ArchiverExtensions.h"
 
 // #import <QTKit/QTKit.h>
 
@@ -96,7 +97,7 @@ static NSArray *sDraggedItems = nil;
 	NSString *mediaPath = [self mediaPathInBundle];
 	if (mediaPath)
 		dictionary[@"MediaPath"] = mediaPath;
-	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:dictionary];
+	NSData *data = PVKeyedArchivedData(dictionary);
 	[inPasteboard setData:data forType:ProVocWordsType];
 }
 
@@ -106,7 +107,7 @@ static NSArray *sDraggedItems = nil;
 	if (!data)
 		return nil;
 	
-	NSDictionary *dictionary = [NSKeyedUnarchiver unarchiveObjectWithData:data];
+	NSDictionary *dictionary = PVKeyedUnarchivedObject(data);
 	NSString *mediaPath = dictionary[@"MediaPath"];
 	NSArray *words = dictionary[@"Words"];
 	[words makeObjectsPerformSelector:@selector(resetIndexInFile)];
@@ -125,7 +126,7 @@ static NSArray *sDraggedItems = nil;
 	NSString *mediaPath = [self mediaPathInBundle];
 	if (mediaPath)
 		dictionary[@"MediaPath"] = mediaPath;
-	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:dictionary];
+	NSData *data = PVKeyedArchivedData(dictionary);
 	[inPasteboard setData:data forType:ProVocSourcesType];
 }
 
@@ -135,7 +136,7 @@ static NSArray *sDraggedItems = nil;
 	if (!data)
 		return nil;
 	
-	NSDictionary *dictionary = [NSKeyedUnarchiver unarchiveObjectWithData:data];
+	NSDictionary *dictionary = PVKeyedUnarchivedObject(data);
 	NSString *mediaPath = dictionary[@"MediaPath"];
 	NSArray *sources = dictionary[@"Sources"];
 	if (![mediaPath isEqual:[self mediaPathInBundle]] && mediaPath != [self mediaPathInBundle]) {
@@ -450,7 +451,7 @@ static NSArray *sDraggedItems = nil;
 {
 	if (inTableView == mPresetTableView) {
 		[inPasteboard declareTypes:@[PRESET_PBOARD_TYPE] owner:self];
-		[inPasteboard setData:[NSKeyedArchiver archivedDataWithRootObject:inRows] forType:PRESET_PBOARD_TYPE];
+		[inPasteboard setData:PVKeyedArchivedData(inRows) forType:PRESET_PBOARD_TYPE];
 		return YES;
 	} else if (inTableView == mWordTableView) {
 		NSMutableArray *words = [NSMutableArray array];
@@ -555,7 +556,7 @@ static NSArray *sDraggedItems = nil;
 		NSData *data = [[inInfo draggingPasteboard] dataForType:PRESET_PBOARD_TYPE];
 		if (data) {
 			[self willChangePresets];
-			NSArray *rows = [NSKeyedUnarchiver unarchiveObjectWithData:data];
+			NSArray *rows = PVKeyedUnarchivedObject(data);
 			int from = [rows[0] intValue];
 			NSInteger to = inRow;
 			if (to > from)

@@ -409,12 +409,14 @@
 	[self setObject:[self presetSettings] forKey:@"PresetSettings" inDictionary:rootObject];
 	[self setObject:mHistories forKey:@"Histories" inDictionary:rootObject];
 	rootObject[@"HistoryDisplay"] = @([mHistoryView display]);
-    return [NSKeyedArchiver archivedDataWithRootObject:rootObject];
+    return PVKeyedArchivedData(rootObject);
 }
 
 -(BOOL)loadDataRepresentation:(NSData *)inData ofType:(NSString *)inType
 {
-	id loadedObject = [NSKeyedUnarchiver unarchiveObjectWithData:inData];
+	id loadedObject = PVKeyedUnarchivedObject(inData);
+	if (!loadedObject)
+		return NO;	// corrupt or unreadable archive
 	if ([loadedObject isKindOfClass:[ProVocData class]])
 	    mProVocData = [loadedObject retain];
 	else {
@@ -517,7 +519,7 @@
 		if ([self isCurrentDocument])
 			[self getGlobalPreferencesFromDefaults];
 		
-		NSData *data = [NSKeyedArchiver archivedDataWithRootObject:mProVocData];
+		NSData *data = PVKeyedArchivedData(mProVocData);
 
 		NSRect windowFrame = [[self window] frame];
 		NSSize windowSize = windowFrame.size;
@@ -543,13 +545,16 @@
 		settings[@"HistoryDisplay"] = @([mHistoryView display]);
 		[self setObject:[self usedLanguageSettings] forKey:@"UsedLanguageSettings" inDictionary:settings];
 		[self setObject:mSubmissionInfo forKey:@"SubmissionInfo" inDictionary:settings];
-		NSData *settingsData = [NSKeyedArchiver archivedDataWithRootObject:settings];
+		NSData *settingsData = PVKeyedArchivedData(settings);
 		NSMutableDictionary *publicSettings = [NSMutableDictionary dictionary];
 		[self setObject:[self parameters] forKey:@"Parameters" inDictionary:publicSettings];
 		[self setObject:mGlobalPreferences forKey:@"Preferences" inDictionary:publicSettings];
 		[self setObject:[self usedLanguageSettings] forKey:@"Languages" inDictionary:publicSettings];
 		[self setObject:mSubmissionInfo forKey:@"SubmissionInfo" inDictionary:publicSettings];
-		NSData *publicSettingsData = [NSKeyedArchiver archivedDataWithRootObject:publicSettings];
+		NSData *publicSettingsData = PVKeyedArchivedData(publicSettings);
+
+		if (!data || !settingsData || !publicSettingsData)
+			[NSException raise:NSInvalidArchiveOperationException format:@"Could not archive document"];	// handled below: nil file wrapper = save failure
 
 		NSMutableDictionary *fileWrappers = [NSMutableDictionary dictionary];
 		fileWrappers[@"Data"] = [[[NSFileWrapper alloc] initRegularFileWithContents:data] autorelease];
@@ -593,8 +598,10 @@
 			NSData *data = [wrappers[@"Data"] regularFileContents];
 			NSData *settingsData = [wrappers[@"Settings"] regularFileContents];
 			
-			mProVocData = [[NSKeyedUnarchiver unarchiveObjectWithData:data] retain];
-			id settings = [NSKeyedUnarchiver unarchiveObjectWithData:settingsData];
+			mProVocData = [PVKeyedUnarchivedObject(data) retain];
+			id settings = PVKeyedUnarchivedObject(settingsData);
+			if (!mProVocData || !settings)
+				[NSException raise:NSInvalidArchiveOperationException format:@"Unreadable ProVoc document"];	// handled below: load failure
 			[self setUsedLanguageSettings:settings[@"UsedLanguageSettings"]];
 			[self setParameters:settings[@"Parameters"]];
 			[self getDefaultGlobalPreferencesFromDefaults];

@@ -8,6 +8,32 @@
 
 #import "ArchiverExtensions.h"
 
+NSData *PVKeyedArchivedData(id inObject)
+{
+	NSError *error = nil;
+	NSData *data = [NSKeyedArchiver archivedDataWithRootObject:inObject requiringSecureCoding:NO error:&error];
+	if (!data)
+		NSLog(@"ProVoc: could not archive %@: %@", [inObject class], error);
+	return data;
+}
+
+id PVKeyedUnarchivedObject(NSData *inData)
+{
+	if (!inData)
+		return nil;
+	NSError *error = nil;
+	NSKeyedUnarchiver *unarchiver = [[NSKeyedUnarchiver alloc] initForReadingFromData:inData error:&error];
+	if (!unarchiver) {
+		NSLog(@"ProVoc: could not read archive: %@", error);
+		return nil;
+	}
+	unarchiver.requiresSecureCoding = NO;
+	id object = [unarchiver decodeObjectForKey:NSKeyedArchiveRootObjectKey];
+	[unarchiver finishDecoding];
+	[unarchiver release];
+	return object;
+}
+
 
 @implementation PseudoKeyedArchiver
 

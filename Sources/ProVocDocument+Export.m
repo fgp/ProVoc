@@ -17,6 +17,7 @@
 #import "ScannerExtensions.h"
 #import "ProVocInspector.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import "ArchiverExtensions.h"
 
 @interface ProVocWord (Export)
 
@@ -119,7 +120,7 @@
 		if (!data)
 			data = [NSData dataWithContentsOfFile:inFile];
 		if (data) {
-			id provocData = [NSKeyedUnarchiver unarchiveObjectWithData:data];
+			id provocData = PVKeyedUnarchivedObject(data);
 			if ([provocData isKindOfClass:[NSDictionary class]])
 				pages = [[provocData[@"Data"] rootChapter] children];
 			else

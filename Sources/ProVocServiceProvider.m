@@ -14,6 +14,7 @@
 #import "ProVocPreferences.h"
 #import "ProVocApplication.h"
 #import "ProVocSpotlighter.h"
+#import "ArchiverExtensions.h"
 
 @implementation ProVocServiceProvider
 
@@ -61,8 +62,8 @@
 	NSData *publicData = [NSData dataWithContentsOfFile:[inPath stringByAppendingPathComponent:@"PublicSettings"]];
 	if (!publicData)
 		return nil;
-	ProVocData *provocData = [NSKeyedUnarchiver unarchiveObjectWithData:data];
-	NSDictionary *publicSettings = [NSKeyedUnarchiver unarchiveObjectWithData:publicData];
+	ProVocData *provocData = PVKeyedUnarchivedObject(data);
+	NSDictionary *publicSettings = PVKeyedUnarchivedObject(publicData);
 	
 	NSMutableArray *translations = [NSMutableArray array];
 	ProVocSilentTester *silentTester = [[[ProVocSilentTester alloc] init] autorelease];

@@ -14,6 +14,7 @@
 #import "DateExtensions.h"
 #import "ProVocInspector.h"
 #import "ProVocTester.h"
+#import "ArchiverExtensions.h"
 
 @implementation ProVocWord
 
@@ -75,7 +76,7 @@
 
 -(id)copyWithZone:(NSZone *)inZone
 {
-	return [[NSKeyedUnarchiver unarchiveObjectWithData:[NSKeyedArchiver archivedDataWithRootObject:self]] retain];
+	return [PVKeyedUnarchivedObject(PVKeyedArchivedData(self)) retain];
 }
 
 -(NSString *)description

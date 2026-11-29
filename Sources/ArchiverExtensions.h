@@ -8,6 +8,12 @@
 
 #import <Cocoa/Cocoa.h>
 
+// Keyed archiving without secure coding, equivalent to the deprecated
+// +archivedDataWithRootObject: / +unarchiveObjectWithData: (existing documents contain arbitrary
+// ProVoc classes and were written without secure coding). Both return nil on failure.
+NSData *PVKeyedArchivedData(id inObject);
+id PVKeyedUnarchivedObject(NSData *inData);
+
 
 @interface PseudoKeyedArchiver : NSArchiver
 
