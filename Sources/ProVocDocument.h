@@ -133,14 +133,10 @@
 	BOOL mAutosaving;
 	
 	NSArray *mAllWordTableColumns;
-	
-	NSDate *mLastWidgetLogModificationDate;
-	int mLinesReadInWidgetLog;
-	ProVocHistory *mCurrentWidgetLogHistory;
-	id mCurrentWidgetRepetitions;
 }
 
 -(NSWindow *)window;
+-(void)reindexWordsInFile;
 
 -(void)setMainTab:(NSInteger)inTab;
 -(void)setEditingPreset:(BOOL)inEdit;

@@ -11,7 +11,6 @@
 #import "ProVocDocument+Presets.h"
 #import "ProVocDocument+Slideshow.h"
 #import "ProVocDocument+Columns.h"
-#import "ProVocDocument+WidgetLog.h"
 #import "ProVocWord.h"
 #import "ProVocChapter.h"
 #import "ProVocData.h"
@@ -210,6 +209,15 @@
     return self;
 }
 
+-(void)reindexWordsInFile
+{
+	NSEnumerator *enumerator = [[self allWords] objectEnumerator];
+	ProVocWord *word;
+	int index = 1;
+	while (word = [enumerator nextObject])
+		[word setIndexInFile:index++];
+}
+
 -(void)dealloc
 {
 	[self removeTemporaryDirectoryIfEmpty];
@@ -255,10 +263,6 @@
 	[mVoiceIdentifier release];
 	[mAllWordTableColumns release];
 	
-	[mLastWidgetLogModificationDate release];
-	[mCurrentWidgetLogHistory release];
-	[mCurrentWidgetRepetitions release];
-
     [super dealloc];
 }
 
@@ -381,7 +385,6 @@
 	[[self undoManager] setLevelsOfUndo:20];
 	if ([NSApp systemVersion] < 0x1040)
 		[self performSelector:@selector(checkOldFormat:) withObject:nil afterDelay:0.0];
-	[self checkWidgetLog];
 }
 
 -(void)checkOldFormat:(id)inSender
@@ -524,7 +527,6 @@
 	NS_DURING
 		if ([self isCurrentDocument])
 			[self getGlobalPreferencesFromDefaults];
-		[self finalCheckWidgetLog];
 		
 		NSData *data = [NSKeyedArchiver archivedDataWithRootObject:mProVocData];
 
@@ -953,7 +955,6 @@ static ProVocDocument *sCurrentDocument = nil;
 -(void)windowDidBecomeMain:(NSNotification *)inNotification
 {
 	[[self class] setCurrentDocument:self];
-	[self checkWidgetLog];
 	[[ProVocStartingPoint defaultStartingPoint] idle];
 }
 

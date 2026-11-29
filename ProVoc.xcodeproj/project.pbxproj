@@ -165,7 +165,6 @@
 		A76349B50A16054E00054021 /* ProVoc.icns in Resources */ = {isa = PBXBuildFile; fileRef = A76349B30A16054E00054021 /* ProVoc.icns */; };
 		A76349B60A16054E00054021 /* ProVocFile.icns in Resources */ = {isa = PBXBuildFile; fileRef = A76349B40A16054E00054021 /* ProVocFile.icns */; };
 		A76349DC0A1605ED00054021 /* PlugIns in CopyFiles */ = {isa = PBXBuildFile; fileRef = A72859E60A1601170082642D /* PlugIns */; };
-		A78A62AC0A895A220091CE4C /* ProVocDocument+WidgetLog.m in Sources */ = {isa = PBXBuildFile; fileRef = A78A62AA0A895A220091CE4C /* ProVocDocument+WidgetLog.m */; };
 		E2187E6117A1BCC500D75E78 /* SoundRecorderController.m in Sources */ = {isa = PBXBuildFile; fileRef = E2187E6017A1BB1B00D75E78 /* SoundRecorderController.m */; };
 		F93831B5284E2F0200458F54 /* ProVocMovieView.m in Sources */ = {isa = PBXBuildFile; fileRef = A72857190A15FFA20082642D /* ProVocMovieView.m */; };
 		F9FE082E30BB275C0059DABD /* ProVoc.sdef in Resources */ = {isa = PBXBuildFile; fileRef = F9FE082D30BB275C0059DABD /* ProVoc.sdef */; };
@@ -418,8 +417,6 @@
 		A760EFBB0A279D1D00C6128B /* ProVocDocument+Columns.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ProVocDocument+Columns.m"; sourceTree = "<group>"; };
 		A76349B30A16054E00054021 /* ProVoc.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ProVoc.icns; sourceTree = "<group>"; };
 		A76349B40A16054E00054021 /* ProVocFile.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ProVocFile.icns; sourceTree = "<group>"; };
-		A78A62A90A895A220091CE4C /* ProVocDocument+WidgetLog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "ProVocDocument+WidgetLog.h"; sourceTree = "<group>"; };
-		A78A62AA0A895A220091CE4C /* ProVocDocument+WidgetLog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "ProVocDocument+WidgetLog.m"; sourceTree = "<group>"; };
 		A7B125A80A1D50BD003B68B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A7B125FC0A1D559F003B68B0 /* Automator.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Automator.framework; path = /System/Library/Frameworks/Automator.framework; sourceTree = "<absolute>"; };
 		A7B126660A1D5700003B68B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -595,8 +592,6 @@
 				A72857320A15FFB50082642D /* ProVocDocument+Slideshow.m */,
 				A760EFBA0A279D1D00C6128B /* ProVocDocument+Columns.h */,
 				A760EFBB0A279D1D00C6128B /* ProVocDocument+Columns.m */,
-				A78A62A90A895A220091CE4C /* ProVocDocument+WidgetLog.h */,
-				A78A62AA0A895A220091CE4C /* ProVocDocument+WidgetLog.m */,
 				A72857330A15FFB50082642D /* ARInspector.h */,
 				A72857340A15FFB50082642D /* ARInspector.m */,
 				A72857350A15FFB50082642D /* ProVocInspector.h */,
@@ -1070,7 +1065,6 @@
 				A75756B80A1D30CE00F8F569 /* ProVocAppleScriptSupport.m in Sources */,
 				A711DEB50A1E12D700EE7423 /* SpeechSynthesizerExtensions.m in Sources */,
 				A760EFBD0A279D1D00C6128B /* ProVocDocument+Columns.m in Sources */,
-				A78A62AC0A895A220091CE4C /* ProVocDocument+WidgetLog.m in Sources */,
 				A737D5FB0ADDA1760008C421 /* ProVocSlideshowControlView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

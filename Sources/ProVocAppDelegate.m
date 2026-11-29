@@ -271,11 +271,6 @@
 	[super removeDocument:inDocument];
 }
 
--(void)applicationDidBecomeActive:(NSNotification *)inNotification
-{
-	[[self documents] makeObjectsPerformSelector:@selector(checkWidgetLog)];
-}
-
 @end
 
 @implementation NSApplication (About)
