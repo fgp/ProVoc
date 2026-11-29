@@ -96,8 +96,8 @@
 	NSEnumerator *enumerator = [[[NSDocumentController sharedDocumentController] documents] objectEnumerator];
 	id document;
 	while (document = [enumerator nextObject]) {
-		if ([document fileName])
-			[documentPaths addObject:[document fileName]];
+		if ([document fileURL])
+			[documentPaths addObject:[[document fileURL] path]];
 		if (document != [ProVocDocument currentDocument] && [document isKindOfClass:[ProVocDocument class]])
 			if ((translations = [self translationsOfString:inString withDocument:document]))
 				return translations;

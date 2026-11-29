@@ -622,8 +622,8 @@
 
 -(NSString *)displayName
 {
-	if ([self fileName])
-		return [[[self fileName] lastPathComponent] stringByDeletingPathExtension];
+	if ([self fileURL])
+		return [[[[self fileURL] path] lastPathComponent] stringByDeletingPathExtension];
 	else
 		return [super displayName];
 }

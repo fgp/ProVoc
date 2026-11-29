@@ -18,7 +18,24 @@
 #import "BezierPathExtensions.h"
 #import "AppleScriptExtensions.h"
 #import "SoundRecorderController.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 // #import <QTKit/QTKit.h>
+
+// Converts legacy file type strings (extensions or UTIs) to UTTypes for -[NSSavePanel setAllowedContentTypes:]
+static NSArray *ContentTypesForFileTypes(NSArray *inFileTypes)
+{
+	NSMutableArray *types = [NSMutableArray array];
+	NSEnumerator *enumerator = [inFileTypes objectEnumerator];
+	NSString *fileType;
+	while (fileType = [enumerator nextObject]) {
+		UTType *type = [fileType rangeOfString:@"."].location != NSNotFound ? [UTType typeWithIdentifier:fileType] : nil;
+		if (!type)
+			type = [UTType typeWithFilenameExtension:fileType];
+		if (type)
+			[types addObject:type];
+	}
+	return types;
+}
 
 @implementation ProVocInspector
 
@@ -392,7 +409,7 @@
 -(void)importAudio:(NSString *)inKey
 {
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
-    [openPanel setAllowedFileTypes:[NSSound soundUnfilteredTypes]];
+    [openPanel setAllowedContentTypes:ContentTypesForFileTypes([NSSound soundUnfilteredTypes])];
     
 	if ([openPanel runModal] == NSModalResponseOK)
     {
@@ -401,7 +418,7 @@
         
 		while (word = [enumerator nextObject])
         {
-			[mDocument setAudioFile:[openPanel filename] forKey:inKey ofWord:word];
+			[mDocument setAudioFile:[[openPanel URL] path] forKey:inKey ofWord:word];
         }
 	}
 }
@@ -428,7 +445,7 @@
     {
 		NSString *nameSelectorName = [inKey isEqual:@"Source"] ? @"sourceWord" : @"targetWord";
 		NSString *otherNameSelectorName = [inKey isEqual:@"Source"] ? @"targetWord" : @"sourceWord";
-		NSDictionary *info = @{@"Directory": [openPanel filename], @"Key": inKey, @"NameSelectorName": nameSelectorName, @"OtherNameSelectorName": otherNameSelectorName, @"Document": mDocument};
+		NSDictionary *info = @{@"Directory": [[openPanel URL] path], @"Key": inKey, @"NameSelectorName": nameSelectorName, @"OtherNameSelectorName": otherNameSelectorName, @"Document": mDocument};
 		[mSelectedWords makeObjectsPerformSelector:@selector(exportAudio:) withObject:info];
 	}
 }
@@ -486,14 +503,14 @@
 -(IBAction)importImage:(id)inSender
 {
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
-    [openPanel setAllowedFileTypes:[NSImage imageUnfilteredFileTypes]];
+    [openPanel setAllowedContentTypes:ContentTypesForFileTypes([NSImage imageUnfilteredFileTypes])];
     
 	if ([openPanel runModal] == NSModalResponseOK)
     {
 		NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
 		ProVocWord *word;
 		while (word = [enumerator nextObject])
-			[mDocument setImageFile:[openPanel filename] ofWord:word];
+			[mDocument setImageFile:[[openPanel URL] path] ofWord:word];
 	}
 }
 
@@ -507,7 +524,7 @@
     
 	if ([openPanel runModal] == NSModalResponseOK)
     {
-		NSDictionary *info = @{@"Directory": [openPanel filename], @"Document": mDocument};
+		NSDictionary *info = @{@"Directory": [[openPanel URL] path], @"Document": mDocument};
 		[mSelectedWords makeObjectsPerformSelector:@selector(exportImage:) withObject:info];
 	}
 }
@@ -548,7 +565,7 @@ static BOOL sRecording = NO;
 		NSEnumerator *enumerator = [mSelectedWords objectEnumerator];
 		ProVocWord *word;
 		while (word = [enumerator nextObject])
-			[mDocument setMovieFile:[openPanel filename] ofWord:word];
+			[mDocument setMovieFile:[[openPanel URL] path] ofWord:word];
 	}
      */
 }
@@ -560,8 +577,8 @@ static BOOL sRecording = NO;
 	[openPanel setPrompt:NSLocalizedString(@"Export Movie Panel Prompt", @"")];
 	[openPanel setCanChooseDirectories:YES];
 	[openPanel setCanChooseFiles:NO];
-	if ([openPanel runModalForTypes:nil] == NSModalResponseOK) {
-		NSDictionary *info = @{@"Directory": [openPanel filename], @"Document": mDocument};
+	if ([openPanel runModal] == NSModalResponseOK) {
+		NSDictionary *info = @{@"Directory": [[openPanel URL] path], @"Document": mDocument};
 		[mSelectedWords makeObjectsPerformSelector:@selector(exportMovie:) withObject:info];
 	}
 }
@@ -838,7 +855,7 @@ static BOOL sRecording = NO;
 
 -(NSString *)mediaPathInBundle:(NSString *)inPath
 {
-	NSString *path = [inPath ? inPath : [self fileName] stringByAppendingPathComponent:@"Media"];
+	NSString *path = [inPath ? inPath : [[self fileURL] path] stringByAppendingPathComponent:@"Media"];
 	BOOL isDir;
     if (([[NSFileManager defaultManager] fileExistsAtPath:path isDirectory:&isDir] && isDir) || [[NSFileManager defaultManager] createDirectoryAtPath:path withIntermediateDirectories:NO attributes:nil error:NULL])
 		return path;

@@ -1281,6 +1281,8 @@
 				OTHER_LDFLAGS = (
 					"-weak_framework",
 					Quartz,
+					"-framework",
+					UniformTypeIdentifiers,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "ch.arizona-software.provoc";
 				PRODUCT_NAME = ProVoc;
@@ -1303,6 +1305,8 @@
 				OTHER_LDFLAGS = (
 					"-weak_framework",
 					Quartz,
+					"-framework",
+					UniformTypeIdentifiers,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "ch.arizona-software.provoc";
 				PRODUCT_NAME = ProVoc;

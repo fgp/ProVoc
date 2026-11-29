@@ -16,6 +16,7 @@
 #import "StringExtensions.h"
 #import "ScannerExtensions.h"
 #import "ProVocInspector.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @interface ProVocWord (Export)
 
@@ -69,7 +70,7 @@
 			if (data)
 				string = data;
 		}
-		[string writeToFile:[inPanel filename] atomically:YES];
+		[string writeToFile:[[inPanel URL] path] atomically:YES];
 	}
 }
 
@@ -77,10 +78,11 @@
 {
 	NSSavePanel *panel = [NSSavePanel savePanel];
 	[panel setAccessoryView:mExportAccessoryView];
-	[panel setRequiredFileType:@"txt"];
+	[panel setAllowedContentTypes:@[[UTType typeWithFilenameExtension:@"txt"]]];
 	[panel setCanSelectHiddenExtension:YES];
-	[panel beginSheetForDirectory:nil file:nil modalForWindow:mMainWindow modalDelegate:self
-		didEndSelector:@selector(exportPanelDidEnd:returnCode:contextInfo:) contextInfo:nil];
+	[panel beginSheetModalForWindow:mMainWindow completionHandler:^(NSModalResponse inResponse) {
+		[self exportPanelDidEnd:panel returnCode:(int)inResponse contextInfo:nil];
+	}];
 }
 
 @end
@@ -158,7 +160,13 @@
 -(NSString *)stringWithContentsOfFile:(NSString *)inFilename
 {
 	if (![self useCustomEncoding])
-		return [NSString stringWithContentsOfFile:inFilename];
+	{
+		NSStringEncoding encoding;
+		NSString *string = [NSString stringWithContentsOfFile:inFilename usedEncoding:&encoding error:NULL];
+		if (!string)
+			string = [NSString stringWithContentsOfFile:inFilename encoding:[NSString defaultCStringEncoding] error:NULL];
+		return string;
+	}
 	else {
 		NSData *data = [NSData dataWithContentsOfFile:inFilename];
 		return [[[NSString alloc] initWithData:data encoding:[self stringEncoding]] autorelease];
@@ -291,7 +299,7 @@
 -(void)importPanelDidEnd:(NSOpenPanel *)sheet returnCode:(int)returnCode contextInfo:(void  *)contextInfo
 {
     if (returnCode == NSModalResponseOK)
-		[self importWordsFromFiles:[sheet filenames]];
+		[self importWordsFromFiles:[[sheet URLs] valueForKey:@"path"]];
 }
 
 -(IBAction)import:(id)inSender
@@ -299,7 +307,9 @@
     NSOpenPanel *openPanel = [NSOpenPanel openPanel];
 	[openPanel setAccessoryView:mImportAccessoryView];
 	[openPanel setAllowsMultipleSelection:YES];
-    [openPanel beginSheetForDirectory:NULL file:NULL types:NULL modalForWindow:mMainWindow modalDelegate:self didEndSelector:@selector(importPanelDidEnd:returnCode:contextInfo:) contextInfo:NULL];
+	[openPanel beginSheetModalForWindow:mMainWindow completionHandler:^(NSModalResponse inResponse) {
+		[self importPanelDidEnd:openPanel returnCode:(int)inResponse contextInfo:NULL];
+	}];
 }
 
 -(void)concludeNewImport
@@ -429,8 +439,8 @@
 {
     NSOpenPanel *openPanel = [NSOpenPanel openPanel];
 	[openPanel setAllowsMultipleSelection:YES];
-	if ([openPanel runModalForDirectory:nil file:nil types:nil] == NSModalResponseOK)
-		[self importWordsFromFiles:[openPanel filenames] inNewDocument:NO];
+	if ([openPanel runModal] == NSModalResponseOK)
+		[self importWordsFromFiles:[[openPanel URLs] valueForKey:@"path"] inNewDocument:NO];
 }
 
 @end

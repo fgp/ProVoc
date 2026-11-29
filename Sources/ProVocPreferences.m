@@ -11,6 +11,7 @@
 #import "ProVocInspector.h"
 #import "ProVocBackground.h"
 #import "ProVocStartingPoint.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @implementation ProVocPreferences
 
@@ -478,8 +479,9 @@
 	[openPanel setMessage:NSLocalizedString(@"Custom Background Open Panel Message", @"")];
 	[openPanel setPrompt:NSLocalizedString(@"Custom Background Open Panel Prompt", @"")];
 	[openPanel setAllowsMultipleSelection:NO];
-	if ([openPanel runModalForTypes:@[@"qtz"]] == NSModalResponseOK)
-		[ProVocBackgroundStyle setCustomBackgroundCompositionPath:[openPanel filename]];
+	[openPanel setAllowedContentTypes:@[[UTType typeWithFilenameExtension:@"qtz"]]];
+	if ([openPanel runModal] == NSModalResponseOK)
+		[ProVocBackgroundStyle setCustomBackgroundCompositionPath:[[openPanel URL] path]];
 	[self didChangeValueForKey:@"backgroundStyleNames"];
 	[self didChangeValueForKey:@"indexOfSelectedBackgroundStyle"];
 }
