@@ -1605,13 +1605,13 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(IBAction)cancelInputPanel:(id)inSender
 {
-    [mMainWindow endSheet:mInputPanel returnCode:NSCancelButton];
+    [mMainWindow endSheet:mInputPanel returnCode:NSModalResponseCancel];
     [mInputPanel orderOut:self];
 }
 
 -(IBAction)okInputPanel:(id)inSender
 {
-    [mMainWindow endSheet:mInputPanel returnCode:NSOKButton];
+    [mMainWindow endSheet:mInputPanel returnCode:NSModalResponseOK];
     [mInputPanel orderOut:self];
 }
 

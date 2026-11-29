@@ -144,7 +144,7 @@
 {
 	NSImage *image = [NSImage imageNamed:inPlaying ? @"SpeakerOn" : @"SpeakerOff"];
 	NSRect rect = [self rectForSpeakerIconAtIndex:inIndex];
-	[image drawWithBottomLeftAtPoint:NSMakePoint(NSMinX(rect), NSMaxY(rect)) operation:NSCompositeSourceOver fraction:1.0];
+	[image drawWithBottomLeftAtPoint:NSMakePoint(NSMinX(rect), NSMaxY(rect)) operation:NSCompositingOperationSourceOver fraction:1.0];
 }
 
 -(void)drawString:(NSString *)inString atIndex:(int)inIndex

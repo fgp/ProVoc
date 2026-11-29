@@ -9,6 +9,7 @@
 #import "ArchiverExtensions.h"
 #import "ProVocCardsView.h"
 #import "ProVocWord.h"
+#import "ProVocPage.h"
 #import "ProVocPreferences.h"
 #import "ProVocInspector.h"
 #import "ProVocTester.h"

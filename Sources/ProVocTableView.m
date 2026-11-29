@@ -91,9 +91,9 @@
 	newSize.height += 2 * margin.height;
 	NSImage *newImage = [[[NSImage alloc] initWithSize:newSize] autorelease];
 	[newImage lockFocus];
-	[image drawWithBottomLeftAtPoint:NSMakePoint(margin.width, margin.height) operation:NSCompositeSourceOver fraction:1.0];
+	[image drawWithBottomLeftAtPoint:NSMakePoint(margin.width, margin.height) operation:NSCompositingOperationSourceOver fraction:1.0];
 	NSPoint pt = NSMakePoint(0.5 * newSize.width - inDragImageOffset->x, 0.5 * newSize.height - inDragImageOffset->y);
-	[badge drawWithBottomLeftAtPoint:pt operation:NSCompositeSourceOver fraction:1.0];
+	[badge drawWithBottomLeftAtPoint:pt operation:NSCompositingOperationSourceOver fraction:1.0];
 	[newImage unlockFocus];
 	return newImage;
 }

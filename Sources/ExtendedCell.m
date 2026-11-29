@@ -112,13 +112,13 @@ static NSImage *sRankPatternImage = nil;
 	}
 	if ([icon length] > 0) {
 		image = [NSImage imageNamed:icon];
-		[image drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
+		[image drawWithBottomLeftAtPoint:origin operation:NSCompositingOperationSourceOver fraction:1.0];
 	}
 	
 	NSMutableString *message = [NSMutableString string];
-	[[NSImage imageNamed:@"Question"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
+	[[NSImage imageNamed:@"Question"] drawWithBottomLeftAtPoint:origin operation:NSCompositingOperationSourceOver fraction:1.0];
 	if ([parameters[@"testMCQ"] boolValue]) {
-		[[NSImage imageNamed:@"MCQ"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
+		[[NSImage imageNamed:@"MCQ"] drawWithBottomLeftAtPoint:origin operation:NSCompositingOperationSourceOver fraction:1.0];
 		int choices = [parameters[@"testMCQNumber"] intValue];
 		if ([parameters[@"imageMCQ"] boolValue]) {
 			if ([parameters[@"delayedMCQ"] boolValue])
@@ -139,7 +139,7 @@ static NSImage *sRankPatternImage = nil;
 			break;
 		case 1:
 			[message appendString:NSLocalizedString(@"Continuous mode. ", @"")];
-			[[NSImage imageNamed:@"Continuous"] drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:1.0];
+			[[NSImage imageNamed:@"Continuous"] drawWithBottomLeftAtPoint:origin operation:NSCompositingOperationSourceOver fraction:1.0];
 			break;
 		case 2:
 			[message appendString:NSLocalizedString(@"Until learned. ", @"")];
@@ -197,7 +197,9 @@ static NSImage *sRankPatternImage = nil;
 			for (label = 0; label <= 9; label++)
 				if ([labelsToTest containsIndex:label]) {
 					NSImage *image = label == 0 ? [NSImage imageNamed:@"flagged"] : [ProVocDocument imageForLabel:label - 1];
-					[image drawWithBottomLeftAtPoint:origin operation:NSCompositeSourceOver fraction:fraction];
+					// Was "fraction:fraction", which silently referred to the Carbon Script Manager constant
+					// fraction (0xDA) and was clamped to fully opaque
+					[image drawWithBottomLeftAtPoint:origin operation:NSCompositingOperationSourceOver fraction:1.0];
 					origin.x += [image size].width;
 				}
 			origin.x += 4;
