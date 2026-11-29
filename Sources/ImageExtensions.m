@@ -44,7 +44,7 @@
 					NSParagraphStyleAttributeName: paragraphStyle};
 		string = [[NSMutableAttributedString alloc] initWithString:@"?" attributes:attributes];
 	}
-	[string replaceCharactersInRange:NSMakeRange(0, [string length]) withString:[NSString stringWithFormat:@"%i", inNumber]];
+	[string replaceCharactersInRange:NSMakeRange(0, [string length]) withString:[NSString stringWithFormat:@"%li", (long)inNumber]];
 	NSSize size = [string size];
 	int verticalInset = 4;
 	size.width += 7;

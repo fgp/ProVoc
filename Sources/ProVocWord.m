@@ -124,7 +124,7 @@
 
 -(void)setLabel:(NSInteger)inLabel
 {
-    mLabel = inLabel;
+    mLabel = (int)inLabel;
 }
 
 -(NSString *)sourceWord

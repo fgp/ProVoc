@@ -97,7 +97,7 @@
 {
     id dataSource = [self dataSource];
     NSMutableArray *array = [NSMutableArray array];
-    int i, n = [dataSource outlineView:self numberOfChildrenOfItem:inItem];
+    NSInteger i, n = [dataSource outlineView:self numberOfChildrenOfItem:inItem];
     for (i = 0; i < n; i++) {
         id item = [dataSource outlineView:self child:i ofItem:inItem];
         BOOL expanded = [self isItemExpanded:item];
@@ -119,7 +119,7 @@
 -(void)setExpandedState:(id)inState ofItem:(id)inItem
 {
     id dataSource = [self dataSource];
-    int i, n = [dataSource outlineView:self numberOfChildrenOfItem:inItem];
+    NSInteger i, n = [dataSource outlineView:self numberOfChildrenOfItem:inItem];
     NSEnumerator *enumerator = [inState objectEnumerator];
     id state;
     for (i = 0; i < n; i++) {

@@ -89,7 +89,7 @@
 {
 	NSArray *translations;
 	if ([ProVocDocument currentDocument])
-		if (translations = [self translationsOfString:inString withDocument:[ProVocDocument currentDocument]])
+		if ((translations = [self translationsOfString:inString withDocument:[ProVocDocument currentDocument]]))
 			return translations;
 		
 	NSMutableArray *documentPaths = [NSMutableArray array];
@@ -99,7 +99,7 @@
 		if ([document fileName])
 			[documentPaths addObject:[document fileName]];
 		if (document != [ProVocDocument currentDocument] && [document isKindOfClass:[ProVocDocument class]])
-			if (translations = [self translationsOfString:inString withDocument:document])
+			if ((translations = [self translationsOfString:inString withDocument:document]))
 				return translations;
 	}
 				
@@ -109,7 +109,7 @@
 		NSString *path = [url path];
 		if (![documentPaths containsObject:path]) {
 			[documentPaths addObject:path];
-			if (translations = [self translationsOfString:inString withDocumentAtPath:path])
+			if ((translations = [self translationsOfString:inString withDocumentAtPath:path]))
 				return translations;
 		}
 	}
@@ -121,7 +121,7 @@
 	while (path = [enumerator nextObject])
 		if (![documentPaths containsObject:path]) {
 			[documentPaths addObject:path];
-			if (translations = [self translationsOfString:inString withDocumentAtPath:path])
+			if ((translations = [self translationsOfString:inString withDocumentAtPath:path]))
 				return translations;
 		}
 	return nil;

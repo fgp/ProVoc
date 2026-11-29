@@ -124,11 +124,11 @@
 	BOOL startsWithSymbol = ![[NSCharacterSet letterCharacterSet] characterIsMember:[inWord characterAtIndex:0]];
 	BOOL endsWithSymbol = ![[NSCharacterSet letterCharacterSet] characterIsMember:[inWord characterAtIndex:[inWord length] - 1]];
 	BOOL deleted = NO;
-	unsigned start = 0;
+	NSUInteger start = 0;
 	NSRange range;
 	NSCharacterSet *whitespace = [NSCharacterSet whitespaceCharacterSet];
 	while ((range = [self rangeOfString:inWord options:NSCaseInsensitiveSearch range:NSMakeRange(start, [self length] - start)]).location != NSNotFound) {
-		unsigned maxRange = NSMaxRange(range);
+		NSUInteger maxRange = NSMaxRange(range);
 		if ((range.location == 0 || startsWithSymbol || ![[NSCharacterSet letterCharacterSet] characterIsMember:[self characterAtIndex:range.location - 1]])
 				&& (maxRange >= [self length] || endsWithSymbol || ![[NSCharacterSet letterCharacterSet] characterIsMember:[self characterAtIndex:maxRange]])
 				&& ([self rangeOfCharacterFromSet:whitespace options:0 range:NSMakeRange(0, range.location)].location != NSNotFound
@@ -177,7 +177,7 @@
 		if (close.location == NSNotFound)
 			break;
 			
-		unsigned last = NSMaxRange(close);
+		NSUInteger last = NSMaxRange(close);
 		NSRange range = NSMakeRange(open.location, last - open.location);
 		NSCharacterSet *whitespace = [NSCharacterSet whitespaceCharacterSet];
 		if ((open.location == 0 || [whitespace characterIsMember:[self characterAtIndex:open.location - 1]])

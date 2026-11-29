@@ -46,7 +46,8 @@
 -(id)indexIdentifier
 {
 	if (mParent) {
-		NSUInteger index = [[mParent children] indexOfObjectIdenticalTo:self];
+		// Duck typing: the SDK assumes children of an NSXMLNode, but ours holds ProVocSource objects.
+		NSUInteger index = [[mParent children] indexOfObjectIdenticalTo:(id)self];
 		return [[mParent indexIdentifier] arrayByAddingObject:@(index)];
 	} else
 		return @[];

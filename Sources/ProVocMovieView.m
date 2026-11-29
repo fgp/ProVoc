@@ -44,9 +44,9 @@ static BOOL sRunningFullscreen = NO;
 -(float)preferredWidthForHeight:(float)inHeight
 {
 	float width = 0;
-    NSSize imageSize = CGSizeZero; //[[self movie] imageSize];
     /*
      * TODO: Depends on QTKit
+    NSSize imageSize = [[self movie] imageSize];
 	if (!NSEqualSizes(imageSize, NSZeroSize))
 		width = MIN(imageSize.width, (inHeight - [self controllerBarHeight]) / imageSize.height * imageSize.width);
      */

@@ -30,7 +30,7 @@
 #define PVLabelTitle @"Title"
 #define PVLabelColorData @"ColorData"
 
-@interface ProVocPreferences : NSWindowController
+@interface ProVocPreferences : NSWindowController <NSTableViewDataSource, NSToolbarDelegate>
 {
 	IBOutlet NSView *mGeneralView;
 	IBOutlet NSView *mLanguageView;

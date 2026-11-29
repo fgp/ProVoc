@@ -29,14 +29,14 @@
 -(NSArray *)searchFiles
 {
 	[self performSelector:@selector(startQuery:) withObject:nil afterDelay:0.0 inModes:@[NSModalPanelRunLoopMode]];
-	int returnCode = [NSApp runModalForWindow:[self window]];
+	int returnCode = (int)[NSApp runModalForWindow:[self window]];
 	[NSObject cancelPreviousPerformRequestsWithTarget:self];
 	[mQuery stopQuery];
 	[[self window] orderOut:nil];
 	if (returnCode == NSCancelButton)
 		return nil;
 	else {
-		int i, n = [mQuery resultCount];
+		NSUInteger i, n = [mQuery resultCount];
 		NSMutableArray *array = [NSMutableArray arrayWithCapacity:n];
 		for (i = 0; i < n; i++)
 			[array addObject:[[mQuery resultAtIndex:i] valueForAttribute:(id)kMDItemPath]];

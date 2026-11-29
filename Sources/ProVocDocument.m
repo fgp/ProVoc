@@ -1224,7 +1224,7 @@ static NSInteger sNewWordLabel = 0;
 
 -(void)setSpotlightSearch:(NSString *)inSearchString
 {
-	const int categories = 3;
+	enum { categories = 3 };
 	int category;
 	BOOL searchCategory[categories];
 	for (category = 0; category < categories; category++) {

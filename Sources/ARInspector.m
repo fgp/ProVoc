@@ -301,7 +301,7 @@ static NSRect ARFrameConstrainedToVisibleFrame(NSRect inFrame, NSScreen *inScree
 				deltaHeight *= -1;
 		} else
 			mask = NSViewMaxYMargin;
-		[info[kContainerView] setAutoresizingMask:mask | NSViewWidthSizable];
+		[(NSView *)info[kContainerView] setAutoresizingMask:mask | NSViewWidthSizable];
 	}
 
 	[self increaseHeightBy:deltaHeight animate:YES];

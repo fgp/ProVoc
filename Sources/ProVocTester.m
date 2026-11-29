@@ -286,7 +286,7 @@ static NSMutableArray *sCurrentTesters = nil;
 
         mWordsArray = [[NSMutableArray alloc] init];
 
-        mMaxRetryCount = [inDocument numberOfRetries];
+        mMaxRetryCount = (int)[inDocument numberOfRetries];
 
 		NSMenu *menu = [[NSMenu alloc] initWithTitle:@""];
 		NSMenu *allMarksMenu = [[NSMenu alloc] initWithTitle:@""];
@@ -405,7 +405,7 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 	[mWordsArray setArray:[mWordsArray shuffledArray]];
 	ProVocWord *previous = nil;
 	ProVocWord *word = nil;
-	int i, n = [mWordsArray count];
+	NSUInteger i, n = [mWordsArray count];
 	for (i = 0; i < n; i++) {
 		previous = word;
 		word = [mWordsArray[i] word];
@@ -457,8 +457,9 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 				if ([questionSynonyms count] > 1) {
 					NSEnumerator *enumerator = [questionSynonyms objectEnumerator];
 					NSString *synonym;
-					while (synonym = [enumerator nextObject]) {
-						ProVocWord *newWord = [[ProVocSynonymWord alloc] initWithWord:word];
+					while ((synonym = [enumerator nextObject])) {
+						// Duck typing: ProVocSynonymWord stands in for ProVocWord.
+						ProVocWord *newWord = (ProVocWord *)[[ProVocSynonymWord alloc] initWithWord:word];
 						if (!direction)
 							[newWord setSourceWord:synonym];
 						else
@@ -507,7 +508,7 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
     
 	[self willChangeValueForKey:@"progress"];
 	[self willChangeValueForKey:@"difficulty"];
-    mTestWordMax = [mWordsArray count];
+    mTestWordMax = (int)[mWordsArray count];
     mTestWordCurrent = 0;
 	[self didChangeValueForKey:@"progress"];
 	[self didChangeValueForKey:@"difficulty"];
@@ -686,7 +687,7 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 								otherButton:NSLocalizedString(@"Timer Did Elapse Discard Button", @"")
 								informativeTextWithFormat:NSLocalizedString(@"Timer Did Elapse Message", @"")];
 	[[alert window] setLevel:NSStatusWindowLevel];
-	int result = [alert runModal];
+	NSInteger result = [alert runModal];
 	switch (result) {
 		case NSAlertDefaultReturn:
 			[self finishTest];
@@ -705,7 +706,7 @@ NSInteger SORT_BY_NUMBER(id left, id right, void *info)
 
 -(IBAction)setLabel:(id)inSender
 {
-	int label = [inSender tag];
+	NSInteger label = [inSender tag];
 	[self willChangeValueForKey:@"labelIndex"];
 	[mCurrentWord setLabel:label];
 	[self didChangeValueForKey:@"labelIndex"];
@@ -824,7 +825,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		[self prepareTestProbabilities];
 		
 		float Total = 0;
-		int i, nb = [mWordsArray count];
+		int i, nb = (int)[mWordsArray count];
 		for (i = 0; i < nb; i++)
 			if (i != mIndexOfLastWord)
 				Total += [self testProbabilyForWordAtIndex:i];
@@ -1040,7 +1041,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	else {
 		NSWindow *testPanel = [self testPanel];
 		[testPanel setLevel:NSFloatingWindowLevel + 2];
-		int returnCode = [NSApp runModalForWindow:testPanel];
+		int returnCode = (int)[NSApp runModalForWindow:testPanel];
 		[self testPanelEnded:[self testPanel] returnCode:returnCode contextInfo:nil];
 	}
 	[self savePanelLayout];
@@ -1372,7 +1373,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 -(NSMutableDictionary *)infoForLearnedWord:(id)inWord
 {
 	if (!mLearnedWords) {
-		int n = [mWordsArray count];
+		NSUInteger n = [mWordsArray count];
 		mLearnedWords = [[NSMutableArray alloc] initWithCapacity:n];
 		mLearnedWordsInfo = [[NSMutableArray alloc] initWithCapacity:n];
 	}
@@ -1408,7 +1409,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(int)indexForRepetitionCount:(int)inCount
 {
-	return [[NSUserDefaults standardUserDefaults] integerForKey:PVLearnedDistractInterval] * inCount;
+	return (int)([[NSUserDefaults standardUserDefaults] integerForKey:PVLearnedDistractInterval] * inCount);
 }
 
 -(int)indexForRepetition:(int *)outRepetition ofWord:(id)inWord
@@ -1467,14 +1468,14 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[inWord incrementRight];
 	[mCorrectlyAnswered addObject:inWord];
 	if (mMode == 2) {
-		int consecutiveRepetitions = [[NSUserDefaults standardUserDefaults] integerForKey:PVLearnedConsecutiveRepetitions];
+		NSInteger consecutiveRepetitions = [[NSUserDefaults standardUserDefaults] integerForKey:PVLearnedConsecutiveRepetitions];
 		if (consecutiveRepetitions > 1) {
 			NSMutableDictionary *info = [self infoForLearnedWord:inWord];
 			info[@"RepetitionOffset"] = @([self peekRepetitionOfWord:inWord]);
 			int consecutiveCorrectAnswers = [info[@"ConsecutiveCorrectAnswers"] intValue] + 1;
 			info[@"ConsecutiveCorrectAnswers"] = @(consecutiveCorrectAnswers);
 			if (consecutiveCorrectAnswers < consecutiveRepetitions && [mWordsArray count] > 0) {
-				int index = MIN([self indexForRepetitionCount:1] + rand() % 5, [mWordsArray count]);
+				NSUInteger index = MIN([self indexForRepetitionCount:1] + rand() % 5, [mWordsArray count]);
 				[mWordsArray insertObject:inWord atIndex:index];
 				mTestWordCurrent--;
 			}
@@ -1544,7 +1545,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 			else if (mMode == 1)
 				[self indexForRepetition:&repetition ofWord:mCurrentWord];
 			else if (mMode == 2) {
-				int index = MIN([self indexForRepetition:&repetition ofWord:mCurrentWord], [mWordsArray count]);
+				NSUInteger index = MIN([self indexForRepetition:&repetition ofWord:mCurrentWord], [mWordsArray count]);
 				[mWordsArray insertObject:mCurrentWord atIndex:index];
 				mTestWordCurrent--;
 			}
@@ -1624,10 +1625,10 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		NSEnumerator *answerEnumerator = [answerSynonyms objectEnumerator];
 		NSString *answer;
 		while (answer = [answerEnumerator nextObject])
-			hintLength = MAX(hintLength, [[solution commonPrefixWithString:answer options:NSLiteralSearch | NSCaseInsensitiveSearch] length]);
+			hintLength = (int)MAX(hintLength, [[solution commonPrefixWithString:answer options:NSLiteralSearch | NSCaseInsensitiveSearch] length]);
 		while (hintLength < [solution length] && [[NSCharacterSet whitespaceCharacterSet] characterIsMember:[solution characterAtIndex:hintLength]])
 			hintLength++;
-		hintLength = MIN([solution length], hintLength + 1);
+		hintLength = (int)MIN([solution length], hintLength + 1);
 		maxHintLength = MAX(maxHintLength, hintLength);
 		[hints addObject:[solution substringToIndex:hintLength]];
 	}
@@ -1800,7 +1801,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[mResultPanel orderOut:self];
     if (returnCode == OK) {
 		if ([[NSUserDefaults standardUserDefaults] boolForKey:PVMarkWrongWords]) {
-			int label = [[NSUserDefaults standardUserDefaults] integerForKey:PVLabelForWrongWords] - 1;
+			NSInteger label = [[NSUserDefaults standardUserDefaults] integerForKey:PVLabelForWrongWords] - 1;
 			NSEnumerator *enumerator = [mWrongWordsArray objectEnumerator];
 			ProVocWord *word;
 			while (word = [enumerator nextObject])
@@ -1842,7 +1843,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		[NSApp beginSheet:mResultPanel modalForWindow:[self modalWindow] modalDelegate:self
 						didEndSelector:@selector(resultPanelEnded:returnCode:contextInfo:) contextInfo:NULL];
 	else {
-		int returnCode = [NSApp runModalForWindow:mResultPanel];
+		int returnCode = (int)[NSApp runModalForWindow:mResultPanel];
 		[self resultPanelEnded:mResultPanel returnCode:returnCode contextInfo:nil];
 	}
 }
@@ -1851,10 +1852,10 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 {
 	[mResultView removeResults];
 	if (mMode == 0) {
-		[mResultView addResult:NSLocalizedString(@"Result Correct Title", @"") value:mTestWordMax - [mWrongWordsArray count] - [mUntestedWords count] color:[NSColor greenColor]];
-		[mResultView addResult:NSLocalizedString(@"Result Wrong Title", @"") value:[mWrongWordsArray count] color:[NSColor redColor]];
+		[mResultView addResult:NSLocalizedString(@"Result Correct Title", @"") value:(int)(mTestWordMax - [mWrongWordsArray count] - [mUntestedWords count]) color:[NSColor greenColor]];
+		[mResultView addResult:NSLocalizedString(@"Result Wrong Title", @"") value:(int)[mWrongWordsArray count] color:[NSColor redColor]];
 		if (mUntestedWords) {
-			[mResultView addResult:NSLocalizedString(@"Result Ignored Title", @"") value:[mUntestedWords count] color:[NSColor colorWithCalibratedWhite:0.85 alpha:0.5]];
+			[mResultView addResult:NSLocalizedString(@"Result Ignored Title", @"") value:(int)[mUntestedWords count] color:[NSColor colorWithCalibratedWhite:0.85 alpha:0.5]];
 			[mWrongWordsArray addObjectsFromArray:mUntestedWords];
 			[mUntestedWords release];
 			mUntestedWords = nil;
@@ -1869,7 +1870,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		i = 0;
 		int totalWrong = 0;
 		while (repetition = [enumerator nextObject]) {
-			int n = [repetition count];
+			NSUInteger n = [repetition count];
 			totalWrong += n;
 			wrongs[MIN(i++, MAX_HISTORY_REPETITION - 1)] += n;
 			[mWrongWordsArray addObjectsFromArray:[repetition allObjects]];
@@ -1882,15 +1883,15 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 		[allWrongWords removeObjectsInArray:correctlyAnswered];
 		[mWrongWordsArray setArray:allWrongWords];
 		
-		int correct = [correctlyAnswered count];
-		int ignored = mTestWordMax - totalWrong - [correctlyAnswered count];
+		NSUInteger correct = [correctlyAnswered count];
+		NSInteger ignored = mTestWordMax - totalWrong - [correctlyAnswered count];
 		
-		[mResultView addResult:NSLocalizedString(@"Result Correct Title", @"") value:correct color:[ProVocHistory colorForRepetition:0]];
+		[mResultView addResult:NSLocalizedString(@"Result Correct Title", @"") value:(int)correct color:[ProVocHistory colorForRepetition:0]];
 		[mResultView addResult:NSLocalizedString(@"Result Wrong Once Title", @"") value:wrongs[0] color:[ProVocHistory colorForRepetition:1]];
 		[mResultView addResult:NSLocalizedString(@"Result Wrong Twice Title", @"") value:wrongs[1] color:[ProVocHistory colorForRepetition:2]];
 		[mResultView addResult:NSLocalizedString(@"Result Wrong 3+ Title", @"") value:wrongs[2] color:[ProVocHistory colorForRepetition:3]];
 		if (ignored > 0)
-			[mResultView addResult:NSLocalizedString(@"Result Ignored Title", @"") value:ignored color:[NSColor colorWithCalibratedWhite:0.85 alpha:0.5]];
+			[mResultView addResult:NSLocalizedString(@"Result Ignored Title", @"") value:(int)ignored color:[NSColor colorWithCalibratedWhite:0.85 alpha:0.5]];
 	}
 
 	[self willChangeValueForKey:@"canRepeatWrongWords"];
@@ -1927,7 +1928,7 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 
 -(id)maxNoteIndex
 {
-	return [NSNumber numberWithUnsignedInt:MAX(1, [mNoteWords count]) - 1];
+	return [NSNumber numberWithUnsignedInt:(unsigned int)(MAX(1, [mNoteWords count]) - 1)];
 }
 
 -(NSArray *)noteWords
@@ -2294,8 +2295,8 @@ static float sMinDifficulty, sDifficultyFactor, sDifficultyTemperature;
 	[history setMode:mMode];
 	int i;
 	for (i = 0; i <= MAX_HISTORY_REPETITION; i++) {
-		int count = [mHistory[i] count];
-		[history setNumber:count ofRepetition:i];
+		NSUInteger count = [mHistory[i] count];
+		[history setNumber:(int)count ofRepetition:i];
 	}
 	if ([history total] > 0) {
 		if (mReplaceLastHistory) {

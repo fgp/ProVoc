@@ -292,8 +292,8 @@
 {
 	NSUInteger i, n = [mAnswers count];
 	for (i = 0; i < n; i++)
-		if (NSPointInRect(inPoint, [self rectForChoiceAtIndex:i]))
-			return i;
+		if (NSPointInRect(inPoint, [self rectForChoiceAtIndex:(int)i]))
+			return (int)i;
 	return -1;
 }
 
@@ -308,7 +308,7 @@
 -(void)selectIndex:(int)inIndex playSound:(BOOL)inPlaySound
 {
 	BOOL soundPlayed = NO;
-	NSUInteger index = MAX(0, MIN([mAnswers count] - 1, inIndex));
+	int index = (int)MAX(0, MIN([mAnswers count] - 1, inIndex));
 	if (mSelectedIndex != index && [self canSelectIndex:index]) {
 		if (mSelectedIndex >= 0)
 			[self setNeedsDisplayInRect:[self rectForChoiceAtIndex:mSelectedIndex]];
@@ -363,14 +363,14 @@
 -(void)moveUp:(id)inSender
 {
 	if (mSelectedIndex < 0)
-		[self selectIndex:[mAnswers count]];
+		[self selectIndex:(int)[mAnswers count]];
 	else
 		[self moveRow:-1];
 }
 
 -(void)moveLeft:(id)inSender
 {
-	[self selectIndex:mSelectedIndex < 0 ? [mAnswers count] : mSelectedIndex - 1];
+	[self selectIndex:mSelectedIndex < 0 ? (int)[mAnswers count] : mSelectedIndex - 1];
 }
 
 -(void)moveDown:(id)inSender
@@ -479,7 +479,7 @@
 {
 	[mAnswers release];
 	mAnswers = [inAnswers retain];
-	mSolutionIndex = [mAnswers indexOfObjectIdenticalTo:inSolution];
+	mSolutionIndex = (int)[mAnswers indexOfObjectIdenticalTo:inSolution];
 	mSelectedIndex = -1;
 	mShowSolution = NO;
 	

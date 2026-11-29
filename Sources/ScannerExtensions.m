@@ -12,7 +12,7 @@
 
 -(BOOL)scanLineOfTabSeparatedWords:(NSArray **)outWords
 {
-	unsigned location = [self scanLocation];
+	NSUInteger location = [self scanLocation];
 	NSCharacterSet *skip = [self charactersToBeSkipped];
 
 	NSMutableArray *words = nil;
@@ -20,7 +20,7 @@
 	
 	NSString *word;
 	while (![self isAtEnd]) {
-		unsigned lastLocation = [self scanLocation];
+		NSUInteger lastLocation = [self scanLocation];
 		if (![self scanUpToCharactersFromSet:[NSCharacterSet tabAndNewlineCharacterSet] intoString:&word])
 			word = @"";
 		if (!words)
@@ -58,7 +58,7 @@ error:
 	} else
 		[string setString:@""];
 		
-	unsigned location = [self scanLocation];
+	NSUInteger location = [self scanLocation];
 	NSCharacterSet *skip = [self charactersToBeSkipped];
 
 	if (![self scanString:@"\"" intoString:nil])
@@ -69,7 +69,7 @@ error:
 		[self scanUpToCharactersFromSet:set intoString:&part];
 		[string appendString:part];
 		if ([self scanString:backslash intoString:nil]) {
-			unsigned location = [self scanLocation];
+			NSUInteger location = [self scanLocation];
 			if (location >= [[self string] length])
 				goto error;
 			[string appendFormat:@"%C", [[self string] characterAtIndex:location]];
@@ -98,7 +98,7 @@ error:
 	else
 		[array removeAllObjects];
 		
-	unsigned location = [self scanLocation];
+	NSUInteger location = [self scanLocation];
 	NSCharacterSet *skip = [self charactersToBeSkipped];
 	
 	NSString *word;
@@ -126,7 +126,7 @@ error:
 
 -(BOOL)scanCharacter:(unichar *)outChar fromSet:(NSCharacterSet *)inCharacterSet
 {
-	unsigned location = [self scanLocation];
+	NSUInteger location = [self scanLocation];
 	NSCharacterSet *skip = [self charactersToBeSkipped];
 
 	if ([self isAtEnd])
@@ -150,7 +150,7 @@ error:
 
 -(BOOL)scanHexLongLong:(long long *)outValue
 {
-	unsigned location = [self scanLocation];
+	NSUInteger location = [self scanLocation];
 	NSCharacterSet *skip = [self charactersToBeSkipped];
 
 	if ([self isAtEnd])

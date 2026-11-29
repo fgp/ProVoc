@@ -50,7 +50,7 @@
 
 @end
 
-@interface ProVocSpokenTextSound : NSObject {
+@interface ProVocSpokenTextSound : NSObject <NSSpeechSynthesizerDelegate> {
 	NSString *mString;
 	NSSpeechSynthesizer *mSpeechSynthesizer;
 	id mDelegate;
@@ -108,7 +108,7 @@
 	int columns = 1;
 	mImageMCQ = [inParameters[@"imageMCQ"] boolValue];
 	if (mImageMCQ) {
-		int n = [self maxNumberOfChoices];
+		NSInteger n = [self maxNumberOfChoices];
 		if (n <= 4)
 			columns = 2;
 		else if (n <= 9)
@@ -231,7 +231,7 @@
 
 -(int)numberOfChoices
 {
-	return MIN([[self possibleAnswers] count], mNumberOfChoices);
+	return (int)MIN([[self possibleAnswers] count], mNumberOfChoices);
 }
 
 -(ProVocMCQView *)MCQView
@@ -253,7 +253,7 @@
 	
 	NSSet *preferredAnswerSet = (mDirection ? mLabeledSources : mLabeledTargets)[@([mCurrentWord label])];
 	NSArray *preferredAnswers = [[preferredAnswerSet allObjects] shuffledArray];
-	int i, n = [preferredAnswers count];
+	NSUInteger i, n = [preferredAnswers count];
 	for (i = 0; i < n && [answers count] < [self numberOfChoices]; i++) {
 		NSString *answer = preferredAnswers[i];
 		if (![answers containsObject:answer])
@@ -394,7 +394,8 @@
 	NSString *string = [self stringForAnswer:inAnswer];
 	if (mUseSpeechSynthesizer && [string length] > 0 &&
 			[self canSpeakLanguage:[self currentDirection] ? [mProVocDocument sourceLanguage] : [mProVocDocument targetLanguage]])
-		return [[[ProVocSpokenTextSound alloc] initWithString:string voice:mVoiceIdentifier] autorelease];
+		// Duck typing: ProVocSpokenTextSound mimics the NSSound interface used by callers.
+		return (NSSound *)[[[ProVocSpokenTextSound alloc] initWithString:string voice:mVoiceIdentifier] autorelease];
 	return nil;
 }
 

@@ -17,7 +17,7 @@
 
 @class ProVocImageView, ProVocMovieView;
 
-@interface ProVocInspector : ARInspector<NSWindowDelegate> {
+@interface ProVocInspector : ARInspector<NSWindowDelegate, NSSoundDelegate> {
 	IBOutlet NSView *mTextView;
 	IBOutlet NSView *mAudioView;
 	IBOutlet NSView *mImageView;

@@ -129,7 +129,7 @@
 {
 	NSPoint point = [[self tableView] convertPoint:[inEvent locationInWindow] fromView:nil];
 	point.y = 0;
-	mCurrentColumnIndex = [[self tableView] columnAtPoint:point];
+	mCurrentColumnIndex = (int)[[self tableView] columnAtPoint:point];
 	return [super menuForEvent:inEvent];
 }
 

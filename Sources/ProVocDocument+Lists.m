@@ -553,7 +553,7 @@ static NSArray *sDraggedItems = nil;
 			[self willChangePresets];
 			NSArray *rows = [NSKeyedUnarchiver unarchiveObjectWithData:data];
 			int from = [rows[0] intValue];
-			int to = inRow;
+			NSInteger to = inRow;
 			if (to > from)
 				to--;
 			id preset = [[mPresets[from] retain] autorelease];

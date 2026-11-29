@@ -172,7 +172,7 @@
     description[PVPunctuationSensitive] = @YES;
     description[PVSpaceSensitive] = @YES;
 	[self addLanguage:description];
-	int row = [mLanguageTableView numberOfRows] - 1;
+	NSInteger row = [mLanguageTableView numberOfRows] - 1;
     [mLanguageTableView selectRow:row byExtendingSelection:NO];
 	[mLanguageTableView scrollRowToVisible:row];
 	[mLanguageTableView editColumn:0 row:row withEvent:nil select:YES];
@@ -193,7 +193,7 @@
 - (int)numberOfRowsInTableView:(NSTableView *)aTableView
 {
     if(aTableView == mLanguageTableView)
-        return [[self languages] count];
+        return (int)[[self languages] count];
     return 0;
 }
 
@@ -319,7 +319,7 @@
 
 -(void)selectPreferences:(id)inSender
 {
-	[self selectPaneAtIndex:[mPaneLabels indexOfObject:[inSender itemIdentifier]]];
+	[self selectPaneAtIndex:(unsigned int)[mPaneLabels indexOfObject:[inSender itemIdentifier]]];
 }
 
 @end
@@ -329,15 +329,12 @@
 -(NSMutableDictionary *)mutableArrayForLabels
 {
 	id labels = [[NSUserDefaults standardUserDefaults] objectForKey:PVLabels];
-	if (YES || ![labels isKindOfClass:[NSMutableArray class]])
-		labels = [[labels mutableCopy] autorelease];
+	labels = [[labels mutableCopy] autorelease];
 	int i;
 	for (i = 0; i < [labels count]; i++) {
 		id label = labels[i];
-		if (YES || ![label isKindOfClass:[NSMutableDictionary class]]) {
-			label = [[label mutableCopy] autorelease];
-			labels[i] = label;
-		}
+		label = [[label mutableCopy] autorelease];
+		labels[i] = label;
 	}
 	return labels;
 }
@@ -364,7 +361,7 @@
 {
 	int index = [[inKey substringFromIndex:[inKey length] - 1] intValue] - 1;
 	NSArray *labels = [[NSUserDefaults standardUserDefaults] objectForKey:PVLabels];
-	index = MIN([labels count] - 1, index);
+	index = (int)MIN([labels count] - 1, index);
 	if ([inKey hasPrefix:@"labelTitle"])
 		return labels[index][PVLabelTitle];
 	if ([inKey hasPrefix:@"labelColorData"])
@@ -455,14 +452,14 @@
 -(int)indexOfSelectedBackgroundStyle
 {
 	if ([ProVocBackgroundStyle customBackgroundCompositionPath])
-		return [[ProVocBackgroundStyle availableBackgroundStyleNames] count];
+		return (int)[[ProVocBackgroundStyle availableBackgroundStyleNames] count];
 	else
-		return [ProVocBackgroundStyle indexOfCurrentBackgroundStyle];
+		return (int)[ProVocBackgroundStyle indexOfCurrentBackgroundStyle];
 }
 
 -(void)setIndexOfSelectedBackgroundStyle:(int)inIndex
 {
-	int n = [[ProVocBackgroundStyle availableBackgroundStyleNames] count];
+	NSInteger n = [[ProVocBackgroundStyle availableBackgroundStyleNames] count];
 	if (inIndex < n) {
 		[self willChangeValueForKey:@"backgroundStyleNames"];
 		[ProVocBackgroundStyle setIndexOfCurrentBackgroundStyle:inIndex];

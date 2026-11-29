@@ -27,7 +27,7 @@ static BOOL sPlayPause;
 
 @end
 
-@interface SlideShowSoundGenerator : NSObject {
+@interface SlideShowSoundGenerator : NSObject <NSSoundDelegate> {
 	NSMutableArray *mSoundsToPlay;
 	NSSound *mCurrentSound;
 }
