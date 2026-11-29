@@ -148,11 +148,11 @@
 
 -(void)translate:(NSPasteboard *)inPasteboard userData:(NSString *)inUserData error:(NSString **)outError
 {
-    NSString *string = [inPasteboard stringForType:NSStringPboardType];
+    NSString *string = [inPasteboard stringForType:NSPasteboardTypeString];
 	if (!string)
-	    string = [inPasteboard stringForType:NSRTFDPboardType];
+	    string = [inPasteboard stringForType:NSPasteboardTypeRTFD];
 	if (!string)
-	    string = [inPasteboard stringForType:NSRTFPboardType];
+	    string = [inPasteboard stringForType:NSPasteboardTypeRTF];
 	
     if (!string) {
 		*outError = NSLocalizedString(@"Translation Service Invalid Pasteboard Error", @"");
@@ -164,8 +164,8 @@
 		*outError = NSLocalizedString(@"Translation Service No Translation Error", @"");
         return;
     }
-    [inPasteboard declareTypes:@[NSStringPboardType] owner:nil];
-    [inPasteboard setString:newString forType:NSStringPboardType];
+    [inPasteboard declareTypes:@[NSPasteboardTypeString] owner:nil];
+    [inPasteboard setString:newString forType:NSPasteboardTypeString];
 }
 
 @end

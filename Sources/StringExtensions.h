@@ -23,6 +23,21 @@
 
 @end
 
+@interface NSString (FileTypes)
+
+// Whether the file name has an extension of a type that NSImage / NSSound can load without filtering
+-(BOOL)isImageFileName;
+-(BOOL)isSoundFileName;
+
+@end
+
+@interface NSPasteboard (FileNames)
+
+// Paths of the file URLs on the pasteboard (replacement for NSFilenamesPboardType), nil if none
+-(NSArray *)filePaths;
+
+@end
+
 @interface NSMutableString (StringExtensions)
 
 -(void)removeAccents;

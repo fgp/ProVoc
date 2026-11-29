@@ -326,7 +326,7 @@
 
 	[self initializeColumns];
 	
-	[mWordTableView registerForDraggedTypes:@[ProVocSelfWordsType, ProVocWordsType, NSFilenamesPboardType]];
+	[mWordTableView registerForDraggedTypes:@[ProVocSelfWordsType, ProVocWordsType, NSPasteboardTypeFileURL]];
 	[mPageOutlineView registerForDraggedTypes:@[ProVocSelfSourcesType, ProVocSourcesType,
 																	ProVocSelfWordsType, ProVocWordsType]];
 	[mPresetTableView registerForDraggedTypes:@[PRESET_PBOARD_TYPE]];

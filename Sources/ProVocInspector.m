@@ -503,7 +503,7 @@ static NSArray *ContentTypesForFileTypes(NSArray *inFileTypes)
 -(IBAction)importImage:(id)inSender
 {
 	NSOpenPanel *openPanel = [NSOpenPanel openPanel];
-    [openPanel setAllowedContentTypes:ContentTypesForFileTypes([NSImage imageUnfilteredFileTypes])];
+    [openPanel setAllowedContentTypes:ContentTypesForFileTypes([NSImage imageUnfilteredTypes])];
     
 	if ([openPanel runModal] == NSModalResponseOK)
     {
@@ -1379,7 +1379,7 @@ static NSString *sTemporaryDirectory = nil;
 -(id)initWithFrame:(NSRect)inFrame
 {
 	if (self = [super initWithFrame:inFrame]) {
-		[self registerForDraggedTypes:@[NSFilenamesPboardType]];
+		[self registerForDraggedTypes:@[NSPasteboardTypeFileURL]];
 	}
 	return self;
 }
@@ -1454,7 +1454,7 @@ static NSString *sTemporaryDirectory = nil;
 -(NSDragOperation)draggingEntered:(id <NSDraggingInfo>)inSender
 {
 	NSDragOperation operation = NSDragOperationNone;
-	NSArray *files = [[inSender draggingPasteboard] propertyListForType:NSFilenamesPboardType];
+	NSArray *files = [[inSender draggingPasteboard] filePaths];
 	if ([files count] == 1) {
 		NSEnumerator *enumerator = [files reverseObjectEnumerator];
 		NSString *fileName;
@@ -1491,7 +1491,7 @@ static NSString *sTemporaryDirectory = nil;
 
 -(BOOL)performDragOperation:(id <NSDraggingInfo>)inSender
 {
-	NSEnumerator *enumerator = [[[inSender draggingPasteboard] propertyListForType:NSFilenamesPboardType] reverseObjectEnumerator];
+	NSEnumerator *enumerator = [[[inSender draggingPasteboard] filePaths] reverseObjectEnumerator];
 	NSString *fileName;
 	while (fileName = [enumerator nextObject])
 		if ([self canDropFile:fileName]) {
@@ -1552,7 +1552,7 @@ static NSString *sTemporaryDirectory = nil;
 
 -(BOOL)canDropFile:(NSString *)inFileName
 {
-	return [[NSImage imageUnfilteredFileTypes] containsObject:[inFileName pathExtension]];
+	return [inFileName isImageFileName];
 }
 
 -(void)dropFile:(NSString *)inFileName
@@ -1628,18 +1628,18 @@ static NSString *sTemporaryDirectory = nil;
 
 -(void)awakeFromNib
 {
-	[self registerForDraggedTypes:@[NSFilenamesPboardType]];
+	[self registerForDraggedTypes:@[NSPasteboardTypeFileURL]];
 }
 
 -(BOOL)canDropFile:(NSString *)inFileName
 {
-	return [[NSSound soundUnfilteredFileTypes] containsObject:[inFileName pathExtension]];
+	return [inFileName isSoundFileName];
 }
 
 -(NSDragOperation)draggingEntered:(id <NSDraggingInfo>)inSender
 {
 	NSDragOperation operation = NSDragOperationNone;
-	NSArray *files = [[inSender draggingPasteboard] propertyListForType:NSFilenamesPboardType];
+	NSArray *files = [[inSender draggingPasteboard] filePaths];
 	if ([mInspector canRecordAudio] && [files count] == 1) {
 		NSEnumerator *enumerator = [files reverseObjectEnumerator];
 		NSString *fileName;
@@ -1658,7 +1658,7 @@ static NSString *sTemporaryDirectory = nil;
 
 -(BOOL)performDragOperation:(id <NSDraggingInfo>)inSender
 {
-	NSEnumerator *enumerator = [[[inSender draggingPasteboard] propertyListForType:NSFilenamesPboardType] reverseObjectEnumerator];
+	NSEnumerator *enumerator = [[[inSender draggingPasteboard] filePaths] reverseObjectEnumerator];
 	NSString *fileName;
 	while (fileName = [enumerator nextObject])
 		if ([self canDropFile:fileName]) {

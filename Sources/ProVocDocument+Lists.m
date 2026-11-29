@@ -148,8 +148,8 @@ static NSArray *sDraggedItems = nil;
 
 -(void)pasteboard:(NSPasteboard *)inPasteboard provideDataForType:(NSString *)inType
 {
-	if ([inType isEqual:NSStringPboardType])
-		[inPasteboard setString:[self stringFromPages:[self selectedPages]] forType:NSStringPboardType];
+	if ([inType isEqual:NSPasteboardTypeString])
+		[inPasteboard setString:[self stringFromPages:[self selectedPages]] forType:NSPasteboardTypeString];
 }
 
 -(BOOL)outlineView:(NSOutlineView *)inOutlineView writeItems:(NSArray *)inItems toPasteboard:(NSPasteboard *)inPasteboard
@@ -158,7 +158,7 @@ static NSArray *sDraggedItems = nil;
 	[sDraggedItems release];
 	sDraggedItems = [items retain];
 		
-	[inPasteboard declareTypes:@[ProVocSelfSourcesType, ProVocSourcesType, NSStringPboardType] owner:self];
+	[inPasteboard declareTypes:@[ProVocSelfSourcesType, ProVocSourcesType, NSPasteboardTypeString] owner:self];
 	[self setSources:items inPasteboard:inPasteboard];
 	return YES;
 }
@@ -464,9 +464,9 @@ static NSArray *sDraggedItems = nil;
 		[sDraggedItems release];
 		sDraggedItems = [words retain];
 		
-		[inPasteboard declareTypes:@[ProVocSelfWordsType, ProVocWordsType, NSStringPboardType] owner:self];
+		[inPasteboard declareTypes:@[ProVocSelfWordsType, ProVocWordsType, NSPasteboardTypeString] owner:self];
 		[self setWords:words inPasteboard:inPasteboard];
-		[inPasteboard setString:[self stringFromWords:words] forType:NSStringPboardType];
+		[inPasteboard setString:[self stringFromWords:words] forType:NSPasteboardTypeString];
 
 		return YES;
 	} else
@@ -492,10 +492,9 @@ static NSArray *sDraggedItems = nil;
 		}
 			
 		NSArray *fileNames;
-		if (inOperation == NSTableViewDropOn && inRow < [mVisibleWords count] && (fileNames = [[inInfo draggingPasteboard] propertyListForType:NSFilenamesPboardType])) {
+		if (inOperation == NSTableViewDropOn && inRow < [mVisibleWords count] && (fileNames = [[inInfo draggingPasteboard] filePaths])) {
 			if ([fileNames count] == 1) {
-				NSString *fileType = [fileNames[0] pathExtension];
-				if ([[NSSound soundUnfilteredFileTypes] containsObject:fileType] || [[NSImage imageUnfilteredFileTypes] containsObject:fileType] || [NSApp hasQTKit] /* QTKit removed && [[QTMovie movieUnfilteredFileTypes] containsObject:fileType] */)
+				if ([fileNames[0] isSoundFileName] || [fileNames[0] isImageFileName] || [NSApp hasQTKit] /* QTKit removed && [[QTMovie movieUnfilteredFileTypes] containsObject:fileType] */)
 					return NSDragOperationCopy;
 			}
 		}
@@ -506,7 +505,7 @@ static NSArray *sDraggedItems = nil;
 -(BOOL)tableView:(NSTableView *)inTableView canPasteFromPasteboard:(NSPasteboard *)inPasteboard
 {
 	if (inTableView == mWordTableView)
-	    return [inPasteboard availableTypeFromArray:@[ProVocWordsType, NSStringPboardType]] != nil;
+	    return [inPasteboard availableTypeFromArray:@[ProVocWordsType, NSPasteboardTypeString]] != nil;
 	else
 		return NO;
 }
@@ -585,10 +584,9 @@ static NSArray *sDraggedItems = nil;
 			if (draggedWords)
 				ok = YES;
 			else {
-				NSData *data = [[inInfo draggingPasteboard] dataForType:NSFilenamesPboardType];
-				if (data) {
-					NSString *fileName = [[inInfo draggingPasteboard] propertyListForType:NSFilenamesPboardType][0];
-					NSString *fileType = [fileName pathExtension];
+				NSArray *fileNames = [[inInfo draggingPasteboard] filePaths];
+				if (fileNames) {
+					NSString *fileName = fileNames[0];
                     /*
                      * TODO: QTKit has been removed
 					if ([NSApp hasQTKit] && [[QTMovie movieUnfilteredFileTypes] containsObject:fileType]) {
@@ -596,10 +594,10 @@ static NSArray *sDraggedItems = nil;
 						return YES;
 					} else
                      */
-                    if ([[NSImage imageUnfilteredFileTypes] containsObject:fileType]) {
+                    if ([fileName isImageFileName]) {
 						[self setImageFile:fileName ofWord:mVisibleWords[inRow]];
 						return YES;
-					} else if ([[NSSound soundUnfilteredFileTypes] containsObject:fileType]) {
+					} else if ([fileName isSoundFileName]) {
 						NSInteger column = [mWordTableView columnAtPoint:[mWordTableView convertPoint:[inInfo draggingLocation] fromView:nil]];
 						if (column >= 0) {
 							NSString *columnIdentifier = [[mWordTableView tableColumns][column] identifier];
@@ -636,7 +634,7 @@ static NSArray *sDraggedItems = nil;
 
 	NSArray *words = [self wordsFromPasteboard:inPasteboard];
 	if (!words) {
-		NSString *string = [inPasteboard stringForType:NSStringPboardType];
+		NSString *string = [inPasteboard stringForType:NSPasteboardTypeString];
 		words = [self wordsFromString:string];
 	}
 	

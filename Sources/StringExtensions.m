@@ -7,6 +7,7 @@
 //
 
 #import "StringExtensions.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 
 @implementation NSString (StringExtensions)
@@ -72,6 +73,52 @@
 	while ([inNames containsObject:copy])
 		copy = [NSString stringWithFormat:NSLocalizedString(@"Copy of %@ #%i", @""), self, n++];
 	return copy;
+}
+
+@end
+
+@implementation NSString (FileTypes)
+
+static BOOL FileNameConformsToTypes(NSString *inFileName, NSArray *inTypeIdentifiers)
+{
+	NSString *extension = [inFileName pathExtension];
+	if ([extension length] == 0)
+		return NO;
+	UTType *type = [UTType typeWithFilenameExtension:extension];
+	if (!type)
+		return NO;
+	for (NSString *identifier in inTypeIdentifiers) {
+		// Skip dynamic identifiers, which every unknown extension would conform to
+		if ([identifier hasPrefix:@"dyn."])
+			continue;
+		UTType *candidate = [UTType typeWithIdentifier:identifier];
+		if (candidate && [type conformsToType:candidate])
+			return YES;
+	}
+	return NO;
+}
+
+-(BOOL)isImageFileName
+{
+	return FileNameConformsToTypes(self, [NSImage imageUnfilteredTypes]);
+}
+
+-(BOOL)isSoundFileName
+{
+	return FileNameConformsToTypes(self, [NSSound soundUnfilteredTypes]);
+}
+
+@end
+
+@implementation NSPasteboard (FileNames)
+
+-(NSArray *)filePaths
+{
+	NSArray *urls = [self readObjectsForClasses:@[[NSURL class]] options:@{NSPasteboardURLReadingFileURLsOnlyKey: @YES}];
+	NSMutableArray *paths = [NSMutableArray arrayWithCapacity:[urls count]];
+	for (NSURL *url in urls)
+		[paths addObject:[url path]];
+	return [paths count] > 0 ? paths : nil;
 }
 
 @end

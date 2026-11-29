@@ -7,6 +7,7 @@
 //
 
 #import "ProVocImageView.h"
+#import "StringExtensions.h"
 
 
 @implementation ProVocImageView
@@ -72,11 +73,10 @@
 	BOOL concluded = NO;
 	if ([mDelegate respondsToSelector:@selector(imageView:didReceiveDraggedImageFile:)]) {
 
-		NSArray *fileTypes = [NSImage imageUnfilteredFileTypes];
-		NSEnumerator *enumerator = [[[inSender draggingPasteboard] propertyListForType:NSFilenamesPboardType] reverseObjectEnumerator];
+		NSEnumerator *enumerator = [[[inSender draggingPasteboard] filePaths] reverseObjectEnumerator];
 		NSString *fileName;
 		while (fileName = [enumerator nextObject])
-			if ([fileTypes containsObject:[fileName pathExtension]]) {
+			if ([fileName isImageFileName]) {
 				[mDelegate imageView:self didReceiveDraggedImageFile:fileName];
 				concluded = YES;
 				break;
