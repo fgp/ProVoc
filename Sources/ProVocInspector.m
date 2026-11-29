@@ -873,7 +873,7 @@ static NSString *sTemporaryDirectory = nil;
 {
 	NSString *directory = [self temporaryDirectory];
 	if ([[directory lastPathComponent] hasPrefix:@"ProVoc"])
-		[[NSFileManager defaultManager] removeFileAtPath:directory handler:nil];
+		[[NSFileManager defaultManager] removeItemAtPath:directory error:NULL];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:NSApplicationWillTerminateNotification object:nil];
 }
 
@@ -940,9 +940,9 @@ static NSString *sTemporaryDirectory = nil;
 				if ([fileManager fileExistsAtPath:destination])
 					ok = YES;
 				else if (inSaveOperationType == NSSaveOperation)
-					ok = [fileManager movePath:source toPath:destination handler:nil];
+					ok = [fileManager moveItemAtPath:source toPath:destination error:NULL];
 				else
-					ok = [fileManager copyPath:source toPath:destination handler:nil];
+					ok = [fileManager copyItemAtPath:source toPath:destination error:NULL];
 				if (!ok)
 					[NSException raise:@"ProVocInspectorException" format:@"Error moving out %@ to %@", source, destination];
 			}
@@ -965,9 +965,9 @@ static NSString *sTemporaryDirectory = nil;
 				NSString *destination = [[self mediaPathInBundle:inPath] stringByAppendingPathComponent:mediaName];
 				BOOL ok;
 				if (mAutosaving)
-					ok = [fileManager fileExistsAtPath:destination] || [fileManager copyPath:source toPath:destination handler:nil];
+					ok = [fileManager fileExistsAtPath:destination] || [fileManager copyItemAtPath:source toPath:destination error:NULL];
 				else
-					ok = [fileManager movePath:source toPath:destination handler:nil];
+					ok = [fileManager moveItemAtPath:source toPath:destination error:NULL];
 				if (!ok)
 					[NSException raise:@"ProVocInspectorException" format:@"Error moving back %@ to %@", source, destination];
 			}
@@ -986,7 +986,7 @@ static NSString *sTemporaryDirectory = nil;
 			NSString *extension = [destination pathExtension];
 			
 			NSMutableArray *names = [NSMutableArray array];
-			NSEnumerator *enumerator = [[[NSFileManager defaultManager] directoryContentsAtPath:directory] objectEnumerator];
+			NSEnumerator *enumerator = [[[NSFileManager defaultManager] contentsOfDirectoryAtPath:directory error:NULL] objectEnumerator];
 			NSString *file;
 			while (file = [enumerator nextObject])
 				if ([[file pathExtension] isEqualToString:extension])
@@ -996,7 +996,7 @@ static NSString *sTemporaryDirectory = nil;
 			
 			destination = [directory stringByAppendingPathComponent:[name stringByAppendingPathExtension:extension]];
 		}
-		[[NSFileManager defaultManager] copyPath:source toPath:destination handler:nil];
+		[[NSFileManager defaultManager] copyItemAtPath:source toPath:destination error:NULL];
 	}
 }
 
@@ -1026,7 +1026,7 @@ static NSString *sTemporaryDirectory = nil;
 	NSString *directory = [self temporaryDirectory];
 	NSString *mediaName = [[self newImageFileName] stringByAppendingPathExtension:[inFileName pathExtension]];
 	NSString *copyPath = [directory stringByAppendingPathComponent:mediaName];
-	if (![[NSFileManager defaultManager] copyPath:inFileName toPath:copyPath handler:nil])
+	if (![[NSFileManager defaultManager] copyItemAtPath:inFileName toPath:copyPath error:NULL])
 		[NSException raise:@"ProVocInspectorException" format:@"Could not copy image file %@ to %@", inFileName, copyPath];
 	[self willChangeWord:inWord];
 	[inWord setImageMedia:[copyPath lastPathComponent]];
@@ -1074,7 +1074,7 @@ static NSString *sTemporaryDirectory = nil;
 	NSString *directory = [self temporaryDirectory];
 	NSString *mediaName = [[self newMovieFileName] stringByAppendingPathExtension:[inFileName pathExtension]];
 	NSString *copyPath = [directory stringByAppendingPathComponent:mediaName];
-	if (![[NSFileManager defaultManager] copyPath:inFileName toPath:copyPath handler:nil])
+	if (![[NSFileManager defaultManager] copyItemAtPath:inFileName toPath:copyPath error:NULL])
 		[NSException raise:@"ProVocInspectorException" format:@"Could not copy movie file %@ to %@", inFileName, copyPath];
 	[self willChangeWord:inWord];
 	[inWord setMovieMedia:[copyPath lastPathComponent]];
@@ -1115,7 +1115,7 @@ static NSString *sTemporaryDirectory = nil;
 	NSString *directory = [self temporaryDirectory];
 	NSString *mediaName = [[self newAudioFileName] stringByAppendingPathExtension:[inFileName pathExtension]];
 	NSString *copyPath = [directory stringByAppendingPathComponent:mediaName];
-	if (![[NSFileManager defaultManager] copyPath:inFileName toPath:copyPath handler:nil])
+	if (![[NSFileManager defaultManager] copyItemAtPath:inFileName toPath:copyPath error:NULL])
 		[NSException raise:@"ProVocInspectorException" format:@"Could not copy audio file %@ to %@", inFileName, copyPath];
 	[self willChangeWord:inWord];
 	[inWord setMedia:[copyPath lastPathComponent] forAudio:inKey];
@@ -1177,7 +1177,7 @@ static NSString *sTemporaryDirectory = nil;
 				newMedia = [[[media stringByDeletingPathExtension] stringByAppendingString:[NSString stringWithFormat:@"%02X", rand() % 0x100]] stringByAppendingPathExtension:[media pathExtension]];
 				destination = [temporaryDirectory stringByAppendingPathComponent:newMedia];
 			} while ([[NSFileManager defaultManager] fileExistsAtPath:destination]);
-			if (![[NSFileManager defaultManager] copyPath:source toPath:destination handler:nil])
+			if (![[NSFileManager defaultManager] copyItemAtPath:source toPath:destination error:NULL])
 				newMedia = nil;
 		}
 		if (newMedia)
