@@ -212,6 +212,7 @@
 
 -(void)dealloc
 {
+	[self removeTemporaryDirectoryIfEmpty];
 	[[self class] cancelPreviousPerformRequestsWithTarget:self];
 	[[NSRunLoop currentRunLoop] cancelPerformSelectorsWithTarget:self];
 
@@ -481,6 +482,7 @@
 	if ([inDocType isEqual:@"ProVocDocumentPackage"]) {
 		BOOL ok = [super writeToFile:inFileName ofType:inDocType];
 		[self moveUsedMediaIntoBundle:ok ? inFileName : nil];
+		[self removeTemporaryDirectoryIfEmpty];
 		[self reindexWordsInFile];
 		return ok;
 	} else {

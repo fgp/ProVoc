@@ -120,6 +120,7 @@
 
 -(NSString *)mediaPathInBundle;
 -(NSString *)temporaryDirectory;
+-(void)removeTemporaryDirectoryIfEmpty;
 -(NSString *)pathForMediaFile:(NSString *)inName;
 
 -(void)moveUsedMediaFromFile:(NSString *)inPath toTemporaryFolderForSaveOperation:(NSSaveOperationType)inSaveOperationType;

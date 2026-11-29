@@ -877,13 +877,17 @@ error:
 	return [self mediaPathInBundle:nil];
 }
 
+// The temporary directory is shared by all documents of the process (created lazily, once).
+static NSString *sTemporaryDirectory = nil;
+
 -(NSString *)temporaryDirectory
 {
-	static NSString *directory = nil;
+	NSString *directory = sTemporaryDirectory;
 	if (!directory) {
 		int timeStamp = (int)[NSDate timeIntervalSinceReferenceDate];
 		int random = rand() % 0x10000;
-		directory = [[NSString alloc] initWithFormat:@"/tmp/ProVoc%08X%04X", timeStamp, random];
+		directory = [[NSString alloc] initWithFormat:@"%@/ProVoc%08X%04X", [NSTemporaryDirectory() stringByStandardizingPath], timeStamp, random];
+		sTemporaryDirectory = directory;
 		[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(cleanup:) name:NSApplicationWillTerminateNotification object:nil];
 	}
 	BOOL isDir;
@@ -895,9 +899,29 @@ error:
 -(void)cleanup:(NSNotification *)inNotification
 {
 	NSString *directory = [self temporaryDirectory];
-	if ([directory hasPrefix:@"/tmp/ProVoc"])
+	if ([[directory lastPathComponent] hasPrefix:@"ProVoc"])
 		[[NSFileManager defaultManager] removeFileAtPath:directory handler:nil];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:NSApplicationWillTerminateNotification object:nil];
+}
+
+// Removes the shared temporary directory, but only if it holds nothing (except .DS_Store).
+// Never recursive: rmdir() fails on a non-empty directory, so media files can't be lost.
+-(void)removeTemporaryDirectoryIfEmpty
+{
+	NSString *directory = sTemporaryDirectory;
+	if (!directory)
+		return;
+	NSArray *contents = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:directory error:NULL];
+	if (!contents)
+		return;
+	NSEnumerator *enumerator = [contents objectEnumerator];
+	NSString *file;
+	while (file = [enumerator nextObject])
+		if (![file isEqualToString:@".DS_Store"])
+			return;
+	if ([contents count])
+		unlink([[directory stringByAppendingPathComponent:@".DS_Store"] fileSystemRepresentation]);
+	rmdir([directory fileSystemRepresentation]);
 }
 
 -(NSString *)pathForMediaFile:(NSString *)inName
