@@ -11,14 +11,24 @@
   safe (save dictionaries, languages, label/result colors, badge font), Inspector panel kept on
   screen, README status updated. Runtime-checked: save with media (media kept, no temp folder
   left), Inspector frame on screen, launch without exceptions.
+- **Warnings and deprecations (on `master`, not released yet):** normal build has 0 source
+  warnings; with `GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS=YES` 6 deprecations remain; Xcode's
+  "recommended settings" were applied (objectVersion 54: Xcode < ~13 can no longer open the
+  project) and its stricter flags leave 9 `-Wdeprecated-implementations` (see Bugs below).
+  Replaced: KVO `setKeys:`, table selection APIs, NSArchiver colors (now keyed archives, old data
+  still read and migrated once at launch via `PVColorDataTransformer`/`migrateArchivedColors`),
+  document (un)archiving helpers, panels → sheets/completion handlers, NSRunAlertPanel → NSAlert,
+  NSFileManager error APIs, image drawing (`drawWithBottomLeftAtPoint:`), pasteboard types,
+  UTType file-type checks, date formatting. Visible change: "Last answered" shows a short local
+  date. Runtime-checked (copies): open/export/save with media/reopen, word list and preset icons,
+  full-screen test + results panel, empty-document alert, history chart, Preferences window.
 - **Next steps, in the order we planned:**
-  1. Test more thoroughly (see "How to work on this" below), especially the *Release* build: all
-     four test kinds, printing, card printing, Preferences, Inspector (expand/collapse panes near
-     the bottom of the screen), resizing, saving via the UI (Cmd-S, Save As), undo after a
-     language change. Not yet checked after the cleanup: that saved words still carry
-     `IndexInFile` (`reindexWordsInFile` moved from the removed widget category into
-     ProVocDocument.m) and the Services "translate" lookup (Spotlight loop restructured).
-  2. Cut a v0.96 release with the cleanup once tested.
+  1. Manual click-through (needs a human; no Accessibility permission for UI scripting):
+     drag & drop (Finder image/sound onto word rows and the Inspector, words between lessons),
+     File > Export / Import (now sheets), alert buttons (Help / OK, timer-elapsed alert),
+     undo after a language change, Cmd-S / Save As via the UI, printing and card printing,
+     MCQ test, Services "translate". Also still unverified: saved words keep `IndexInFile`.
+  2. Cut a v0.96 release once tested.
   3. Developer ID signing + notarization once the paid Apple Developer membership exists
      (then: `security find-identity -v -p codesigning`, `xcrun notarytool store-credentials`,
      sign Release, zip with `ditto -c -k --sequesterRsrc --keepParent`, notarize, staple, `spctl`).
@@ -40,11 +50,19 @@
 - GitHub CLI lives at `/opt/local/bin/gh` (MacPorts, not on the default PATH); it is logged in as
   `fgp`. Release recipe: bump version in `Resources/Info.plist` (`CFBundleVersion`,
   `CFBundleShortVersionString`), commit, build, zip, `git tag -a`, push, `gh release create`.
-- UI inspection from the terminal is not possible (no screen-recording/accessibility permission).
-  What worked: run under the Xcode debugger, `process load` a small helper dylib to dump windows
-  and render views to PNG, drive scripting via `osascript` against the app (the sdef commands).
-  lldb stops on every ObjC exception, even handled ones; disable the `objc_exception_throw`
-  breakpoint when calling code that throws internally.
+- Screen capture works (`screencapture -x -o -l <windowID>` captures one window even when
+  covered; get window IDs from `[window windowNumber]`). UI scripting via System Events does not
+  (no Accessibility permission). What works for driving the app: run under the Xcode debugger,
+  `process load` small helper dylibs from /tmp to list windows, start tests, save documents, and
+  drive scripting via `osascript` (the sdef commands). Calls into modal loops must be scheduled
+  with `performSelector:...afterDelay:inModes:@[NSModalPanelRunLoopMode]`. lldb stops on every
+  ObjC exception, even handled ones.
+- **Never edit `ProVoc.xcodeproj/project.pbxproj` while Xcode has the project open** (Xcode blocks
+  it and it can crash Xcode); ask the user to change project settings in Xcode.
+- Delegation: code changes in parallel Sonnet agents (git worktrees branch from `origin/master`,
+  so push or rebase first), runtime testing in Haiku agents.
+- Preferences backup taken before the color-archive migration: `/tmp/provoc-prefs-backup-20261129-1714.plist`
+  (`defaults import ch.arizona-software.provoc <file>` restores it).
 - Test documents: Spanish (small), Srpski, Kroatisch (has an empty Media folder), Japanese (large).
 
 Items below are roughly ordered by value. "Tested" means checked in the running app on copies of
@@ -56,10 +74,16 @@ documents.
   are fixed and a systematic pass was done. Judged low risk and left alone: Inspector export
   dictionaries, PrintView page title, ResultView `addResult:`. A document saved without a window
   stores WindowWidth/Height 0 (as the original code did); reopening it might give a tiny window.
-- **Compiler warnings still worth a look** (`xcodebuild ... | grep warning`): ~60
-  `-Wshorten-64-to-32`, deprecated-API uses (`NSRunAlertPanel`, `beginSheet…`, `runModalForTypes:`,
-  `NSArchiver`/`NSUnarchiver`, `NSUnarchiveFromData` bindings in Preferences/Tester/CardController
-  xibs, `lockFocus`, `compositeToPoint:`, `convertBaseToScreen:`). They still work today.
+- **Remaining warnings:** 9 `-Wdeprecated-implementations` (old NSDocument load/save overrides in
+  ProVocDocument.m and `openDocumentWithContentsOfURL:display:error:` in ProVocAppDelegate.m —
+  part of the saving rewrite; `pasteboard:provideDataForType:` and `tableView:writeRows:toPasteboard:`
+  in ProVocDocument+Lists.m — drag/copy modernization). With deprecation warnings on, also: the
+  undo archiver (`PseudoKeyedArchiver`/`Unarchiver` subclass NSArchiver/NSUnarchiver), `QCView`,
+  NSPrintOperation `setAccessoryView:`, `changeFont:` call, `outlineView:writeItems:toPasteboard:`.
+  Two xib warnings: NSToolbarSeparatorItem and an old-style box in ProVocDocument.xib.
+- The Spotlight-search path in `ProVocAppDelegate openDocumentWithContentsOfURL:display:error:`
+  may no longer be called since the startup reopen uses the async API (only matters for opens
+  coming from a Spotlight search).
 - Leftover localized strings without callers: iPod strings, "Open Old Format Alert" strings.
 - Window restoration: `applicationShouldOpenUntitledFile:` re-opens the most recent document at
   every launch (including debug runs). Consider making this a preference.
@@ -104,7 +128,6 @@ documents.
   autoresizing masks (no Auto Layout); check Preferences, Inspector, card editor and document
   window at various sizes.
 - Quartz Composer backgrounds (`PlugIns/*.pvback`, `QCView`) work but QC is deprecated.
-- `ExtendedCell.m` uses `compositeToPoint:` with manual flip handling (label images in tables).
 
 ## Release / distribution
 
