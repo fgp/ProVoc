@@ -390,25 +390,33 @@
 		NSRunAlertPanel(NSLocalizedString(@"Open Old Format Alert Title", @""), NSLocalizedString(@"Open Old Format Alert Message", @""), nil, nil, nil);
 }
 
+-(void)setObject:(id)inObject forKey:(NSString *)inKey inDictionary:(NSMutableDictionary *)inDictionary
+{
+	if (inObject)
+		inDictionary[inKey] = inObject;
+}
+
 -(NSData *)dataRepresentationOfType:(NSString *)inType
 {
 	if ([self isCurrentDocument])
 		[self getGlobalPreferencesFromDefaults];
 //    [self setDirty:NO];
 	NSSize windowSize = [[self window] frame].size;
-	id rootObject = @{@"Data": mProVocData,
-						@"Parameters": [self parameters],
-						@"Preferences": mGlobalPreferences,
-						@"WindowWidth": [NSNumber numberWithFloat:windowSize.width],
-						@"WindowHeight": [NSNumber numberWithFloat:windowSize.height],
-						@"MainSplitViewState": [mMainSplitView splitViewState],
-						@"EditingPreset": @(mEditingPreset),
-						@"WordTableColumnStates": [mWordTableView tableColumnStates][@"States"],
-						@"PageExpandedState": [mPageOutlineView expandedState],
-						@"PageSelectedRowIndexes": [mPageOutlineView selectedRowIndexes],
-						@"PresetSettings": [self presetSettings],
-						@"Histories": mHistories,
-						@"HistoryDisplay": @([mHistoryView display])};
+	// The view outlets are nil for a document without a window, and a dictionary literal must not contain nil
+	NSMutableDictionary *rootObject = [NSMutableDictionary dictionary];
+	[self setObject:mProVocData forKey:@"Data" inDictionary:rootObject];
+	[self setObject:[self parameters] forKey:@"Parameters" inDictionary:rootObject];
+	[self setObject:mGlobalPreferences forKey:@"Preferences" inDictionary:rootObject];
+	rootObject[@"WindowWidth"] = [NSNumber numberWithFloat:windowSize.width];
+	rootObject[@"WindowHeight"] = [NSNumber numberWithFloat:windowSize.height];
+	[self setObject:[mMainSplitView splitViewState] forKey:@"MainSplitViewState" inDictionary:rootObject];
+	rootObject[@"EditingPreset"] = @(mEditingPreset);
+	[self setObject:[mWordTableView tableColumnStates][@"States"] forKey:@"WordTableColumnStates" inDictionary:rootObject];
+	[self setObject:[mPageOutlineView expandedState] forKey:@"PageExpandedState" inDictionary:rootObject];
+	[self setObject:[mPageOutlineView selectedRowIndexes] forKey:@"PageSelectedRowIndexes" inDictionary:rootObject];
+	[self setObject:[self presetSettings] forKey:@"PresetSettings" inDictionary:rootObject];
+	[self setObject:mHistories forKey:@"Histories" inDictionary:rootObject];
+	rootObject[@"HistoryDisplay"] = @([mHistoryView display]);
     return [NSKeyedArchiver archivedDataWithRootObject:rootObject];
 }
 
@@ -495,7 +503,11 @@
 -(NSArray *)usedLanguageSettings
 {
 	NSMutableArray *usedSettings = [NSMutableArray array];
-	NSArray *usedLanguageNames = @[[self sourceLanguage], [self targetLanguage]];
+	NSMutableArray *usedLanguageNames = [NSMutableArray array];
+	if ([self sourceLanguage])
+		[usedLanguageNames addObject:[self sourceLanguage]];
+	if ([self targetLanguage])
+		[usedLanguageNames addObject:[self targetLanguage]];
 	NSDictionary *languages = [[NSUserDefaults standardUserDefaults] objectForKey:PVPrefsLanguages];
     NSEnumerator *enumerator = [languages[@"Languages"] objectEnumerator];
     NSDictionary *description;
@@ -520,29 +532,32 @@
 		NSSize windowSize = windowFrame.size;
 		NSPoint windowTopLeftCorner = NSMakePoint(NSMinX(windowFrame), NSMaxY(windowFrame));
 		id wordColumnStates = [mWordTableView tableColumnStates];
-		id settings = @{@"Parameters": [self parameters],
-							@"Preferences": mGlobalPreferences,
-							@"WindowWidth": [NSNumber numberWithFloat:windowSize.width],
-							@"WindowHeight": [NSNumber numberWithFloat:windowSize.height],
-							@"WindowLeft": [NSNumber numberWithFloat:windowTopLeftCorner.x],
-							@"WindowTop": [NSNumber numberWithFloat:windowTopLeftCorner.y],
-							@"MainTab": @(mMainTab),
-							@"MainSplitViewState": [mMainSplitView splitViewState],
-							@"EditingPreset": @(mEditingPreset),
-							@"WordTableColumnStatesV2": wordColumnStates,
-							@"WordTableColumnStates": wordColumnStates[@"States"],
-							@"PageExpandedState": [mPageOutlineView expandedState],
-							@"PageSelectedRowIndexes": [mPageOutlineView selectedRowIndexes],
-							@"PresetSettings": [self presetSettings],
-							@"Histories": mHistories,
-							@"HistoryDisplay": @([mHistoryView display]),
-							@"UsedLanguageSettings": [self usedLanguageSettings],
-							@"SubmissionInfo": mSubmissionInfo};
+		// The view outlets are nil for a document without a window, and a dictionary literal must not contain nil
+		NSMutableDictionary *settings = [NSMutableDictionary dictionary];
+		[self setObject:[self parameters] forKey:@"Parameters" inDictionary:settings];
+		[self setObject:mGlobalPreferences forKey:@"Preferences" inDictionary:settings];
+		settings[@"WindowWidth"] = [NSNumber numberWithFloat:windowSize.width];
+		settings[@"WindowHeight"] = [NSNumber numberWithFloat:windowSize.height];
+		settings[@"WindowLeft"] = [NSNumber numberWithFloat:windowTopLeftCorner.x];
+		settings[@"WindowTop"] = [NSNumber numberWithFloat:windowTopLeftCorner.y];
+		settings[@"MainTab"] = @(mMainTab);
+		[self setObject:[mMainSplitView splitViewState] forKey:@"MainSplitViewState" inDictionary:settings];
+		settings[@"EditingPreset"] = @(mEditingPreset);
+		[self setObject:wordColumnStates forKey:@"WordTableColumnStatesV2" inDictionary:settings];
+		[self setObject:wordColumnStates[@"States"] forKey:@"WordTableColumnStates" inDictionary:settings];
+		[self setObject:[mPageOutlineView expandedState] forKey:@"PageExpandedState" inDictionary:settings];
+		[self setObject:[mPageOutlineView selectedRowIndexes] forKey:@"PageSelectedRowIndexes" inDictionary:settings];
+		[self setObject:[self presetSettings] forKey:@"PresetSettings" inDictionary:settings];
+		[self setObject:mHistories forKey:@"Histories" inDictionary:settings];
+		settings[@"HistoryDisplay"] = @([mHistoryView display]);
+		[self setObject:[self usedLanguageSettings] forKey:@"UsedLanguageSettings" inDictionary:settings];
+		[self setObject:mSubmissionInfo forKey:@"SubmissionInfo" inDictionary:settings];
 		NSData *settingsData = [NSKeyedArchiver archivedDataWithRootObject:settings];
-		id publicSettings = @{@"Parameters": [self parameters],
-									@"Preferences": mGlobalPreferences,
-									@"Languages": [self usedLanguageSettings],
-									@"SubmissionInfo": mSubmissionInfo};
+		NSMutableDictionary *publicSettings = [NSMutableDictionary dictionary];
+		[self setObject:[self parameters] forKey:@"Parameters" inDictionary:publicSettings];
+		[self setObject:mGlobalPreferences forKey:@"Preferences" inDictionary:publicSettings];
+		[self setObject:[self usedLanguageSettings] forKey:@"Languages" inDictionary:publicSettings];
+		[self setObject:mSubmissionInfo forKey:@"SubmissionInfo" inDictionary:publicSettings];
 		NSData *publicSettingsData = [NSKeyedArchiver archivedDataWithRootObject:publicSettings];
 
 		NSMutableDictionary *fileWrappers = [NSMutableDictionary dictionary];
@@ -2783,8 +2798,9 @@ NSInteger SORT_BY_DIFFICULT(id left, id right, void *info)
 
 -(NSData *)languageData
 {
-	NSDictionary *info = @{@"SourceLanguage": [mProVocData sourceLanguage],
-											@"TargetLanguage": [mProVocData targetLanguage]};
+	NSMutableDictionary *info = [NSMutableDictionary dictionary];
+	[self setObject:[mProVocData sourceLanguage] forKey:@"SourceLanguage" inDictionary:info];
+	[self setObject:[mProVocData targetLanguage] forKey:@"TargetLanguage" inDictionary:info];
 	return [PseudoKeyedArchiver archivedDataWithRootObject:info];
 }
 

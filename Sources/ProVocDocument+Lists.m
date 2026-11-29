@@ -1496,7 +1496,10 @@ static NSMutableDictionary *sCachedImages = nil;
 	NSRect rect = NSInsetRect(NSMakeRect(0, 0, size.width, size.height), 4, 2);
 //	NSBezierPath *bezierPath = [NSBezierPath bezierPathWithOvalInRect:rect];
 	NSBezierPath *bezierPath = [NSBezierPath bezierPathWithRoundRectInRect:rect radius:2];
-	NSArray *colors = @[color, [color blendedColorWithFraction:0.5 ofColor:[NSColor whiteColor]]];
+	// blendedColorWithFraction:ofColor: returns nil if the colors cannot be converted to a common color space
+	NSMutableArray *colors = [NSMutableArray arrayWithObject:color];
+	NSColor *lightColor = [color blendedColorWithFraction:0.5 ofColor:[NSColor whiteColor]];
+	[colors addObject:lightColor ? lightColor : color];
 	
 	[image lockFocus];
 	[NSGraphicsContext saveGraphicsState];

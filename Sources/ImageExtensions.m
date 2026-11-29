@@ -34,7 +34,11 @@
 	if (!string) {
 		NSMutableParagraphStyle *paragraphStyle = [[[NSParagraphStyle defaultParagraphStyle] mutableCopy] autorelease];
 		[paragraphStyle setAlignment:NSCenterTextAlignment];
-		NSFont *font = [[NSFontManager sharedFontManager] convertFont:[NSFont fontWithName:@"Arial" size:14] toHaveTrait:NSBoldFontMask];
+		// Arial may not be installed
+		NSFont *font = [NSFont fontWithName:@"Arial" size:14];
+		font = font ? [[NSFontManager sharedFontManager] convertFont:font toHaveTrait:NSBoldFontMask] : nil;
+		if (!font)
+			font = [NSFont boldSystemFontOfSize:14];
 		NSDictionary *attributes = @{NSFontAttributeName: font,
 					NSForegroundColorAttributeName: [NSColor whiteColor],
 					NSParagraphStyleAttributeName: paragraphStyle};
