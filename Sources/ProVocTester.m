@@ -15,7 +15,6 @@
 #import "ProVocBackground.h"
 #import "ProVocTimer.h"
 
-#import <Carbon/Carbon.h>
 // #import <QTKit/QTKit.h>
 
 #import "WindowExtensions.h"

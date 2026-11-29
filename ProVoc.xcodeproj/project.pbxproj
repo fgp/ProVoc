@@ -99,7 +99,6 @@
 		A728599C0A1600E30082642D /* ProVocStartingPoint.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72859910A1600E30082642D /* ProVocStartingPoint.xib */; };
 		A728599E0A1600E30082642D /* ProVocTester.xib in Resources */ = {isa = PBXBuildFile; fileRef = A72859950A1600E30082642D /* ProVocTester.xib */; };
 		A72859E40A16010A0082642D /* ProVoc Help in Resources */ = {isa = PBXBuildFile; fileRef = A72859A30A16010A0082642D /* ProVoc Help */; };
-		A7285B930A1601AB0082642D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A7285B8E0A1601AB0082642D /* Carbon.framework */; };
 		A7285B950A1601AB0082642D /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A7285B900A1601AB0082642D /* Quartz.framework */; };
 		A7285E230A1603D00082642D /* action.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285DF50A1603D00082642D /* action.tiff */; };
 		A7285E240A1603D00082642D /* add.tiff in Resources */ = {isa = PBXBuildFile; fileRef = A7285DF60A1603D00082642D /* add.tiff */; };
@@ -341,7 +340,6 @@
 		A72857D10A15FFF40082642D /* Languages.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Languages.xml; sourceTree = "<group>"; };
 		A72857D20A15FFF40082642D /* Accents.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Accents.xml; sourceTree = "<group>"; };
 		A72859E60A1601170082642D /* PlugIns */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PlugIns; sourceTree = SOURCE_ROOT; };
-		A7285B8E0A1601AB0082642D /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
 		A7285B900A1601AB0082642D /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = /System/Library/Frameworks/Quartz.framework; sourceTree = "<absolute>"; };
 		A7285DF50A1603D00082642D /* action.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = action.tiff; sourceTree = "<group>"; };
 		A7285DF60A1603D00082642D /* add.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = add.tiff; sourceTree = "<group>"; };
@@ -406,7 +404,6 @@
 		A76349B30A16054E00054021 /* ProVoc.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ProVoc.icns; sourceTree = "<group>"; };
 		A76349B40A16054E00054021 /* ProVocFile.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ProVocFile.icns; sourceTree = "<group>"; };
 		A7B125A80A1D50BD003B68B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A7B125FC0A1D559F003B68B0 /* Automator.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Automator.framework; path = /System/Library/Frameworks/Automator.framework; sourceTree = "<absolute>"; };
 		A7B126660A1D5700003B68B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A7B128620A1D63C4003B68B0 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E2187E5F17A1BB1B00D75E78 /* SoundRecorderController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SoundRecorderController.h; sourceTree = "<group>"; };
@@ -446,7 +443,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D15AC340486D014006FF6A4 /* Cocoa.framework in Frameworks */,
-				A7285B930A1601AB0082642D /* Carbon.framework in Frameworks */,
 				A7285B950A1601AB0082642D /* Quartz.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -464,9 +460,7 @@
 		1058C7A8FEA54F5311CA2CBB /* Other Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				A7B125FC0A1D559F003B68B0 /* Automator.framework */,
 				2A37F4C4FDCFA73011CA2CEA /* AppKit.framework */,
-				A7285B8E0A1601AB0082642D /* Carbon.framework */,
 				2A37F4C5FDCFA73011CA2CEA /* Foundation.framework */,
 				1058C7A7FEA54F5311CA2CBB /* Cocoa.framework */,
 				A7285B900A1601AB0082642D /* Quartz.framework */,
