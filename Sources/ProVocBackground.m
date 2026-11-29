@@ -14,7 +14,7 @@
 
 +(BOOL)isAvailable
 {
-	return [NSApp systemVersion] >= 0x1040;
+	return YES;
 }
 
 +(ProVocBackground *)sharedBackground

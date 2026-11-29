@@ -346,8 +346,7 @@ static NSImage *sRankPatternImage = nil;
 
         [image compositeToPoint:imageFrame.origin operation:NSCompositeSourceOver];
     }
-	if ([NSApp systemVersion] >= 0x1040)
-		[self setLineBreakMode:NSLineBreakByTruncatingTail];
+	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];
 }
 
@@ -438,8 +437,7 @@ static NSImage *sRankPatternImage = nil;
 
         [image compositeToPoint:imageFrame.origin operation:NSCompositeSourceOver];
     }
-	if ([NSApp systemVersion] >= 0x1040)
-		[self setLineBreakMode:NSLineBreakByTruncatingTail];
+	[self setLineBreakMode:NSLineBreakByTruncatingTail];
     [super drawWithFrame:cellFrame inView:controlView];
 }
 

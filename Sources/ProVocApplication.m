@@ -105,16 +105,3 @@
 }
 
 @end
-
-@implementation NSApplication (ProVoc)
-
--(long)systemVersion
-{
-	static SInt32 systemVersion = 0;
-	if (systemVersion == 0)
-		Gestalt(gestaltSystemVersion, &systemVersion);
-	return systemVersion;
-}
-
-@end
-

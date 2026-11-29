@@ -171,8 +171,7 @@
 
 -(void)awakeFromNib
 {
-	if ([NSApp systemVersion] >= 0x1040)
-		[[NSDocumentController sharedDocumentController] setAutosavingDelay:[[NSUserDefaults standardUserDefaults] floatForKey:@"AutosavingDelay"]];
+	[[NSDocumentController sharedDocumentController] setAutosavingDelay:[[NSUserDefaults standardUserDefaults] floatForKey:@"AutosavingDelay"]];
 	[[ARAboutDialog sharedAboutDialog] show:nil];
 	[[NSUserDefaults standardUserDefaults] upgrade];
 	[[ARAboutDialog sharedAboutDialog] performSelector:@selector(hide:) withObject:nil afterDelay:3.0];

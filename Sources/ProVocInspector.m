@@ -92,10 +92,7 @@
 
 -(float)scaleFactor
 {
-	if ([NSApp systemVersion] >= 0x1040)
-		return [[self window] userSpaceScaleFactor];
-	else
-		return 1.0;
+	return [[self window] userSpaceScaleFactor];
 }
 
 -(void)windowDidBecomeKey:(id)inSender
@@ -899,13 +896,11 @@ static NSString *sTemporaryDirectory = nil;
 	path = [[self temporaryDirectory] stringByAppendingPathComponent:inName];
 	if ([[NSFileManager defaultManager] fileExistsAtPath:path])
 		return path;
-	if ([NSApp systemVersion] >= 0x1040) {
-		NSURL *url = [self autosavedContentsFileURL];
-		if (url) {
-			path = [[self mediaPathInBundle:[url path]] stringByAppendingPathComponent:inName];
-			if ([[NSFileManager defaultManager] fileExistsAtPath:path])
-				return path;
-		}
+	NSURL *url = [self autosavedContentsFileURL];
+	if (url) {
+		path = [[self mediaPathInBundle:[url path]] stringByAppendingPathComponent:inName];
+		if ([[NSFileManager defaultManager] fileExistsAtPath:path])
+			return path;
 	}
 	return nil;
 }
@@ -924,7 +919,7 @@ static NSString *sTemporaryDirectory = nil;
 		NSString *mediaName;
 		while (mediaName = [mediaEnumerator nextObject]) {
 			NSString *source = [[self mediaPathInBundle:inPath] stringByAppendingPathComponent:mediaName];
-			if ([NSApp systemVersion] >= 0x1040 && ![fileManager fileExistsAtPath:source]) {
+			if (![fileManager fileExistsAtPath:source]) {
 				NSURL *url = [self autosavedContentsFileURL];
 				if (url)
 					source = [[self mediaPathInBundle:[url path]] stringByAppendingPathComponent:mediaName];
