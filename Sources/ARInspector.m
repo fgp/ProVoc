@@ -42,6 +42,24 @@
 
 @end
 
+// Moves (and if needed, top-aligns) inFrame so that it lies within the visible frame of inScreen
+static NSRect ARFrameConstrainedToVisibleFrame(NSRect inFrame, NSScreen *inScreen)
+{
+	if (!inScreen)
+		inScreen = [NSScreen mainScreen];
+	if (!inScreen)
+		return inFrame;
+	NSRect visible = [inScreen visibleFrame];
+	NSRect frame = inFrame;
+	if (frame.size.height > visible.size.height)
+		frame.origin.y = NSMaxY(visible) - frame.size.height;
+	else {
+		frame.origin.y = MAX(frame.origin.y, NSMinY(visible));
+		frame.origin.y = MIN(frame.origin.y, NSMaxY(visible) - frame.size.height);
+	}
+	return frame;
+}
+
 @implementation ARInspector
 
 -(id)initWithWindowNibName:(NSString *)inName
@@ -131,6 +149,7 @@
 	NSRect windowFrame = [window frame];
 	windowFrame.size.height += inDeltaHeight;
 	windowFrame.origin.y -= inDeltaHeight;
+	windowFrame = ARFrameConstrainedToVisibleFrame(windowFrame, [window screen]);
 	[window setFrame:windowFrame display:YES animate:inAnimate];
 
 	NSSize size = [window minSize];
@@ -245,6 +264,7 @@
 		frame.size.width = [width floatValue];
 		[[self window] setFrame:frame display:NO];
 	}
+	[window setFrame:ARFrameConstrainedToVisibleFrame([window frame], [window screen]) display:NO];
 	if ([[defaults objectForKey:[NSString stringWithFormat:@"%@ Visible", [self windowNibName]]] boolValue] && [self shouldDisplayOnStartup])
 		[self toggle];
 }
@@ -334,9 +354,7 @@
 	NSRect screen = [inScreen frame];
 	frame.origin.x = MAX(frame.origin.x, NSMinX(screen) - frame.size.width + 20);
 	frame.origin.x = MIN(frame.origin.x, NSMaxX(screen) - 20);
-	frame.origin.y = MAX(frame.origin.y, NSMinY(screen) - frame.size.height + 20);
-	frame.origin.y = MIN(frame.origin.y, NSMaxY(screen) - frame.size.height);
-	return frame;
+	return ARFrameConstrainedToVisibleFrame(frame, inScreen);
 }
 
 @end
