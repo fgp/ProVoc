@@ -4,19 +4,25 @@
 
 - **Released:** v0.95 (`v0.95-4.2.3reboot`, GitHub pre-release, universal arm64+x86_64, ad-hoc
   signed with hardened runtime, **not** Developer-ID signed or notarized). About box shows
-  "4.2.3 reboot v0.95". `master` is pushed and matches the tag.
+  "4.2.3 reboot v0.95".
+- **Done after v0.95 (on `master`, not released yet):** easy cleanup — dead code removed
+  (widget log, iPod, OS version checks, Carbon/Automator refs), empty temp media folder removed
+  after saves (temp folder now under `NSTemporaryDirectory()`), remaining nil-literal sites made
+  safe (save dictionaries, languages, label/result colors, badge font), Inspector panel kept on
+  screen, README status updated. Runtime-checked: save with media (media kept, no temp folder
+  left), Inspector frame on screen, launch without exceptions.
 - **Next steps, in the order we planned:**
-  1. Test more thoroughly (see "How to test" below), especially the *Release* build: all four
-     test kinds, printing, card printing, Preferences, Inspector, resizing, saving via the UI.
-  2. Easy items next: remove dead remnants, the empty `/tmp/ProVoc<hex>` folders after saves,
-     the remaining nil-literal sites, the Inspector panel starting off screen.
-  3. Update the Status section of `README.md` (Releases already points to v0.95): it still says
-     "Intel only, macOS 12.4, untested on Apple Silicon"; the build is now universal and runs on
-     the current macOS on Apple Silicon.
-  4. Developer ID signing + notarization once the paid Apple Developer membership exists
+  1. Test more thoroughly (see "How to work on this" below), especially the *Release* build: all
+     four test kinds, printing, card printing, Preferences, Inspector (expand/collapse panes near
+     the bottom of the screen), resizing, saving via the UI (Cmd-S, Save As), undo after a
+     language change. Not yet checked after the cleanup: that saved words still carry
+     `IndexInFile` (`reindexWordsInFile` moved from the removed widget category into
+     ProVocDocument.m) and the Services "translate" lookup (Spotlight loop restructured).
+  2. Cut a v0.96 release with the cleanup once tested.
+  3. Developer ID signing + notarization once the paid Apple Developer membership exists
      (then: `security find-identity -v -p codesigning`, `xcrun notarytool store-credentials`,
      sign Release, zip with `ditto -c -k --sequesterRsrc --keepParent`, notarize, staple, `spctl`).
-  5. Bigger items: file-wrapper saving, AVFoundation movies/recording, Dark Mode.
+  4. Bigger items: file-wrapper saving, AVFoundation movies/recording, Dark Mode.
 - Decisions still open: keep bundle id `ch.arizona-software.provoc`? (kept so far, preserves
   preferences); what the bundle identifier/copyright/Credits should say.
 
@@ -46,23 +52,15 @@ documents.
 
 ## Bugs / correctness
 
-- **Nil in collection literals.** The 2013 conversion to modern ObjC syntax (0a8ca00) turned
-  nil-terminated `arrayWithObjects:` / `dictionaryWithObjectsAndKeys:` calls into literals, which
-  throw on nil. Fixed so far: slideshow second slide, pasteboard media path, undo snapshots
-  (`-data`, `-presetData`). Known remaining, low probability:
-  - `ProVocDocument.m` `usedLanguageSettings` and the language-change undo data (nil source/target
-    language in old documents or missing preferences)
-  - `ProVocDocument+Lists.m` label color blending (`blendedColorWithFraction:` can return nil)
-  - `ImageExtensions.m` font attributes (Arial missing)
-  - The save dictionaries in `ProVocDocument.m` (`dataRepresentation`, `fileWrapperRepresentationOfType:`)
-    use view outlets and would throw for a document without a window
-  - Worth a systematic pass over every `@[...]` / `@{...}` that contains a method call result.
+- **Nil in collection literals** (from the 2013 conversion to literals, 0a8ca00): all known sites
+  are fixed and a systematic pass was done. Judged low risk and left alone: Inspector export
+  dictionaries, PrintView page title, ResultView `addResult:`. A document saved without a window
+  stores WindowWidth/Height 0 (as the original code did); reopening it might give a tiny window.
 - **Compiler warnings still worth a look** (`xcodebuild ... | grep warning`): ~60
   `-Wshorten-64-to-32`, deprecated-API uses (`NSRunAlertPanel`, `beginSheet…`, `runModalForTypes:`,
   `NSArchiver`/`NSUnarchiver`, `NSUnarchiveFromData` bindings in Preferences/Tester/CardController
   xibs, `lockFocus`, `compositeToPoint:`, `convertBaseToScreen:`). They still work today.
-- `ProVocInspector` panel is created at y = -319 (mostly off screen on a laptop display);
-  check `ARInspector` placement / saved frame.
+- Leftover localized strings without callers: iPod strings, "Open Old Format Alert" strings.
 - Window restoration: `applicationShouldOpenUntitledFile:` re-opens the most recent document at
   every launch (including debug runs). Consider making this a preference.
 
@@ -85,7 +83,8 @@ documents.
 - Media files are moved out of the package into `/tmp/ProVoc…` before every save and moved back
   afterwards (`moveUsedMediaFromFile:…`, `moveUsedMediaIntoBundle:`). Tested: saving in place with
   new and with existing media keeps the media, but a crash or failed save in between would leave
-  media in `/tmp`. Also, **empty `/tmp/ProVoc<hex>` directories are left behind** after saves.
+  media in the temp folder. (Empty temp folders are now removed after saves; pasted media
+  staged there stays until the app quits.)
   Proper fix: implement `fileWrapperOfType:error:` / `readFromFileWrapper:ofType:error:` with a
   `Media` directory wrapper that reuses existing wrappers; drop the move logic. The code still
   uses pre-10.4 overrides (`fileWrapperRepresentationOfType:`, `loadFileWrapperRepresentation…`,
@@ -114,7 +113,7 @@ documents.
   `codesign --verify --strict --deep`; users must use "Open Anyway" / remove the quarantine flag
   (documented in the release notes). Hardened runtime has not been exercised with recording
   (needs the audio-input entitlement once recording returns).
-- `README.md` Status section is out of date (see "Where we stopped").
+- `README.md`: keep the Releases link and Status section current with each release.
 - Version strings: `CFBundleVersion` is `4.2.3 reboot v0.95` (not a dotted number, which the App
   Store / some tooling want; it is shown in the About box via `ARAboutDialog.m`, so changing it
   means showing `CFBundleShortVersionString` instead). `CFBundleIdentifier`, `CFBundleSignature`, copyright and Credits.rtf still name Arizona Software.
@@ -122,9 +121,7 @@ documents.
   needed for `ProVocSpotlighter` search to find words inside documents.
 - The Help is bundled HTML opened in the browser (Help Book format is no longer supported); the
   index/images are from 2006 and mention removed features (widget, iPod, QuickTime, sharing).
-- Remove remaining dead remnants: `ProVocDocument+WidgetLog`, iPod leftovers (`iPod.scpt`,
-  `removeMediaOtherThan:`), Gestalt/`systemVersion` checks, unused Carbon/Automator framework
-  references, "Leopard only" branches.
+- Help pages still describe removed features (`ipod.html`, widget, QuickTime).
 - Localizations other than English were removed during the port (e169e95); the Base/en split
   should be revisited if translations are wanted again.
 

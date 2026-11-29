@@ -20,11 +20,15 @@ well-designed UI by the time it was abandoned.
 
 ## Status
 
-The current codebase compiles and runs on mac OS 12.4 Monterey for Intel
-CPUs. The code hasn't been tested on Apple Silicon, but likely compiles and
-runs there as well. Features related to video playback have been disabled,
-because these were implemented through QTKit which has been removed from
-recent versions of mac OS by Apple. 
+The current codebase builds with the current Xcode and runs on macOS 12
+and later, on both Apple Silicon and Intel (universal binary). Movie playback
+and the recording of sounds, images and movies have been disabled, because
+they were implemented through QuickTime (QTKit), which Apple has removed from
+macOS. Documents containing such media still open and keep their media files.
+
+Release builds are not signed with an Apple Developer ID and not notarized
+yet, so macOS asks for confirmation on first launch (see the release notes).
+Open issues are tracked in [TODO.md](TODO.md). 
 
 ## Contributors:
 
