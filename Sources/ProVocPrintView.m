@@ -160,8 +160,13 @@
 	mPaperSize.width -= [info leftMargin] + [info rightMargin];
 	mPaperSize.height -= [info topMargin] + [info bottomMargin];
 	
+	// The print panel's preview paginates repeatedly; mCurrentPage/mCurrentWords are owned by
+	// mPages, so forget them before emptying it, and start every pass from the same state
+	mCurrentPage = nil;
+	mCurrentWords = nil;
 	[mPages removeAllObjects];
 	mCurrentY = 0;
+	mCurrentPageTop = 0;
 	
 	BOOL firstPage = YES;
 	BOOL compact = YES;
