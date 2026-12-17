@@ -857,9 +857,22 @@ static BOOL sRecording = NO;
 {
 	NSString *path = [inPath ? inPath : [[self fileURL] path] stringByAppendingPathComponent:@"Media"];
 	BOOL isDir;
-    if (([[NSFileManager defaultManager] fileExistsAtPath:path isDirectory:&isDir] && isDir) || [[NSFileManager defaultManager] createDirectoryAtPath:path withIntermediateDirectories:NO attributes:nil error:NULL])
+    if ([[NSFileManager defaultManager] fileExistsAtPath:path isDirectory:&isDir] && isDir)
 		return path;
-	return nil;
+	// Creating the folder inside the document's own package changes the package's modification date
+	// behind NSDocument's back, which makes the next save warn that "the file has been changed by
+	// another application". Record the new date, unless the package had really been changed before.
+	NSString *package = inPath ? nil : [[self fileURL] path];
+	NSDate *recordedDate = [self fileModificationDate];
+	NSDate *dateBefore = package ? [[[NSFileManager defaultManager] attributesOfItemAtPath:package error:NULL] fileModificationDate] : nil;
+	if (![[NSFileManager defaultManager] createDirectoryAtPath:path withIntermediateDirectories:NO attributes:nil error:NULL])
+		return nil;
+	if (recordedDate && dateBefore && fabs([dateBefore timeIntervalSinceDate:recordedDate]) < 1.0) {
+		NSDate *dateAfter = [[[NSFileManager defaultManager] attributesOfItemAtPath:package error:NULL] fileModificationDate];
+		if (dateAfter)
+			[self setFileModificationDate:dateAfter];
+	}
+	return path;
 }
 
 -(NSString *)mediaPathInBundle
