@@ -29,11 +29,12 @@
      window, File > Print (after fixing a crash, see 5a6c206; preview + Save as PDF + second run).
      PARTIAL: Export sheet (works; the typed file name didn't land), MCQ test (no screenshot),
      Inspector (on screen; pane collapse not tested). NOT TESTED (not automatable this way):
-     drag & drop, timer-elapsed alert, Services "translate". To look at: one Save on a /tmp copy
-     reported "file changed by another application" (probably caused by an earlier scripted
-     import — unconfirmed); console showed "could not read archive: incomprehensible archive"
-     once during the text import and CoreGraphics "CGContextClipToRect: invalid context 0x0"
-     during the second print run (non-fatal).
+     drag & drop, timer-elapsed alert, Services "translate". Follow-ups resolved: the spurious
+     "file changed by another application" on save came from creating `<package>/Media` on demand
+     (de2a949, now records the new date); "could not read archive" on text import came from probing
+     text files as archives (769a27e); "CGContextClipToRect: invalid context 0x0" during printing
+     comes from AppKit's print panel (backtraces via `CG_CONTEXT_SHOW_BACKTRACE=1` show only
+     NSCollectionView layout in the print options UI) — not ours, ignored.
      Note for agents: their Bash runs sandboxed, which blocks Accessibility and screen capture —
      allow `dangerouslyDisableSandbox` only for `osascript`/`screencapture` commands. The Mac must
      be unlocked (screenshots are black and System Events sees nothing while locked).
