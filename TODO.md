@@ -23,11 +23,20 @@
   date. Runtime-checked (copies): open/export/save with media/reopen, word list and preset icons,
   full-screen test + results panel, empty-document alert, history chart, Preferences window.
 - **Next steps, in the order we planned:**
-  1. Click-through (UI scripting works now, so a Haiku agent can drive it; on copies only):
-     drag & drop (Finder image/sound onto word rows and the Inspector, words between lessons),
-     File > Export / Import (now sheets), alert buttons (Help / OK, timer-elapsed alert),
-     undo after a language change, Cmd-S / Save As via the UI, printing and card printing,
-     MCQ test, Services "translate". Also still unverified: saved words keep `IndexInFile`.
+  1. Click-through done 2026-12-17 (Haiku agent, UI scripting, copies only). PASS: Import sheet +
+     Undo, Save via menu (saved words keep `IndexInFile`), Save As, language swap + Undo,
+     "Empty Document" alert (OK, Help opens the bundled help in the browser), card printing
+     window, File > Print (after fixing a crash, see 5a6c206; preview + Save as PDF + second run).
+     PARTIAL: Export sheet (works; the typed file name didn't land), MCQ test (no screenshot),
+     Inspector (on screen; pane collapse not tested). NOT TESTED (not automatable this way):
+     drag & drop, timer-elapsed alert, Services "translate". To look at: one Save on a /tmp copy
+     reported "file changed by another application" (probably caused by an earlier scripted
+     import — unconfirmed); console showed "could not read archive: incomprehensible archive"
+     once during the text import and CoreGraphics "CGContextClipToRect: invalid context 0x0"
+     during the second print run (non-fatal).
+     Note for agents: their Bash runs sandboxed, which blocks Accessibility and screen capture —
+     allow `dangerouslyDisableSandbox` only for `osascript`/`screencapture` commands. The Mac must
+     be unlocked (screenshots are black and System Events sees nothing while locked).
   2. Cut a v0.96 release once tested.
   3. Developer ID signing + notarization once the paid Apple Developer membership exists
      (then: `security find-identity -v -p codesigning`, `xcrun notarytool store-credentials`,
