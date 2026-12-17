@@ -35,7 +35,7 @@ id PVKeyedUnarchivedObject(NSData *inData)
 }
 
 
-static BOOL PVDataLooksLikeKeyedArchive(NSData *inData)
+BOOL PVDataLooksLikeKeyedArchive(NSData *inData)
 {
 	// Keyed archives are binary (or, rarely, XML) property lists, NSArchiver data is a typedstream
 	const char *bytes = [inData bytes];

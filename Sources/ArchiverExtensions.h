@@ -13,6 +13,7 @@
 // ProVoc classes and were written without secure coding). Both return nil on failure.
 NSData *PVKeyedArchivedData(id inObject);
 id PVKeyedUnarchivedObject(NSData *inData);
+BOOL PVDataLooksLikeKeyedArchive(NSData *inData);	// cheap plist-header check, to probe arbitrary files without logging errors
 
 // Archived colors in user defaults. Versions before this one stored them with NSArchiver; they are
 // now stored with NSKeyedArchiver, but both formats are still read.

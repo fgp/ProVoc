@@ -120,7 +120,8 @@
 		NSData *data = [NSData dataWithContentsOfFile:path];
 		if (!data)
 			data = [NSData dataWithContentsOfFile:inFile];
-		if (data) {
+		// Probing: the file may be any text file (see pagesFromFile:); don't log errors for those
+		if (data && PVDataLooksLikeKeyedArchive(data)) {
 			id provocData = PVKeyedUnarchivedObject(data);
 			if ([provocData isKindOfClass:[NSDictionary class]])
 				pages = [[provocData[@"Data"] rootChapter] children];
